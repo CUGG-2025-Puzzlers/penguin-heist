@@ -11,7 +11,9 @@ config_version=5
 [application]
 
 config/name="Penguin Heist"
-run/main_scene="uid://ndytlmwu8xmc"
+
+run/main_scene="uid://c3gtpvl27vr4t"
+
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
