@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c6mor2d4870ba"]
 
 [ext_resource type="Script" uid="uid://devttgmosotk1" path="res://world/player/character_controller.gd" id="1_7er00"]
+
 [ext_resource type="PackedScene" uid="uid://4v4fgigkhaq" path="res://world/player/ragdoll.tscn" id="2_7er00"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_7er00"]
@@ -117,3 +118,4 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 wait_time = 2.3
 one_shot = true
+

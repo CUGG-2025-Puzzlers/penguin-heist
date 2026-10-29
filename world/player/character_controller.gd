@@ -1,3 +1,4 @@
+
 class_name PlayerController
 extends CharacterBody3D
 ## Based on the ProtoController
@@ -405,3 +406,4 @@ func _on_ragdoll_spawned(node : Node3D) -> void:
 func receive_snowball_hit(vel: Vector3) -> void:
 	if _replicator.has_authority():
 		snowball_hit(vel)
+
