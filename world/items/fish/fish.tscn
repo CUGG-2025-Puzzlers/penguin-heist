@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bsmgtg4twoy8j"]
 
 [ext_resource type="PackedScene" uid="uid://dju1e2uxrvme3" path="res://world/items/fish/Fish by Poly by Google - aEyLrUMMoUK.glb" id="1_np3ai"]
+
 [ext_resource type="Script" uid="uid://bo63mq1fco3lu" path="res://world/items/fish/fish.gd" id="1_v2clv"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_v2clv"]
@@ -47,3 +48,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 visible = false
 billboard = 1
 text = "E to pick up"
+
