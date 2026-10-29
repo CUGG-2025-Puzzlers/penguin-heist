@@ -555,3 +555,4 @@ func _update_waddle() -> void:
 	if _waddle_distance >= waddle_step_distance:
 		_waddle_distance -= waddle_step_distance
 		AudioManager.play_3d(AudioManager.SFX.WADDLE_STEP, global_position)
+
