@@ -1,3 +1,4 @@
+
 class_name Item
 extends Interactable
 
@@ -59,3 +60,4 @@ func _apply_held_state() -> void:
 		
 func _on_authority_requested(_id: int) -> bool:
 	return not is_held
+
