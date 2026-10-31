@@ -1,3 +1,4 @@
+
 class_name Item
 extends InteractableEntity
 
@@ -60,3 +61,4 @@ func _apply_held_state() -> void:
 		self.collision_layer = old_layer
 		self.collision_mask = old_mask
 		self.freeze = false
+

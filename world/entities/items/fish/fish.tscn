@@ -36,6 +36,7 @@ unique_name_in_owner = true
 process_priority = -2147483647
 process_physics_priority = -2147483647
 
+
 [node name="Fish by Poly by Google - aEyLrUMMoUK" parent="." unique_id=1622420260 instance=ExtResource("1_np3ai")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 
@@ -48,6 +49,7 @@ shape = SubResource("BoxShape3D_sontw")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 visible = false
+
 billboard = 1
 text = "E to pick up"
 
