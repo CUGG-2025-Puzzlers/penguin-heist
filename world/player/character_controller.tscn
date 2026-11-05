@@ -4,6 +4,7 @@
 
 [ext_resource type="PackedScene" uid="uid://4v4fgigkhaq" path="res://world/player/ragdoll.tscn" id="2_7er00"]
 
+
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_7er00"]
 property_count = 1
 properties/0/path = NodePath(".:ragdoll_visible")
@@ -51,6 +52,7 @@ owner_mode = 1
 replication_config = SubResource("FusionReplicationConfig_7er00")
 root_replication_mode = 1
 root_snap_distance = 10.0
+
 unique_name_in_owner = true
 process_priority = -2147483647
 process_physics_priority = -2147483647
@@ -118,3 +120,4 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 wait_time = 2.3
 one_shot = true
+
