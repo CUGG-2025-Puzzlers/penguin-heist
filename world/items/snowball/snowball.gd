@@ -1,3 +1,4 @@
+
 class_name Snowball
 extends RigidBody3D
 
@@ -43,3 +44,4 @@ func set_spawner(spawner: FusionSpawner) -> void:
 
 func launch(direction: Vector3) -> void:
 	apply_central_impulse(direction * launch_speed)
+
