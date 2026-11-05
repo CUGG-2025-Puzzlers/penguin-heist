@@ -71,7 +71,6 @@ var can_throw : bool = true
 var in_restricted_area  : bool = false
 
 var state : int = State.STANDING
-var canThrow = true
 
 const maxSnowball = 3
 var snowballCount = 0
@@ -556,3 +555,28 @@ func _update_waddle() -> void:
 		_waddle_distance -= waddle_step_distance
 		AudioManager.play_3d(AudioManager.SFX.WADDLE_STEP, global_position)
 
+func hide_current_prompt():
+	if current_interactable:
+		current_interactable.hide_prompt()
+		current_interactable = null
+
+
+func snowballThrow():
+	if Input.is_action_just_released("input_throw") && can_throw:
+		var snowballins = snowball.instantiate()
+		snowballins.position = $ProtoController/Head/snowballpos.global_position
+		get_tree().current_scene.add_child(snowballins)
+		
+		can_throw = false
+		$ProtoController/item_use_timer.start()
+		
+		var force = -18
+		var upDirection = 3.5
+		
+		var playerRotation = $ProtoController/Head.global_transform.basis.z.normalized()
+		
+		snowballins.apply_central_impulse(playerRotation * force + Vector3(0, upDirection, 0))
+
+
+func _on_item_use_timer_timeout():
+	can_throw = true
