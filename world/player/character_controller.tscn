@@ -96,6 +96,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 
 [node name="InteractRay" type="RayCast3D" parent="Body/CharacterHead/PlayerCamera" unique_id=1185292218]
 unique_name_in_owner = true
+
 target_position = Vector3(0, 0, -4)
 collide_with_areas = true
 

@@ -1,4 +1,3 @@
-
 class_name Item
 extends Interactable
 
@@ -21,7 +20,7 @@ func _ready() -> void:
 	old_layer = 1
 	old_mask = 1
 	_apply_held_state()
-	
+
 	replicator.authority_requested.connect(_on_authority_requested)
 
 func _process(delta: float) -> void:
@@ -45,7 +44,7 @@ func drop() -> void:
 		hand = null
 		
 	is_held = false
-	
+
 	self.sleeping = false
 
 func _apply_held_state() -> void:
@@ -60,4 +59,3 @@ func _apply_held_state() -> void:
 		
 func _on_authority_requested(_id: int) -> bool:
 	return not is_held
-
