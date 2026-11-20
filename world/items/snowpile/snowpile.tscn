@@ -7,6 +7,7 @@ roughness = 0.9
 
 [sub_resource type="SphereMesh" id="SphereMesh_1es6n"]
 
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_jrxa7"]
 
 [node name="Snowpile" type="StaticBody3D" unique_id=297806172]
