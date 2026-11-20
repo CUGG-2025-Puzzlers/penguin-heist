@@ -108,6 +108,7 @@ func _physics_process(delta: float) -> void:
 	_handle_movement()
 	
 	# Use velocity to actually move
+	if state != State.KNOCKED
 	move_and_slide()
 	
 	_check_hover_collision()
