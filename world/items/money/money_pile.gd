@@ -1,7 +1,6 @@
 extends Interactable
 
 @export var count : int = 5
-@onready var _replicator: FusionSharedReplicator = %Replicator
 var _spawner: FusionSpawner
 
 func interact(hand: Marker3D, player: CharacterBody3D) -> void:

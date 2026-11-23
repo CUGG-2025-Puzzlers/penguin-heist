@@ -1,8 +1,6 @@
 class_name Item
 extends Interactable
 
-@onready var replicator: FusionSharedReplicator = %Replicator
-
 var old_layer: int
 var old_mask: int
 var hand: Marker3D
