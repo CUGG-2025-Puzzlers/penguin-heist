@@ -108,7 +108,6 @@ func _physics_process(delta: float) -> void:
 	_handle_movement()
 	
 	# Use velocity to actually move
-	if state != State.KNOCKED
 	move_and_slide()
 	
 	_check_hover_collision()
@@ -400,7 +399,6 @@ func recover():
 func _on_ragdoll_spawned(node : Node3D) -> void:
 	_ragdoll = node
 	_ragdoll.face.visible = Fusion.is_connected_to_photon() and not _replicator.has_authority()
-	
 	_switch_visible_body()
 
 @rpc("any_peer", "call_remote", "reliable")
