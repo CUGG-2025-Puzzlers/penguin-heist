@@ -1,6 +1,16 @@
 # Autoload
 extends Node
 
+#region Custom Connection Events
+
+signal became_master_client()
+
+func become_master_client() -> void:
+	print("[%s] I am the Master Client now!" % GameSettings.display_name)
+	became_master_client.emit()
+
+#endregion
+
 #region Map Events
 
 signal map_change_requested(map_id: Map.ID)
