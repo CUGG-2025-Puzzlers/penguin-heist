@@ -1,7 +1,6 @@
 extends Node
 
 # This script should handle the local Client's connection
-# It should not worry about remote players joining or leaving
 
 const ROOM_CODE_CHARS: String = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
@@ -12,6 +11,8 @@ const ERROR_ROOM_MANAGER_NOT_PACKED_SCENE: String =\
 const ERROR_ROOM_MANAGER_BAD_TYPE: String =\
 	"Loaded scene is not of type Room Manager or does not exist"
 
+var is_master_client: bool = false
+
 func _ready() -> void:
 	# Subscribe to Photon Events
 	Fusion.connected_to_photon.connect(_on_connected_to_photon)
@@ -19,6 +20,7 @@ func _ready() -> void:
 	Fusion.connection_status_changed.connect(_on_connection_status_changed)
 	Fusion.room_joined.connect(_on_room_joined)
 	Fusion.room_left.connect(_on_room_left)
+	Fusion.player_left.connect(_on_player_left)
 
 #region Photon Event Handlers
 
@@ -35,7 +37,7 @@ func _on_connection_failed(error: String) -> void:
 # 3 - JOINING ROOM (join in progress)
 # 4 - IN ROOM (in a room)
 # 5 - ERROR (connection error)
-func _on_connection_status_changed(status: int) -> void:
+func _on_connection_status_changed(_status: int) -> void:
 	pass
 
 func _on_room_joined() -> void:
@@ -44,13 +46,20 @@ func _on_room_joined() -> void:
 	_change_menu(Menu.ID.GAME_LOBBY)
 	
 	if Fusion.is_master_client():
+		is_master_client = true
 		GlobalEvents.request_map_change(Map.ID.GAME_LOBBY)
 
 func _on_room_left() -> void:
 	print("Left room")
+	is_master_client = false
 	_change_menu(Menu.ID.ROOM_SELECT)
 	GlobalEvents.request_remove_all_hud()
 	GlobalEvents.request_map_change(Map.ID.NONE)
+
+func _on_player_left(_player_id: int, _is_inactive: bool) -> void:
+	if not is_master_client and Fusion.is_master_client():
+		is_master_client = true
+		GlobalEvents.become_master_client()
 
 #endregion
 
