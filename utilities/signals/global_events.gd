@@ -1,7 +1,7 @@
 # Autoload
 extends Node
 
-#region Map Change
+#region Map Events
 
 signal map_change_requested(map_id: Map.ID)
 signal map_changed()
@@ -16,6 +16,24 @@ func request_map_change(map_id: Map.ID) -> void:
 func complete_map_change() -> void:
 	print("Map change completed")
 	map_changed.emit()
+
+signal money_spawn_requested(pos: Vector3)
+
+func request_money_spawn(pos: Vector3):
+	print("Requesting to spawn money pile")
+	money_spawn_requested.emit(pos)
+
+signal fish_spawn_requested(pos: Vector3)
+
+func request_fish_spawn(pos: Vector3) -> void:
+	print("Requesting to spawn fish")
+	fish_spawn_requested.emit(pos)
+
+signal cash_spawn_requested(pos: Vector3)
+
+func request_cash_spawn(hand: Marker3D, player: CharacterBody3D) -> void:
+	print("Requesting to spawn cash")
+	cash_spawn_requested.emit(hand, player)
 
 #endregion
 
@@ -85,26 +103,5 @@ func request_remove_hud(hud_id: HUD.ID) -> void:
 func request_remove_all_hud() -> void:
 	print("Requesting to remove all HUD")
 	remove_all_hud_requested.emit()
-
-#endregion
-
-#region Map Events
-signal money_spawn_requested(pos: Vector3)
-
-func request_money_spawn(pos: Vector3):
-	print("Requesting to spawn money pile")
-	money_spawn_requested.emit(pos)
-
-signal fish_spawn_requested(pos: Vector3)
-
-func request_fish_spawn(pos: Vector3) -> void:
-	print("Requesting to spawn fish")
-	fish_spawn_requested.emit(pos)
-
-signal cash_spawn_requested(pos: Vector3)
-
-func request_cash_spawn(hand: Marker3D, player: CharacterBody3D) -> void:
-	print("Requesting to spawn cash")
-	cash_spawn_requested.emit(hand, player)
 
 #endregion
