@@ -25,6 +25,15 @@ properties/1/interpolate = 0
 properties/1/element_type = 0
 properties/1/element_class_name = ""
 
+[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
+property_count = 1
+properties/0/path = NodePath(":seconds_left")
+properties/0/max_array_capacity = 0
+properties/0/interface_tag = ""
+properties/0/interpolate = 0
+properties/0/element_type = 0
+properties/0/element_class_name = ""
+
 [sub_resource type="Environment" id="Environment_a7qfo"]
 ambient_light_source = 2
 ambient_light_color = Color(0.98803645, 0.98624766, 0.9960334, 1)

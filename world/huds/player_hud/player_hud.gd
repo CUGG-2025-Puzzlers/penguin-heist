@@ -1,4 +1,5 @@
 extends HUD
+
 @onready var countdown_label : Label = %Countdown
 @onready var quota_label : Label = %Quota
 @onready var snowball_counter: Label = %SnowballCounter
