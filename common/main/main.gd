@@ -105,6 +105,10 @@ func _on_snowball_throw_requested(spawn_marker: Marker3D) -> void:
 	print("Snowball throw request accepted. Throwing snowball, watch out!")
 	_throw_snowball(spawn_marker)
 
+func _on_money_spawn_requested(pos: Vector3) -> void:
+	print("Money spawn request accepted. Spawning money pile at %s" % pos)
+	_spawn_money(pos)
+
 #endregion
 
 #region Map Functions
@@ -148,6 +152,39 @@ func _deferred_load_map(map_id: Map.ID) -> void:
 	# TODO: Start map music
 	
 	GlobalEvents.complete_map_change()
+
+func _spawn_money(pos: Vector3) -> void:
+	var money_pile = _money_spawner.spawn() as Node3D
+	money_pile.set_spawner(_money_spawner)
+	
+	if money_pile == null:
+		print("Error spawning money pile")
+		return
+	
+	money_pile.global_position = pos
+
+func _despawn_money(money_pile: MoneyPile) -> void:
+	_money_spawner.despawn(money_pile)
+
+func _on_fish_spawn_requested(pos: Vector3) -> void:
+	var fish = _map_item_spawner.spawn(_map_item_spawner.get_spawnable_scene(Item.ID.FISH)) as Fish
+	
+	if fish == null:
+		print("Error spawning fish")
+		return
+	
+	fish.global_position = pos
+	
+func _on_cash_spawn_requested(hand: Marker3D, player: CharacterBody3D) -> void:
+	var cash = _map_item_spawner.spawn(_map_item_spawner.get_spawnable_scene(Item.ID.CASH)) as Cash
+	
+	if cash == null:
+		print("Error spawning cash")
+		return
+	
+	cash.interact(hand, player)
+	
+	cash.global_position = hand.position
 
 #endregion
 
@@ -274,39 +311,5 @@ func _throw_snowball(spawn_marker: Marker3D) -> void:
 	snowball.global_position = spawn_marker.global_position
 	var launch_direction: Vector3 = -spawn_marker.global_basis.z
 	snowball.launch(launch_direction)
-
-#endregion
-
-#region Map Functions
-
-func _on_money_spawn_requested(pos: Vector3) -> void:
-	var money_pile = _money_spawner.spawn() as Node3D
-	money_pile.set_spawner(_money_spawner)
-	
-	if money_pile == null:
-		print("Error spawning money pile")
-		return
-	
-	money_pile.global_position = pos
-
-func _on_fish_spawn_requested(pos: Vector3) -> void:
-	var fish = _map_item_spawner.spawn(_map_item_spawner.get_spawnable_scene(Item.ID.FISH)) as Fish
-	
-	if fish == null:
-		print("Error spawning fish")
-		return
-	
-	fish.global_position = pos
-	
-func _on_cash_spawn_requested(hand: Marker3D, player: CharacterBody3D) -> void:
-	var cash = _map_item_spawner.spawn(_map_item_spawner.get_spawnable_scene(Item.ID.CASH)) as Cash
-	
-	if cash == null:
-		print("Error spawning cash")
-		return
-	
-	cash.interact(hand, player)
-	
-	cash.global_position = hand.position
 
 #endregion
