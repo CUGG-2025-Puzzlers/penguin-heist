@@ -1,3 +1,4 @@
+class_name MoneyPile
 extends Interactable
 
 @export var count : int = 5
