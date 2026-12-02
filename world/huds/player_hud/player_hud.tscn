@@ -27,6 +27,9 @@ texture = ExtResource("1_gvqda")
 
 [node name="Countdown" type="Label" parent="." unique_id=1849669632]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+text = "Remaining Time: "
+horizontal_alignment = 1
