@@ -71,7 +71,7 @@ func request_snowball_throw(spawn_marker: Marker3D, thrower: Node3D) -> void:
 signal add_hud_requested(hud_id: HUD.ID)
 signal remove_hud_requested(hud_id: HUD.ID)
 signal remove_all_hud_requested()
-signal update_countdown_requested()
+signal update_countdown_requested(seconds_left: int)
 
 func request_add_hud(hud_id: HUD.ID) -> void:
 	var hud_name: String = HUD.ID.find_key(hud_id).capitalize()
@@ -88,7 +88,7 @@ func request_remove_all_hud() -> void:
 	remove_all_hud_requested.emit()
 
 func request_update_countdown(seconds_left: int) -> void:
-	print("Requesting to update countdown")
+	# print("Requesting to update countdown")
 	update_countdown_requested.emit(seconds_left)
 
 #endregion
@@ -111,5 +111,15 @@ signal cash_spawn_requested(pos: Vector3)
 func request_cash_spawn(hand: Marker3D, player: CharacterBody3D) -> void:
 	print("Requesting to spawn cash")
 	cash_spawn_requested.emit(hand, player)
+
+#endregion
+
+#region Map Events
+
+signal end_round_requested()
+
+func request_end_round() -> void:
+	print("Requesting to end round")
+	end_round_requested.emit()
 
 #endregion
