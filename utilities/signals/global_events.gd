@@ -134,5 +134,4 @@ func request_end_round() -> void:
 	print("Requesting to end round")
 	end_round_requested.emit()
 
-
 #endregion
