@@ -4,7 +4,12 @@ extends Map
 
 @onready var _round_timer : Timer = %RoundTimer
 
-var seconds_left : int
+var seconds_left : int:
+	set(value):
+		if value == seconds_left:
+			return
+		seconds_left = value
+		GlobalEvents.request_update_countdown(value)
 
 func _ready() -> void:
 	super._ready()
@@ -16,3 +21,4 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if Fusion.is_master_client():
 		seconds_left = ceili(_round_timer.time_left)
+	
