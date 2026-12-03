@@ -41,6 +41,7 @@ transform = Transform3D(0.9857519, 0, 0.1682059, 0, 1, 0, -0.1682059, 0, 0.98575
 shape = SubResource("BoxShape3D_lhwd4")
 
 [node name="ExtractionPoint" type="Area3D" parent="." unique_id=116649127]
+collision_layer = 2
 script = ExtResource("2_54gxf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ExtractionPoint" unique_id=780436308]
