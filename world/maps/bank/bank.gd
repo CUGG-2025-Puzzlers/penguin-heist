@@ -1,8 +1,17 @@
 extends Map
 
 @export var round_time : int
+@export var quota : int = 800
 
 @onready var _round_timer : Timer = %RoundTimer
+@onready var _replicator : FusionSharedReplicator = %MapReplicator
+
+var cur_cash : int = 0:
+	set(value):
+		if value == cur_cash:
+			return
+		cur_cash = value
+		GlobalEvents.request_update_quota(cur_cash, quota)
 
 var seconds_left : int:
 	set(value):
@@ -13,6 +22,8 @@ var seconds_left : int:
 
 func _ready() -> void:
 	super._ready()
+	
+	GlobalEvents.add_cash_requested.connect(_on_add_cash_requested)
 	
 	if Fusion.is_master_client():
 		_round_timer.timeout.connect(_on_round_end)
@@ -25,3 +36,19 @@ func _process(_delta: float) -> void:
 
 func _on_round_end() -> void:
 	GlobalEvents.request_end_round()
+
+func _on_add_cash_requested(amount: int) -> void:
+	if _replicator.has_authority():
+		_add_cash(amount)
+	else:
+		Fusion.rpc_to_player(
+			_replicator.get_owner_id(), 
+			_add_cash, amount # amount is arg for _add_cash func
+		)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _add_cash(amount: int) -> void:
+	if not _replicator.has_authority():
+		return
+
+	cur_cash += amount

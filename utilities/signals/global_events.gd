@@ -72,6 +72,8 @@ signal add_hud_requested(hud_id: HUD.ID)
 signal remove_hud_requested(hud_id: HUD.ID)
 signal remove_all_hud_requested()
 signal update_countdown_requested(seconds_left: int)
+signal add_cash_requested(amount: int)
+signal update_quota_requested(cur_cash: int, quota: int)
 
 func request_add_hud(hud_id: HUD.ID) -> void:
 	var hud_name: String = HUD.ID.find_key(hud_id).capitalize()
@@ -90,6 +92,12 @@ func request_remove_all_hud() -> void:
 func request_update_countdown(seconds_left: int) -> void:
 	# print("Requesting to update countdown")
 	update_countdown_requested.emit(seconds_left)
+
+func request_add_cash(amount: int) -> void:
+	add_cash_requested.emit(amount)
+
+func request_update_quota(cur_cash: int, quota: int) -> void:
+	update_quota_requested.emit(cur_cash, quota)
 
 #endregion
 
@@ -121,5 +129,6 @@ signal end_round_requested()
 func request_end_round() -> void:
 	print("Requesting to end round")
 	end_round_requested.emit()
+
 
 #endregion

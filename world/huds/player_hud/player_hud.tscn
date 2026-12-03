@@ -33,3 +33,10 @@ offset_right = 40.0
 offset_bottom = 23.0
 text = "Remaining Time: "
 horizontal_alignment = 1
+
+[node name="Quota" type="Label" parent="." unique_id=284734373]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
