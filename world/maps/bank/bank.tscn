@@ -29,14 +29,13 @@ ambient_light_source = 2
 ambient_light_color = Color(0.98803645, 0.98624766, 0.9960334, 1)
 ambient_light_energy = 0.8
 
-[node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers")]
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5hdh"]
 albedo_color = Color(0.9529412, 0.96862745, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l6v6b"]
 size = Vector3(2.5449219, 1, 1.7860107)
 
+[node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers")]
 script = ExtResource("1_i5hdh")
 _player_spawn_markers = [NodePath("PlayerSpawnMarker/Marker3D"), NodePath("PlayerSpawnMarker/Marker3D2"), NodePath("PlayerSpawnMarker/Marker3D3"), NodePath("PlayerSpawnMarker/Marker3D4")]
 _fish_spawn_markers = [NodePath("FishSpawn1")]
