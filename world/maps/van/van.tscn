@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dmk3vk88o3ylp"]
+
+[ext_resource type="PackedScene" uid="uid://cq73ygyipwuu7" path="res://world/maps/van/Wagon by Poly by Google - 9J0ma6qneqK.glb" id="1_o4eun"]
+[ext_resource type="Script" uid="uid://cocmuwojjmxra" path="res://world/maps/van/extraction_point.gd" id="2_54gxf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l6v6b"]
+size = Vector3(1.6730347, 0.3334961, 2.6889648)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7qvl5"]
+size = Vector3(1.6366577, 1, 0.029418945)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lhwd4"]
+size = Vector3(0.04639844, 1.001831, 2.6848145)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sontw"]
+size = Vector3(1.6, 1, 2.7)
+
+[node name="Van" type="StaticBody3D" unique_id=1131048680]
+
+[node name="Wagon by Poly by Google - 9J0ma6qneqK" parent="." unique_id=561358063 instance=ExtResource("1_o4eun")]
+transform = Transform3D(0.002, 0, 0, 0, 0.002, 0, 0, 0, 0.002, -0.060222626, 0.03, -7.848962)
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=213661204]
+transform = Transform3D(0.9857519, 0, 0.1682059, 0, 1, 0, -0.1682059, 0, 0.9857519, 1.5927074, 0.87573147, 2.261187)
+shape = SubResource("BoxShape3D_l6v6b")
+
+[node name="Wall1" type="CollisionShape3D" parent="." unique_id=1071266558]
+transform = Transform3D(0.9857519, 0, 0.1682059, 0, 1, 0, -0.1682059, 0, 0.9857519, 1.8092452, 1.2111197, 3.570559)
+shape = SubResource("BoxShape3D_7qvl5")
+
+[node name="Wall2" type="CollisionShape3D" parent="." unique_id=1556627187]
+transform = Transform3D(0.9857519, 0, 0.1682059, 0, 1, 0, -0.1682059, 0, 0.9857519, 1.3604461, 1.2111197, 0.9431914)
+shape = SubResource("BoxShape3D_7qvl5")
+
+[node name="Wall3" type="CollisionShape3D" parent="." unique_id=1194123029]
+transform = Transform3D(0.9857519, 0, 0.1682059, 0, 1, 0, -0.1682059, 0, 0.9857519, 2.3838117, 1.2111197, 2.1215425)
+shape = SubResource("BoxShape3D_lhwd4")
+
+[node name="Wall4" type="CollisionShape3D" parent="." unique_id=858286176]
+transform = Transform3D(0.9857519, 0, 0.1682059, 0, 1, 0, -0.1682059, 0, 0.9857519, 0.8119155, 1.2111197, 2.3774583)
+shape = SubResource("BoxShape3D_lhwd4")
+
+[node name="ExtractionPoint" type="Area3D" parent="." unique_id=116649127]
+collision_layer = 2
+script = ExtResource("2_54gxf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExtractionPoint" unique_id=780436308]
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, 1.5695235, 1.5, 2.2876618)
+shape = SubResource("BoxShape3D_sontw")

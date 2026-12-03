@@ -399,7 +399,6 @@ func recover():
 func _on_ragdoll_spawned(node : Node3D) -> void:
 	_ragdoll = node
 	_ragdoll.face.visible = Fusion.is_connected_to_photon() and not _replicator.has_authority()
-	
 	_switch_visible_body()
 
 @rpc("any_peer", "call_remote", "reliable")

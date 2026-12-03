@@ -42,6 +42,8 @@ func _ready() -> void:
 	GlobalEvents.fish_spawn_requested.connect(_on_fish_spawn_requested)
 	GlobalEvents.cash_spawn_requested.connect(_on_cash_spawn_requested)
 
+	GlobalEvents.end_round_requested.connect(_on_end_round_requested)
+
 	# TODO: Load main menu when not debugging
 	_load_menu(Menu.ID.CONNECTION)
 
@@ -308,5 +310,12 @@ func _on_cash_spawn_requested(hand: Marker3D, player: CharacterBody3D) -> void:
 	cash.interact(hand, player)
 	
 	cash.global_position = hand.position
+
+#endregion
+
+#region Round Functions
+func _on_end_round_requested() -> void:
+	#TODO: pause movement of all players/npcs, while showing a round end popup and sfx (like mario party i think?) 
+	GlobalEvents.request_map_change(Map.ID.GAME_LOBBY) # TODO: Replace with results screen/popup (maybe blur background)/map
 
 #endregion
