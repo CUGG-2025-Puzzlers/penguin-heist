@@ -1,0 +1,11 @@
+class_name Entity
+extends Node
+
+enum ID {
+	MONEY_PILE,
+	MONEY_STACK,
+	SNOWBALL,
+	FISH,
+	JELLY,
+	SQUID,
+}
