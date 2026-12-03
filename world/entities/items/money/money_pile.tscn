@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2vrskj1bu6t7"]
 
-[ext_resource type="Script" uid="uid://ctly4x6dv3j12" path="res://world/items/money/money_pile.gd" id="1_5gfrf"]
+[ext_resource type="Script" uid="uid://ctly4x6dv3j12" path="res://world/entities/items/money/money_pile.gd" id="1_5gfrf"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_5gfrf"]
 property_count = 1
