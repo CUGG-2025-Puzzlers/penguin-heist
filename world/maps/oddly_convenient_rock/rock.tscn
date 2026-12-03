@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://51apqe7mulp2"]
+
+[ext_resource type="PackedScene" uid="uid://duk2mbu5rwx6g" path="res://world/maps/oddly_convenient_rock/Boulder by Poly by Google - 3jql0qtape-.glb" id="1_pid87"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sontw"]
+size = Vector3(1.2, 1.2, 1.2)
+
+[node name="Rock" type="StaticBody3D" unique_id=767862551]
+
+[node name="Boulder by Poly by Google - 3jql0qtape-" parent="." unique_id=1287802243 instance=ExtResource("1_pid87")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=394182824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.100000024)
+shape = SubResource("BoxShape3D_sontw")

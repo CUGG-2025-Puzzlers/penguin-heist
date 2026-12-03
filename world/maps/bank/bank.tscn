@@ -7,15 +7,22 @@
 [ext_resource type="PackedScene" uid="uid://d1w5ciq1ogcqt" path="res://world/maps/rooms/Security.tscn" id="5_n5p7n"]
 [ext_resource type="PackedScene" uid="uid://ccbg2pf0vtams" path="res://world/maps/rooms/Office.tscn" id="6_mc3dx"]
 [ext_resource type="PackedScene" uid="uid://dmk3vk88o3ylp" path="res://world/maps/van/van.tscn" id="7_rdmhx"]
+[ext_resource type="PackedScene" uid="uid://51apqe7mulp2" path="res://world/maps/oddly_convenient_rock/rock.tscn" id="8_hbdvm"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
-property_count = 1
-properties/0/path = NodePath(":seconds_left")
+property_count = 2
+properties/0/path = NodePath(".:seconds_left")
 properties/0/max_array_capacity = 0
 properties/0/interface_tag = ""
 properties/0/interpolate = 0
 properties/0/element_type = 0
 properties/0/element_class_name = ""
+properties/1/path = NodePath(".:cur_cash")
+properties/1/max_array_capacity = 0
+properties/1/interface_tag = ""
+properties/1/interpolate = 0
+properties/1/element_type = 0
+properties/1/element_class_name = ""
 
 [sub_resource type="Environment" id="Environment_a7qfo"]
 ambient_light_source = 2
@@ -35,10 +42,11 @@ _player_spawn_markers = [NodePath("PlayerSpawnMarker/Marker3D"), NodePath("Playe
 _fish_spawn_markers = [NodePath("FishSpawn1")]
 _money_spawn_markers = [NodePath("MoneySpawn1"), NodePath("MoneySpawn2")]
 
-[node name="FusionSharedReplicator" type="FusionSharedReplicator" parent="." unique_id=1859141942]
+[node name="MapReplicator" type="FusionSharedReplicator" parent="." unique_id=1859141942]
 owner_mode = 3
 replication_config = SubResource("FusionReplicationConfig_i5hdh")
 root_replication_mode = 1
+unique_name_in_owner = true
 process_priority = -2147483647
 process_physics_priority = -2147483647
 
@@ -116,6 +124,9 @@ material = SubResource("StandardMaterial3D_i5hdh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.87297, -0.29296875, 34.08544)
 size = Vector3(0.2815857, 0.4140625, 2.4498768)
 material = SubResource("StandardMaterial3D_i5hdh")
+
+[node name="Rock" parent="." unique_id=767862551 instance=ExtResource("8_hbdvm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.200001, -0.3, 32.5)
 
 [node name="ExtractionZone" type="Area3D" parent="." unique_id=1267258443]
 
