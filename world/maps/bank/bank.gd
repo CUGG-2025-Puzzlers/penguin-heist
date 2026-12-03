@@ -6,7 +6,7 @@ extends Map
 @onready var _round_timer : Timer = %RoundTimer
 @onready var _replicator : FusionSharedReplicator = %MapReplicator
 
-var cur_cash : int = 0:
+var cur_cash : int = -1:
 	set(value):
 		if value == cur_cash:
 			return
@@ -24,6 +24,7 @@ func _ready() -> void:
 	super._ready()
 	
 	GlobalEvents.add_cash_requested.connect(_on_add_cash_requested)
+	cur_cash = 0
 	
 	if Fusion.is_master_client():
 		_round_timer.timeout.connect(_on_round_end)
