@@ -16,3 +16,12 @@ const Maps: Dictionary[Map.ID, String] = {
 const HUDs: Dictionary[HUD.ID, String] = {
 	HUD.ID.PLAYER: "uid://bgftc5o2kqmr6",
 }
+
+const Entities: Dictionary[Entity.ID, String] = {
+	Entity.ID.MONEY_PILE:  "uid://c2vrskj1bu6t7",
+	Entity.ID.MONEY_STACK: "uid://nl3qrs3f2xix",
+	Entity.ID.SNOWBALL:    "uid://rpctaayobx1q",
+	Entity.ID.FISH:        "uid://bsmgtg4twoy8j",
+	Entity.ID.JELLY:       "",
+	Entity.ID.SQUID:       "",
+}
