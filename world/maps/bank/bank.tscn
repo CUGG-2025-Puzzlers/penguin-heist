@@ -38,7 +38,7 @@ size = Vector3(2.5449219, 1, 1.7860107)
 [node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers")]
 script = ExtResource("1_i5hdh")
 _player_spawn_markers = [NodePath("PlayerSpawnMarker/Marker3D"), NodePath("PlayerSpawnMarker/Marker3D2"), NodePath("PlayerSpawnMarker/Marker3D3"), NodePath("PlayerSpawnMarker/Marker3D4")]
-_fish_spawn_markers = [NodePath("FishSpawn1")]
+_fish_spawn_markers = [NodePath("FishSpawn1"), NodePath("FishSpawn2")]
 _money_spawn_markers = [NodePath("MoneySpawn1"), NodePath("MoneySpawn2")]
 
 [node name="MapReplicator" type="FusionSharedReplicator" parent="." unique_id=1859141942]
