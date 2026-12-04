@@ -4,6 +4,7 @@ const Menus: Dictionary[Menu.ID, String] = {
 	Menu.ID.CONNECTION:  "uid://clxo8x302tukc",
 	Menu.ID.ROOM_SELECT: "uid://dphcww3y0p1vw",
 	Menu.ID.GAME_LOBBY:  "uid://b2wpsmtwpciir",
+	Menu.ID.RESULT:      "uid://s65j780w365i",
 }
 
 const Maps: Dictionary[Map.ID, String] = {

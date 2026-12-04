@@ -6,4 +6,5 @@ enum ID {
 	CONNECTION,
 	ROOM_SELECT,
 	GAME_LOBBY,
+	RESULT,
 }
