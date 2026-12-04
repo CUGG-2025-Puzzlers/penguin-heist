@@ -178,5 +178,9 @@ signal escape_requested(player: PlayerController)
 func request_escape(player: PlayerController) -> void:
 	escape_requested.emit(player)
 
+signal escape_requested(player: PlayerController)
+
+func request_escape(player: PlayerController) -> void:
+	escape_requested.emit(player)
 
 #endregion
