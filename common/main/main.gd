@@ -206,7 +206,8 @@ func _close_menu() -> void:
 		return
 	
 	_current_menu.queue_free()
-	await get_tree().process_frame
+	await _current_menu.tree_exited
+	_current_menu = null
 	# TODO: Resume or raise level music
 	
 	GlobalEvents.complete_menu_close()
