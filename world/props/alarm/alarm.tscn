@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://080l1t08cap3"]
+
+[ext_resource type="Script" uid="uid://xicf0k7pghr3" path="res://world/props/alarm/alarm.gd" id="1_gmfix"]
+
+[node name="Alarm" type="OmniLight3D" unique_id=1596823090]
+light_color = Color(1, 0, 0, 1)
+light_energy = 0.0
+omni_range = 20.0
+script = ExtResource("1_gmfix")
