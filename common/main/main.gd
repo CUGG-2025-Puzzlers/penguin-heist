@@ -30,7 +30,7 @@ func _ready() -> void:
 	
 	GlobalEvents.menu_open_requested.connect(_on_menu_open_requested)
 	GlobalEvents.menu_close_requested.connect(_on_menu_close_requested)
-	GlobalEvents.menu_change_requested.connect(_change_menu)
+	GlobalEvents.menu_change_requested.connect(_on_menu_change_requested)
 	
 	GlobalEvents.add_hud_requested.connect(_on_add_hud_requested)
 	GlobalEvents.remove_hud_requested.connect(_on_remove_hud_requested)
