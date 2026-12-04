@@ -124,7 +124,7 @@ func _add_cash(amount: int) -> void:
 func _escape(player_id: int) -> void:
 	if not _replicator.has_authority():
 		return
-	
+
 	if cur_cash < quota:
 		print("Steal more money!! (you need at least $"+str(quota)+" to leave)")
 		# Maybe replace this print with a HUD popup?
