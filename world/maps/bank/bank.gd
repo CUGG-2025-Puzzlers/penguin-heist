@@ -6,6 +6,8 @@ extends Map
 @onready var _round_timer : Timer = %RoundTimer
 @onready var _replicator : FusionSharedReplicator = %MapReplicator
 
+@onready var _van: Van = %Van
+
 var cur_cash : int = -1:
 	set(value):
 		if value == cur_cash:
@@ -23,6 +25,7 @@ var seconds_left : int:
 func _ready() -> void:
 	super._ready()
 	
+	GlobalEvents.escape_requested.connect(_on_escape_requested)
 	GlobalEvents.add_cash_requested.connect(_on_add_cash_requested)
 	cur_cash = 0
 	
@@ -46,6 +49,16 @@ func _on_add_cash_requested(amount: int) -> void:
 			_replicator.get_owner_id(), 
 			_add_cash, amount # amount is arg for _add_cash func
 		)
+
+func _on_escape_requested(player: PlayerController) -> void:
+	if cur_cash < quota:
+		print("Steal more money!! (you need at least $"+str(quota)+" to leave)")
+		return
+	
+	var escaped_players = _van.get_escaped_players(player._replicator.get_owner_id())
+	escaped_players[player._replicator.get_owner_id()] = true
+
+	print("Escaped players: ", escaped_players.keys())
 
 @rpc("any_peer", "call_remote", "reliable")
 func _add_cash(amount: int) -> void:

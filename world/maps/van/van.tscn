@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dmk3vk88o3ylp"]
 
+[ext_resource type="Script" uid="uid://cdg3lqpgdjgp" path="res://world/maps/van/van.gd" id="1_4477i"]
 [ext_resource type="PackedScene" uid="uid://cq73ygyipwuu7" path="res://world/maps/van/Wagon by Poly by Google - 9J0ma6qneqK.glb" id="1_o4eun"]
 [ext_resource type="Script" uid="uid://cocmuwojjmxra" path="res://world/maps/van/extraction_point.gd" id="2_54gxf"]
+[ext_resource type="Script" uid="uid://btoihmyii2mro" path="res://world/maps/van/handle.gd" id="3_nykxq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l6v6b"]
 size = Vector3(1.6730347, 0.3334961, 2.6889648)
@@ -15,7 +17,11 @@ size = Vector3(0.04639844, 1.001831, 2.6848145)
 [sub_resource type="BoxShape3D" id="BoxShape3D_sontw"]
 size = Vector3(1.6, 1, 2.7)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_sontw"]
+height = 1.8
+
 [node name="Van" type="StaticBody3D" unique_id=1131048680]
+script = ExtResource("1_4477i")
 
 [node name="Wagon by Poly by Google - 9J0ma6qneqK" parent="." unique_id=561358063 instance=ExtResource("1_o4eun")]
 transform = Transform3D(0.002, 0, 0, 0, 0.002, 0, 0, 0, 0.002, -0.060222626, 0.03, -7.848962)
@@ -41,9 +47,24 @@ transform = Transform3D(0.9857519, 0, 0.1682059, 0, 1, 0, -0.1682059, 0, 0.98575
 shape = SubResource("BoxShape3D_lhwd4")
 
 [node name="ExtractionPoint" type="Area3D" parent="." unique_id=116649127]
+unique_name_in_owner = true
 collision_layer = 2
 script = ExtResource("2_54gxf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ExtractionPoint" unique_id=780436308]
 transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, 1.5695235, 1.5, 2.2876618)
 shape = SubResource("BoxShape3D_sontw")
+
+[node name="Handle" type="Area3D" parent="." unique_id=1247920893]
+script = ExtResource("3_nykxq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Handle" unique_id=1350929550]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 1.3, 1.6866026, 0.9499999)
+shape = SubResource("CylinderShape3D_sontw")
+
+[node name="Label3D" type="Label3D" parent="Handle" unique_id=1081047129]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 2, 0.4)
+visible = false
+billboard = 1
+text = "E to leave"
