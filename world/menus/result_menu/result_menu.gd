@@ -1,3 +1,4 @@
+class_name ResultMenu 
 extends Menu
 
 @onready var _display_name_input: LineEdit = %DisplayNameInput
@@ -16,4 +17,16 @@ func _ready() -> void:
 	_lobby_button.disabled = false
 
 func _on_lobby_button_pressed() -> void:
-	pass
+	GlobalEvents.request_map_change(Map.ID.GAME_LOBBY)
+	GlobalEvents.request_menu_change(Menu.ID.GAME_LOBBY)
+
+func display_results(results: Dictionary) -> void:
+	if results["success"]:
+		_title.text = "Heist Successful!"
+	else:
+		_title.text = "Heist Failed..."
+
+	_cash_label.text = "$%d / $%d" % [results["cash"], results["quota"]]
+
+	_quota_bar.max_value = results["quota"]
+	_quota_bar.value = results["cash"]
