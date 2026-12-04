@@ -15,7 +15,7 @@ height = 1.8
 radius = 0.4
 height = 1.8
 
-[node name="CharacterController" type="CharacterBody3D" unique_id=1749621568]
+[node name="CharacterController" type="CharacterBody3D" unique_id=1749621568 groups=["player"]]
 script = ExtResource("1_7er00")
 
 [node name="CharacterReplicator" type="FusionSharedReplicator" parent="." unique_id=550040161]
