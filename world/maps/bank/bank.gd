@@ -38,8 +38,13 @@ func _process(_delta: float) -> void:
 	if Fusion.is_master_client():
 		seconds_left = ceili(_round_timer.time_left)
 
-func _on_round_end() -> void:
-	GlobalEvents.request_end_round()
+func _on_round_end(player_id: int = -1) -> void:
+	var escaped_players = _van.get_escaped_players(player_id)
+	var results: Dictionary = _build_results(escaped_players)
+	
+	print("results: ", results)
+
+	GlobalEvents.request_end_round(results)
 
 func _on_add_cash_requested(amount: int) -> void:
 	if _replicator.has_authority():
@@ -62,6 +67,15 @@ func _on_escape_requested(player: PlayerController) -> void:
 			player_id
 		)
 
+func _build_results(escaped_players: Dictionary) -> Dictionary:
+	return {
+		"cash": cur_cash,
+		"quota": quota,
+		"escaped_players": escaped_players,
+		"total_players": Fusion.get_room().player_count,
+		"success": cur_cash >= quota and not escaped_players.is_empty()
+	}
+
 @rpc("any_peer", "call_remote", "reliable")
 func _add_cash(amount: int) -> void:
 	if not _replicator.has_authority():
@@ -73,13 +87,10 @@ func _add_cash(amount: int) -> void:
 func _escape(player_id: int) -> void:
 	if not _replicator.has_authority():
 		return
-
+	
 	if cur_cash < quota:
 		print("Steal more money!! (you need at least $"+str(quota)+" to leave)")
 		# Maybe replace this print with a HUD popup?
 		return
-
-	var escaped_players = _van.get_escaped_players(player_id)
-	print("Escaped players: ", escaped_players.keys())
-
-	GlobalEvents.request_end_round()
+	
+	_on_round_end(player_id)

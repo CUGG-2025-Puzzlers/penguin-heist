@@ -128,11 +128,11 @@ func request_cash_spawn(hand: Marker3D, player: CharacterBody3D) -> void:
 
 #region Round Events
 
-signal end_round_requested()
+signal end_round_requested(results: Dictionary)
 
-func request_end_round() -> void:
+func request_end_round(results: Dictionary) -> void:
 	print("Requesting to end round")
-	end_round_requested.emit()
+	end_round_requested.emit(results)
 
 signal escape_requested(player: PlayerController)
 
