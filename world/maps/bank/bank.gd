@@ -51,14 +51,16 @@ func _on_add_cash_requested(amount: int) -> void:
 		)
 
 func _on_escape_requested(player: PlayerController) -> void:
-	if cur_cash < quota:
-		print("Steal more money!! (you need at least $"+str(quota)+" to leave)")
-		return
+	var player_id = player._replicator.get_owner_id()
 	
-	var escaped_players = _van.get_escaped_players(player._replicator.get_owner_id())
-	escaped_players[player._replicator.get_owner_id()] = true
-
-	print("Escaped players: ", escaped_players.keys())
+	if _replicator.has_authority():
+		_escape(player_id)
+	else:
+		Fusion.rpc_to_player(
+			_replicator.get_owner_id(),
+			_escape,
+			player_id
+		)
 
 @rpc("any_peer", "call_remote", "reliable")
 func _add_cash(amount: int) -> void:
@@ -66,3 +68,18 @@ func _add_cash(amount: int) -> void:
 		return
 
 	cur_cash += amount
+
+@rpc("any_peer", "call_remote", "reliable")
+func _escape(player_id: int) -> void:
+	if not _replicator.has_authority():
+		return
+
+	if cur_cash < quota:
+		print("Steal more money!! (you need at least $"+str(quota)+" to leave)")
+		# Maybe replace this print with a HUD popup?
+		return
+
+	var escaped_players = _van.get_escaped_players(player_id)
+	print("Escaped players: ", escaped_players.keys())
+
+	GlobalEvents.request_end_round()
