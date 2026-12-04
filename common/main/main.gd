@@ -30,6 +30,7 @@ func _ready() -> void:
 	
 	GlobalEvents.menu_open_requested.connect(_on_menu_open_requested)
 	GlobalEvents.menu_close_requested.connect(_on_menu_close_requested)
+	GlobalEvents.menu_change_requested.connect(_change_menu)
 	
 	GlobalEvents.add_hud_requested.connect(_on_add_hud_requested)
 	GlobalEvents.remove_hud_requested.connect(_on_remove_hud_requested)
@@ -73,6 +74,13 @@ func _on_menu_open_requested(menu_id: Menu.ID) -> void:
 func _on_menu_close_requested() -> void:
 	print("Menu close request accepted. Attempting to close current menu")
 	_close_menu()
+
+## Event Handler for when a menu is requested to be changed.[br]
+## Attempts to open the menu given by [param menu_id]
+func _on_menu_change_requested(menu_id: Menu.ID) -> void:
+	var menu_name: String = Menu.ID.find_key(menu_id).capitalize()
+	print("Menu change request accepted. Attempting to change menu `%s`" % menu_name)
+	_change_menu(menu_id)
 
 ## Event Handler for when a HUD is requested to be added.[br]
 ## Attempts to add the HUD given by [param hud_id]
@@ -316,6 +324,17 @@ func _on_cash_spawn_requested(hand: Marker3D, player: CharacterBody3D) -> void:
 #region Round Functions
 func _on_end_round_requested(results: Dictionary) -> void:
 	#TODO: pause movement of all players/npcs, while showing a round end popup and sfx (like mario party i think?) 
-	GlobalEvents.request_map_change(Map.ID.GAME_LOBBY) # TODO: Replace with results screen/popup (maybe blur background)/map
+	await _change_menu(Menu.ID.RESULT)
+	
+	if _current_menu is ResultMenu:
+		_current_menu.display_results(results)
+
 
 #endregion
+
+#Helper function like one in connection_manager.gd, but with validation
+func _change_menu(menu_id: Menu.ID) -> void:
+	if _current_menu != null:
+		await _close_menu()
+
+	_load_menu(menu_id)
