@@ -34,7 +34,7 @@ func request_menu_open(menu_id: Menu.ID) -> void:
 func complete_menu_open() -> void:
 	print("Menu opened successfully")
 	menu_opened.emit()
-
+	
 signal menu_close_requested()
 signal menu_closed()
 
@@ -47,6 +47,14 @@ func request_menu_close() -> void:
 func complete_menu_close() -> void:
 	print("Menu closed successfully")
 	menu_closed.emit()
+
+signal menu_change_requested(menu_id: Menu.ID)
+
+## Emits a signal that a menu was requested to be changed.
+func request_menu_change(menu_id: Menu.ID) -> void:
+	var menu_name: String = Menu.ID.find_key(menu_id).capitalize()
+	print("Requesting to change menu `%s`" % menu_name)
+	menu_change_requested.emit(menu_id)
 
 #endregion
 
