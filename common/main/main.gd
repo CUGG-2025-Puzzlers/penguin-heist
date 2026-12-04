@@ -314,7 +314,7 @@ func _on_cash_spawn_requested(hand: Marker3D, player: CharacterBody3D) -> void:
 #endregion
 
 #region Round Functions
-func _on_end_round_requested() -> void:
+func _on_end_round_requested(results: Dictionary) -> void:
 	#TODO: pause movement of all players/npcs, while showing a round end popup and sfx (like mario party i think?) 
 	GlobalEvents.request_map_change(Map.ID.GAME_LOBBY) # TODO: Replace with results screen/popup (maybe blur background)/map
 
