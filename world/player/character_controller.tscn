@@ -48,7 +48,7 @@ bottom_radius = 0.05
 height = 0.15
 radial_segments = 10
 
-[node name="CharacterController" type="CharacterBody3D" unique_id=1749621568]
+[node name="CharacterController" type="CharacterBody3D" unique_id=1749621568 groups=["player"]]
 script = ExtResource("1_7er00")
 
 [node name="CharacterReplicator" type="FusionSharedReplicator" parent="." unique_id=550040161]
