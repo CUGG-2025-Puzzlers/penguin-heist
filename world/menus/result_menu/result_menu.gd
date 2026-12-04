@@ -1,7 +1,6 @@
 class_name ResultMenu 
 extends Menu
 
-@onready var _display_name_input: LineEdit = %DisplayNameInput
 @onready var _title				: Label = %Title
 @onready var _cash_label		: Label = %CashLabel
 @onready var _quota_bar			: ProgressBar = %QuotaBar
