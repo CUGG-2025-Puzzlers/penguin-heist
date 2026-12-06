@@ -7,6 +7,8 @@ extends Node3D
 @export var _money_spawn_markers: Array[Marker3D]
 @export var _npc_spawn_markers: Array[Marker3D]
 
+@export var _npc_navigation_target: Marker3D
+
 enum ID {
 	NONE,
 	TEST,
@@ -43,7 +45,8 @@ func _spawn_entity(entity_id: Entity.ID, markers: Array[Marker3D]) -> void:
 
 func _spawn_npc() -> void:
 	var i = 1
+	
 	for npc_spawn_marker in _npc_spawn_markers:
 		print("Spawning npc #" + str(i))
-		GlobalEvents.request_npc_spawn(npc_spawn_marker.global_position)
+		GlobalEvents.request_npc_spawn(npc_spawn_marker.global_position, _npc_navigation_target.global_position)
 		i += 1

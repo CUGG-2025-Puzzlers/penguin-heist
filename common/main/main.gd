@@ -126,9 +126,9 @@ func _on_entity_despawn_requested(entity: Entity) -> void:
 	print("Entity despawn request accepted. Despawning entity `%s`" % entity.name)
 	_despawn_entity(entity)
 
-func _on_npc_spawn_requested(pos: Vector3) -> void:
+func _on_npc_spawn_requested(pos: Vector3, destination: Vector3) -> void:
 	print("NPC spawn request accepted. Spawning NPC")
-	_spawn_npc(pos)
+	_spawn_npc(pos, destination)
 
 #endregion
 
@@ -362,7 +362,7 @@ func _on_player_names_requested() -> void:
 
 #region NPC Functions
 
-func _spawn_npc(pos: Vector3) -> void:
+func _spawn_npc(pos: Vector3, destination: Vector3) -> void:
 		
 	var npc = _npc_spawner.spawn() as NPC
 	if npc == null:
@@ -370,6 +370,7 @@ func _spawn_npc(pos: Vector3) -> void:
 		return
 	
 	npc.global_position = pos
+	npc.set_destination(destination)
 
 #endregion
 

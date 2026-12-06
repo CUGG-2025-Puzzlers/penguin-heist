@@ -49,12 +49,13 @@ albedo_color = Color(0.9529412, 0.96862745, 0, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_l6v6b"]
 size = Vector3(2.5449219, 1, 1.7860107)
 
-[node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers", "_npc_spawn_markers")]
+[node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers", "_npc_spawn_markers", "_npc_navigation_target")]
 script = ExtResource("1_i5hdh")
 _player_spawn_markers = [NodePath("PlayerSpawnMarker/Marker3D"), NodePath("PlayerSpawnMarker/Marker3D2"), NodePath("PlayerSpawnMarker/Marker3D3"), NodePath("PlayerSpawnMarker/Marker3D4")]
 _fish_spawn_markers = [NodePath("FishSpawn1"), NodePath("FishSpawn2")]
 _money_spawn_markers = [NodePath("MoneySpawn1"), NodePath("MoneySpawn2")]
 _npc_spawn_markers = [NodePath("NPCSpawnMarker/NPCSpawn1"), NodePath("NPCSpawnMarker/NPCSpawn2")]
+_npc_navigation_target = NodePath("NavTarget")
 
 [node name="MapReplicator" type="FusionSharedReplicator" parent="." unique_id=1859141942]
 owner_mode = 3
@@ -190,3 +191,6 @@ shape = SubResource("BoxShape3D_l6v6b")
 
 [node name="Snowpile" parent="." unique_id=297806172 instance=ExtResource("9_oa2u1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.165258, -0.48821795, 31.505674)
+
+[node name="NavTarget" type="Marker3D" parent="." unique_id=1637657589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.299999, 0, 31.7)

@@ -39,10 +39,16 @@ func _handle_gravity(delta: float) -> void:
 	velocity += get_gravity() * delta
 
 func _handle_movement() -> void:
-	var direction := Vector3.RIGHT if can_move else Vector3.ZERO
-
+	var next_position := _navigation_agent.get_next_path_position()
+	var direction := next_position - global_position
+	direction.y = 0
+	direction = direction.normalized()
+	
 	velocity.x = direction.x * movement_speed
 	velocity.z = direction.z * movement_speed
-
+	
 	if direction != Vector3.ZERO:
 		look_at(global_position + direction, Vector3.UP)
+
+func set_destination(destination: Vector3) -> void:
+	_navigation_agent.target_position = destination
