@@ -46,11 +46,19 @@ func _process(_delta: float) -> void:
 		seconds_left = ceili(_round_timer.time_left)
 
 func _on_round_end(player_id: int = -1) -> void:
+	if not _replicator.has_authority():
+		return
+	
 	var escaped_players = _van.get_escaped_players(player_id)
 	var results: Dictionary = _build_results(escaped_players)
 	
 	print("results: ", results)
 
+	Fusion.rpc(_receive_round_results, results)
+
+@rpc("authority", "call_local", "reliable")
+func _receive_round_results(results: Dictionary) -> void:
+	_round_timer.stop()
 	GlobalEvents.request_end_round(results)
 
 func _on_add_cash_requested(amount: int) -> void:
