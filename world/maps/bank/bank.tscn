@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://ccbg2pf0vtams" path="res://world/maps/rooms/Office.tscn" id="6_mc3dx"]
 [ext_resource type="PackedScene" uid="uid://dmk3vk88o3ylp" path="res://world/maps/van/van.tscn" id="7_rdmhx"]
 [ext_resource type="PackedScene" uid="uid://51apqe7mulp2" path="res://world/maps/oddly_convenient_rock/rock.tscn" id="8_hbdvm"]
+[ext_resource type="PackedScene" uid="uid://dhhdklc3vtyh" path="res://world/items/snowpile/snowpile.tscn" id="9_oa2u1"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
 property_count = 2
@@ -132,3 +133,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.200001, -0.3, 32.5)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ExtractionZone" unique_id=1393745789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.361977, 4.7683716e-07, 34.090496)
 shape = SubResource("BoxShape3D_l6v6b")
+
+[node name="Snowpile" parent="." unique_id=297806172 instance=ExtResource("9_oa2u1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.165258, -0.48821795, 31.505674)

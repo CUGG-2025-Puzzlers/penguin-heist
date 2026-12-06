@@ -58,7 +58,7 @@ func request_player_spawn(pos: Vector3) -> void:
 	print("Requesting to spawn player")
 	player_spawn_requested.emit(pos)
 
-signal snowball_throw_requested(spawn_marker: Marker3D)
+signal snowball_throw_requested(spawn_marker: Marker3D, thrower: Node3D)
 
 func request_snowball_throw(spawn_marker: Marker3D, thrower: Node3D) -> void:
 	print("Requesting to throw a snowball")

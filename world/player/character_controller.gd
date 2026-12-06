@@ -66,12 +66,7 @@ var snowballCount = 0
 var cursor_locked = true
 
 var held_fish = null
-var slapping = false
 
-func _physics_process(delta):
-	check_hover_collision()
-	
-	snowballThrow()
 
 enum State {
 	STANDING,
@@ -96,6 +91,7 @@ func _ready() -> void:
 	look_rotation.x = _head.rotation.x
 	_face.visible = Fusion.is_connected_to_photon() and not _replicator.has_authority()
 	
+	update_snowball_counter()
 	GlobalEvents.request_add_hud(HUD.ID.PLAYER)
 
 func _physics_process(delta: float) -> void:
@@ -319,11 +315,14 @@ func _use_held_item() -> void:
 	if held_item is Cash:
 		return #Maybe add throw function here?
 
-	if can_throw:
-		can_throw = false
-		_item_use_timer.start()
-		
-		GlobalEvents.request_snowball_throw(_snowball_pos, self)
+	if not can_throw or snowballCount <= 0:
+		return
+
+	snowballCount -= 1
+	update_snowball_counter()
+	can_throw = false
+	_item_use_timer.start()
+	GlobalEvents.request_snowball_throw(_snowball_pos, self)
 
 func _on_item_use_timer_timeout() -> void:
 	can_throw = true
@@ -424,92 +423,14 @@ func receive_snowball_hit(vel: Vector3) -> void:
 	if _replicator.has_authority():
 		snowball_hit(vel)
 
-		if item:
-			current_interactable = item
-			current_interactable.show_prompt()
 
 func hide_current_prompt():
 	if current_interactable:
 		current_interactable.hide_prompt()
 		current_interactable = null
 
-func _ready() -> void:
-	update_snowball_counter()
 
 
-func snowballThrow():
-	if held_fish:
-		if Input.is_action_just_released("input_throw"):
-			slap()
-		return
-
-	if Input.is_action_just_released("input_throw") && canThrow:
-		var snowballins = snowball.instantiate()
-		
-		if snowballCount <= 0:
-			return
-		
-		snowballCount -= 1
-		update_snowball_counter()
-		snowballins.position = $ProtoController/Head/snowballpos.global_position
-		get_tree().current_scene.add_child(snowballins)
-		
-		canThrow = false
-		$ProtoController/item_use_timer.start()
-		
-		var force = -0.5
-		var upDirection = 0.05
-		
-		var playerRotation = $ProtoController/Head.global_transform.basis.z.normalized()
-		
-		snowballins.apply_central_impulse(playerRotation * force + Vector3(0, upDirection, 0))
-		
-
-func _on_item_use_timer_timeout():
-	canThrow = true
-
-
-func activate():
-	if held_fish:
-		held_fish.drop()
-		held_fish = null
-		return
-
-	if not raycast.is_colliding():
-		return
-
-	var hit = raycast.get_collider()
-	if hit == null:
-		return
-
-	var item = hit.get_parent()
-	if item and item.has_method("pick_up"):
-		hide_current_prompt()
-		held_fish = item
-		item.pick_up($ProtoController/Head/Camera3D)
-
-func _unhandled_input(event):
-	if event.is_action_pressed("interact"):
-		activate()
-
-
-func slap():
-	if slapping:
-		return
-
-	slapping = true
-	var swing = create_tween()
-	swing.tween_property(held_fish, "rotation_degrees:y", 180.0 + 65.0, 0.10)
-	swing.tween_property(held_fish, "rotation_degrees:y", 180.0, 0.18)
-
-	raycast.force_raycast_update()
-	var target = raycast.get_collider()
-
-	if target is RigidBody3D and raycast.global_position.distance_to(raycast.get_collision_point()) < 2.5:
-		target.apply_central_impulse(-raycast.global_basis.z * 8.0)
-
-	await swing.finished
-	slapping = false
 
 
 func refill_snowballs() -> void:
