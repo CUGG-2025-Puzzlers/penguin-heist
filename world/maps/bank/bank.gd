@@ -1,12 +1,14 @@
 extends Map
 
-@export var round_time : int
 @export var quota : int = 800
 
 @onready var _round_timer : Timer = %RoundTimer
 @onready var _replicator : FusionSharedReplicator = %MapReplicator
 
 @onready var _van: Van = %Van
+
+var round_time : int
+var player_names: Dictionary
 
 var cur_cash : int = -1:
 	set(value):
@@ -24,6 +26,10 @@ var seconds_left : int:
 
 func _ready() -> void:
 	super._ready()
+	
+	if Fusion.is_master_client():
+		player_names = get_player_names()
+		print("Players: " + str(player_names))
 	
 	GlobalEvents.escape_requested.connect(_on_escape_requested)
 	GlobalEvents.add_cash_requested.connect(_on_add_cash_requested)
@@ -68,13 +74,32 @@ func _on_escape_requested(player: PlayerController) -> void:
 		)
 
 func _build_results(escaped_players: Dictionary) -> Dictionary:
+	var players := {}
+	
+	for player_id in player_names:
+		players[player_id] = {
+			"username": player_names[player_id],
+			"escaped": escaped_players.has(player_id)
+		}
+	
 	return {
 		"cash": cur_cash,
 		"quota": quota,
-		"escaped_players": escaped_players,
-		"total_players": Fusion.get_room().player_count,
+		"players": players,
+		"total_players": players.size(),
 		"success": cur_cash >= quota and not escaped_players.is_empty()
 	}
+
+func get_player_names() -> Dictionary:
+	var players := {}
+	
+	for player in Fusion.get_room().get_players():
+		print(player)
+		print(player.number)
+		print(player.name)
+		players[player.number] = player.name
+	
+	return players
 
 @rpc("any_peer", "call_remote", "reliable")
 func _add_cash(amount: int) -> void:
