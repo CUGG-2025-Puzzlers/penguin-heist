@@ -41,6 +41,7 @@ func _ready() -> void:
 	GlobalEvents.entity_spawn_requested.connect(_on_entity_spawn_requested)
 	GlobalEvents.bound_entity_spawn_requested.connect(_on_bound_entity_spawn_requested)
 	GlobalEvents.entity_despawn_requested.connect(_on_entity_despawn_requested)
+	GlobalEvents.npc_spawn_requested.connect(_on_npc_spawn_requested)
 
 	GlobalEvents.end_round_requested.connect(_on_end_round_requested)
 
@@ -124,6 +125,10 @@ func _on_bound_entity_spawn_requested(
 func _on_entity_despawn_requested(entity: Entity) -> void:
 	print("Entity despawn request accepted. Despawning entity `%s`" % entity.name)
 	_despawn_entity(entity)
+
+func _on_npc_spawn_requested(pos: Vector3) -> void:
+	print("NPC spawn request accepted. Spawning NPC")
+	_spawn_npc(pos)
 
 #endregion
 
@@ -352,6 +357,19 @@ func _throw_snowball(spawn_marker: Marker3D, thrower: Node3D) -> void:
 
 func _on_player_names_requested() -> void:
 	GlobalEvents.provide_player_names(get_player_names())
+
+#endregion
+
+#region NPC Functions
+
+func _spawn_npc(pos: Vector3) -> void:
+		
+	var npc = _npc_spawner.spawn() as NPC
+	if npc == null:
+		print("Error spawning NPC")
+		return
+	
+	npc.global_position = pos
 
 #endregion
 

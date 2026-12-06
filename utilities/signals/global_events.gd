@@ -131,6 +131,16 @@ func provide_player_names(players: Dictionary) -> void:
 
 #endregion
 
+#region NPC Events
+
+signal npc_spawn_requested(pos: Vector3)
+
+func request_npc_spawn(pos: Vector3) -> void:
+	print("Requesting to spawn npc")
+	npc_spawn_requested.emit(pos)
+
+#endregion
+
 #region HUD Show/Hide
 
 signal add_hud_requested(hud_id: HUD.ID)
