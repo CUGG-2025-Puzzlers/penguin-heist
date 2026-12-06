@@ -79,8 +79,6 @@ var snowballCount = 0
 var cursor_locked = true
 
 var held_fish = null
-var slapping = false
-
 
 
 enum State {
@@ -112,9 +110,10 @@ func _ready() -> void:
 	look_rotation.y = rotation.y
 	look_rotation.x = _head.rotation.x
 	_face.visible = Fusion.is_connected_to_photon() and not _replicator.has_authority()
-	
+
 	if not Fusion.is_connected_to_photon() or _replicator.has_authority():
 		update_snowball_counter()
+
 
 func _physics_process(delta: float) -> void:
 	# Prevent other players from controlling this character
@@ -349,6 +348,7 @@ func _use_held_item() -> void:
 	
 	GlobalEvents.request_entity_spawn(Entity.ID.SNOWBALL, _snowball_pos)
 
+
 func _on_item_use_timer_timeout() -> void:
 	can_throw = true
 
@@ -558,17 +558,11 @@ func _update_waddle() -> void:
 		_waddle_distance -= waddle_step_distance
 		AudioManager.play_3d(AudioManager.SFX.WADDLE_STEP, global_position)
 
-		if item:
-			current_interactable = item
-			current_interactable.show_prompt()
 
 func hide_current_prompt():
 	if current_interactable:
 		current_interactable.hide_prompt()
 		current_interactable = null
-
-func _ready() -> void:
-	update_snowball_counter()
 
 
 func snowballThrow():
@@ -639,5 +633,6 @@ func slap():
 
 	await swing.finished
 	slapping = false
+
 
 

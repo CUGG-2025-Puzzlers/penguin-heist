@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" path="res://world/huds/lockdown_hud/lockdown_hud.tscn" id="18_lockdown_hud"]
 [ext_resource type="PackedScene" path="res://world/props/keycard_scanner/keycard_scanner.tscn" id="19_scanner"]
 
+
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
 property_count = 2
 properties/0/path = NodePath(".:seconds_left")
@@ -382,3 +383,4 @@ sweep_time = 3.0
 [node name="LockdownHUD" parent="." unique_id=930284717 instance=ExtResource("18_lockdown_hud")]
 
 [editable path="SafeHallwayGate/ExitSensor"]
+

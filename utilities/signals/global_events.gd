@@ -153,6 +153,7 @@ func request_player_spawn(pos: Vector3) -> void:
 signal player_names_requested()
 signal player_names_received(players: Dictionary)
 
+
 func request_player_names() -> void:
 	player_names_requested.emit()
 
