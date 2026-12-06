@@ -24,8 +24,15 @@ func display_results(results: Dictionary) -> void:
 		_title.text = "Heist Successful!"
 	else:
 		_title.text = "Heist Failed..."
-
+	
 	_cash_label.text = "$%d / $%d" % [results["cash"], results["quota"]]
-
+	
 	_quota_bar.max_value = results["quota"]
 	_quota_bar.value = results["cash"]
+	
+	for player in results["players"].values():
+		var label := Label.new()
+		var status := "Escaped!" if player["escaped"] else "Left Behind..."
+		
+		label.text = "%s - %s" % [player["username"], status]
+		_players_container.add_child(label)
