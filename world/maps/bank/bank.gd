@@ -59,7 +59,6 @@ func _on_round_end(player_id: int = -1) -> void:
 @rpc("authority", "call_local", "reliable")
 func _receive_round_results(results: Dictionary) -> void:
 	_round_timer.stop()
-
 	GlobalEvents.request_end_round(results)
 
 func _on_add_cash_requested(amount: int) -> void:
