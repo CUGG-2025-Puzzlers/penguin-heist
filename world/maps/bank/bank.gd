@@ -28,8 +28,9 @@ func _ready() -> void:
 	super._ready()
 	
 	if Fusion.is_master_client():
-		player_names = get_player_names()
-		print("Players: " + str(player_names))
+		GlobalEvents.player_names_received.connect(_on_player_names_received)
+	
+	GlobalEvents.request_player_names()
 	
 	GlobalEvents.escape_requested.connect(_on_escape_requested)
 	GlobalEvents.add_cash_requested.connect(_on_add_cash_requested)
@@ -90,16 +91,9 @@ func _build_results(escaped_players: Dictionary) -> Dictionary:
 		"success": cur_cash >= quota and not escaped_players.is_empty()
 	}
 
-func get_player_names() -> Dictionary:
-	var players := {}
-	
-	for player in Fusion.get_room().get_players():
-		print(player)
-		print(player.number)
-		print(player.name)
-		players[player.number] = player.name
-	
-	return players
+func _on_player_names_received(players: Dictionary) -> void:
+	player_names = players
+	print("Players: ", player_names)
 
 @rpc("any_peer", "call_remote", "reliable")
 func _add_cash(amount: int) -> void:

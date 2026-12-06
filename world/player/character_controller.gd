@@ -72,9 +72,14 @@ enum State {
 	RECOVERING
 }
 
+var display_name : String
+
 #region Node Overrides
 
 func _ready() -> void:
+	if _replicator.has_authority():
+		display_name = GameSettings.display_name
+	
 	_ragdoll_spawner.spawned.connect(_on_ragdoll_spawned)
 	
 	if Fusion.is_connected_to_photon() and _replicator.has_authority():

@@ -72,6 +72,15 @@ func request_snowball_throw(spawn_marker: Marker3D, thrower: Node3D) -> void:
 	print("Requesting to throw a snowball")
 	snowball_throw_requested.emit(spawn_marker, thrower)
 
+signal player_names_requested()
+signal player_names_received(players: Dictionary)
+
+func request_player_names() -> void:
+	player_names_requested.emit()
+
+func provide_player_names(players: Dictionary) -> void:
+	player_names_received.emit(players)
+
 #endregion
 
 #region HUD Show/Hide

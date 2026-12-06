@@ -38,6 +38,7 @@ func _ready() -> void:
 	
 	GlobalEvents.player_spawn_requested.connect(_on_player_spawn_requested)
 	GlobalEvents.snowball_throw_requested.connect(_on_snowball_throw_requested)
+	GlobalEvents.player_names_requested.connect(_on_player_names_requested)
 	
 	GlobalEvents.money_spawn_requested.connect(_on_money_spawn_requested)
 	GlobalEvents.fish_spawn_requested.connect(_on_fish_spawn_requested)
@@ -286,6 +287,9 @@ func _throw_snowball(spawn_marker: Marker3D, thrower: Node3D) -> void:
 	var launch_direction: Vector3 = -spawn_marker.global_basis.z
 	snowball.launch(launch_direction)
 
+func _on_player_names_requested() -> void:
+	GlobalEvents.provide_player_names(get_player_names())
+
 #endregion
 
 #region Map Functions
@@ -337,5 +341,14 @@ func _on_end_round_requested(results: Dictionary) -> void:
 func _change_menu(menu_id: Menu.ID) -> void:
 	if _current_menu != null:
 		await _close_menu()
-
+	
 	_load_menu(menu_id)
+
+func get_player_names() -> Dictionary:
+	var players := {}
+	
+	for player in _players_root.get_children():
+		if player is PlayerController:
+			players[player._replicator.get_owner_id()] = player.display_name
+	
+	return players
