@@ -5,19 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://bb7am1xds1tct" path="res://world/cosmetics/Security Hat by Casey Tumbers - 46Bl5Ook_xw.glb" id="3_xyxc1"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_7er00"]
-property_count = 2
-properties/0/path = NodePath(".:ragdoll_visible")
-properties/0/max_array_capacity = 0
-properties/0/interface_tag = ""
-properties/0/interpolate = 0
-properties/0/element_type = 0
-properties/0/element_class_name = ""
-properties/1/path = NodePath(".:display_name")
-properties/1/max_array_capacity = 0
-properties/1/interface_tag = ""
-properties/1/interpolate = 0
-properties/1/element_type = 0
-properties/1/element_class_name = ""
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
 radius = 0.4
@@ -59,6 +46,7 @@ radial_segments = 10
 
 [node name="NPC" type="CharacterBody3D" unique_id=1749621568]
 script = ExtResource("1_dete1")
+movement_speed = null
 
 [node name="NPCReplicator" type="FusionSharedReplicator" parent="." unique_id=550040161]
 owner_mode = 1
@@ -68,6 +56,13 @@ root_snap_distance = 10.0
 unique_name_in_owner = true
 process_priority = -2147483647
 process_physics_priority = -2147483647
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=17285203]
+unique_name_in_owner = true
+avoidance_enabled = true
+height = 1.8
+radius = 0.4
+max_speed = 3.0
 
 [node name="CharacterCollider" type="CollisionShape3D" parent="." unique_id=932706275]
 unique_name_in_owner = true

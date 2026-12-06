@@ -47,6 +47,10 @@ unique_name_in_owner = true
 spawnable_scenes = Array[PackedScene]([ExtResource("2_qfc1f")])
 unique_name_in_owner = true
 
+[node name="NPCRoot" type="Node3D" parent="World" unique_id=672043596]
+
+[node name="NPCSpawner" type="FusionSpawner" parent="World/NPCRoot" unique_id=1072677900]
+
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=744466819]
 process_mode = 1
 
