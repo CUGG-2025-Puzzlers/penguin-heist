@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://ccbg2pf0vtams"]
 
+[ext_resource type="PackedScene" uid="uid://080l1t08cap3" path="res://world/props/alarm/alarm.tscn" id="1_ifmag"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_carpt"]
 albedo_color = Color(0.2492381, 0.24556175, 0.022545744, 1)
 
@@ -155,3 +157,6 @@ light_size = 0.1
 shadow_enabled = true
 omni_range = 7.0
 omni_attenuation = 2.0
+
+[node name="Alarm" parent="." unique_id=1596823090 instance=ExtResource("1_ifmag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, 22)
