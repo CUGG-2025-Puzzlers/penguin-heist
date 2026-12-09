@@ -144,7 +144,7 @@ size = Vector3(17.800001, 3, 1)
 material = SubResource("StandardMaterial3D_8s5ki")
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1275450907]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 11, 0.85, 29.525002)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 11, 0.75, 29.525002)
 operation = 2
 radius = 1.3000001
 height = 1.25
