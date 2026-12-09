@@ -109,6 +109,10 @@ func _on_player_spawn_requested(pos: Vector3) -> void:
 	print("Player spawn request accepted. Spawning player")
 	_spawn_player(pos)
 
+func _on_entity_spawn_requested(entity_uid: UIDs., spawn_marker: Marker3D) -> void:
+	print("Entity spawn request accepted. Spawning %s at %s")
+	
+
 ## Event Handler for when a snowball is requested to be thrown.[br]
 ## Attempts to spawn and throw the snowball from the marker given by 
 ## [param spawn_marker]

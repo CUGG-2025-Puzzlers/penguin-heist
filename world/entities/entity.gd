@@ -9,3 +9,6 @@ enum ID {
 	JELLY,
 	SQUID,
 }
+
+func on_spawn() -> void:
+	pass

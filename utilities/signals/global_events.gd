@@ -27,18 +27,31 @@ func complete_map_change() -> void:
 	print("Map change completed")
 	map_changed.emit()
 
-signal money_spawn_requested(pos: Vector3)
+signal entity_spawn_requested(entity_id: Entity.ID, marker: Marker3D)
+signal bound_entity_spawn_requested(entity_id: Entity.ID, marker: Marker3D, target_node: Node3D)
+signal entity_despawn_requested(entity: Entity)
 
-func request_money_spawn(pos: Vector3):
-	print("Requesting to spawn money pile")
-	money_spawn_requested.emit(pos)
+func request_entity_spawn(entity_id: Entity.ID, marker: Marker3D) -> void:
+	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()
+	print("Requesting to spawn entity `%s` at %s" % [entity_name, marker.global_position])
+	entity_spawn_requested.emit(entity_id, marker)
 
-signal fish_spawn_requested(pos: Vector3)
+func request_bound_entity_spawn(
+		entity_id: Entity.ID,
+		marker: Marker3D,
+		target_node: Node3D
+) -> void:
+	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()
+	print("Requesting to spawn entity `%s` at %s, bound to `%s`" % (
+			[entity_name, marker.global_position, target_node.name])
+	)
+	bound_entity_spawn_requested.emit(entity_id, marker, target_node)
 
-func request_fish_spawn(pos: Vector3) -> void:
-	print("Requesting to spawn fish")
-	fish_spawn_requested.emit(pos)
+func request_entity_despawn(entity: Entity) -> void:
+	print("Requesting to despawn entity `%s` at %s" % entity.name)
+	entity_despawn_requested.emit(entity)
 
+# TODO: Remove after adding bound entity spawn
 signal cash_spawn_requested(pos: Vector3)
 
 func request_cash_spawn(hand: Marker3D, player: CharacterBody3D) -> void:
