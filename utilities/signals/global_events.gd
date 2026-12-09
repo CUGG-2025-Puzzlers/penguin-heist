@@ -133,11 +133,11 @@ func provide_player_names(players: Dictionary) -> void:
 
 #region NPC Events
 
-signal npc_spawn_requested(pos: Vector3, destination: Vector3)
+signal npc_spawn_requested(pos: Vector3, route: Array[Marker3D])
 
-func request_npc_spawn(pos: Vector3, destination: Vector3) -> void:
+func request_npc_spawn(pos: Vector3, route: Array[Marker3D]) -> void:
 	print("Requesting to spawn npc")
-	npc_spawn_requested.emit(pos, destination)
+	npc_spawn_requested.emit(pos, route)
 
 #endregion
 

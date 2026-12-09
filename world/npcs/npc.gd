@@ -5,8 +5,19 @@ extends CharacterBody3D
 @export var can_move      : bool = true
 @export var has_gravity   : bool = true
 
+@export var vision_range: float = 10
+@export var fov: float = 100
+
+@onready var _head: Node3D = %CharacterHead
+
 @onready var _replicator: FusionSharedReplicator = %NPCReplicator
 @onready var _navigation_agent: NavigationAgent3D = %NavigationAgent3D
+
+@onready var _pause_timer : Timer = %PauseTimer
+var _patrol_route : Array[Marker3D]
+var _patrol_index: int = 0
+
+var _visible_players : Array[PlayerController]
 
 enum State {
 	IDLE,
@@ -18,15 +29,24 @@ enum State {
 
 var state: State = State.IDLE
 
+func _ready() -> void:
+	_pause_timer.timeout.connect(_on_pause_timer_timeout)
+
 func _physics_process(delta: float) -> void:
 	if Fusion.is_connected_to_photon() and not _replicator.has_authority():
 		return
 	
+	_update_visible_players()
+	
+	match state:
+		State.IDLE:
+			_handle_idle()
+		State.PATROL:
+			_handle_patrol()
+		
 	# Apply gravity to velocity
 	if has_gravity:
 		_handle_gravity(delta)
-	
-	_handle_movement()
 	
 	move_and_slide()	
 	
@@ -50,5 +70,89 @@ func _handle_movement() -> void:
 	if direction != Vector3.ZERO:
 		look_at(global_position + direction, Vector3.UP)
 
+func start_patrol(route: Array[Marker3D]) -> void:
+	if route.is_empty():
+		return
+
+	_patrol_route = route
+	_patrol_index = 0
+	resume_patrol()
+
+func resume_patrol() -> void:
+	if _patrol_route.is_empty():
+		return
+
+	state = State.PATROL
+	set_destination(_patrol_route[_patrol_index].global_position)
+
+func _on_pause_timer_timeout() -> void:
+	if state != State.IDLE:
+		return
+	
+	_patrol_index = (_patrol_index + 1) % _patrol_route.size()
+	set_destination(_patrol_route[_patrol_index].global_position)
+	state = State.PATROL
+
 func set_destination(destination: Vector3) -> void:
 	_navigation_agent.target_position = destination
+
+func _handle_patrol() -> void:
+	if not can_move:
+		_handle_idle()
+		return
+	
+	if _navigation_agent.is_navigation_finished() and _patrol_index < _patrol_route.size():
+		state = State.IDLE
+		_handle_idle()
+		
+		if not _navigation_agent.is_target_reached():
+			print("Patrol point unreachable")
+		
+		_pause_timer.start()
+		return
+	
+	_handle_movement()
+
+func _handle_idle() -> void:
+	velocity.x = 0
+	velocity.z = 0
+
+func _update_visible_players() -> void:
+	_visible_players.clear()
+	
+	for player in get_tree().get_nodes_in_group("players"):
+		if player is PlayerController and _can_see_player(player):
+			_visible_players.append(player)
+
+func _can_see_player(player: PlayerController) -> bool:
+	if global_position.distance_to(player.global_position) > vision_range:
+		return false
+	
+	if not _is_in_fov(player):
+		return false
+		
+	return _has_los(player)
+
+#NOTE: Copied straight from ChatGPT, don't understand exactly what it's doing, lazy to read
+func _is_in_fov(player: PlayerController) -> bool:
+	var forward := -global_basis.z.normalized()
+	var direction := player.global_position - global_position
+
+	direction.y = 0
+	direction = direction.normalized()
+
+	var threshold := cos(deg_to_rad(fov / 2.0))
+
+	return forward.dot(direction) >= threshold
+
+#NOTE: also copied this from ChatGPT, also haven't read into what this is doing
+func _has_los(player: PlayerController) -> bool:
+	var space_state := get_world_3d().direct_space_state
+	
+	var query := PhysicsRayQueryParameters3D.create(_head.global_position, player.global_position + Vector3.UP)
+	
+	query.exclude = [get_rid()]
+	
+	var result := space_state.intersect_ray(query)
+	
+	return not result.is_empty() and result.collider == player
