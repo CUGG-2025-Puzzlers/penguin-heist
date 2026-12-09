@@ -8,16 +8,34 @@ extends CharacterBody3D
 @export var vision_range: float = 10
 @export var fov: float = 100
 
+@export var chase_memory: float = 3.0
+
 @onready var _head: Node3D = %CharacterHead
 
 @onready var _replicator: FusionSharedReplicator = %NPCReplicator
 @onready var _navigation_agent: NavigationAgent3D = %NavigationAgent3D
 
 @onready var _pause_timer : Timer = %PauseTimer
+@onready var _chase_timer : Timer = %ChaseTimer
+
+var _lost_target: bool = false
+
 var _patrol_route : Array[Marker3D]
 var _patrol_index: int = 0
 
 var _visible_players : Array[PlayerController]
+
+var _target_player: PlayerController
+
+var _eye_materials: Dictionary[MeshInstance3D, Material] = {}
+
+var state: State = State.IDLE:
+	set(value):
+		if state == value:
+			return
+
+		state = value
+		_update_eyes()
 
 enum State {
 	IDLE,
@@ -27,23 +45,28 @@ enum State {
 	STUNNED
 }
 
-var state: State = State.IDLE
-
 func _ready() -> void:
 	_pause_timer.timeout.connect(_on_pause_timer_timeout)
+	_chase_timer.timeout.connect(_on_chase_timer_timeout)
+	
+	for eye in [%LeftEye, %LeftEye2, %RightEye, %RightEye2]:
+		_eye_materials[eye] = eye.material_override
+	
 
 func _physics_process(delta: float) -> void:
 	if Fusion.is_connected_to_photon() and not _replicator.has_authority():
 		return
 	
 	_update_visible_players()
-	_check_restricted_access()
+	_check_crime()
 	
 	match state:
 		State.IDLE:
 			_handle_idle()
 		State.PATROL:
 			_handle_patrol()
+		State.CHASING:
+			_handle_chasing()
 		
 	# Apply gravity to velocity
 	if has_gravity:
@@ -158,7 +181,63 @@ func _has_los(player: PlayerController) -> bool:
 	
 	return not result.is_empty() and result.collider == player
 
-func _check_restricted_access() -> void:
+func _check_crime() -> void:
 	for player in _visible_players:
-		if player.in_restricted_area:
-			print("Trespassing detected")
+		if player.in_restricted_area or player.held_item is Cash:
+			_start_chase(player)
+			return
+
+func _start_chase(player: PlayerController) -> void:
+	if state == State.CHASING:
+		return
+	
+	_pause_timer.stop()
+	_target_player = player
+	state = State.CHASING
+	set_destination(player.global_position)
+
+func _handle_chasing() -> void:
+	if not can_move:
+		_handle_idle()
+		return
+	
+	if not is_instance_valid(_target_player):
+		_end_chase()
+		return
+	
+	if _visible_players.has(_target_player):
+		_chase_timer.stop()
+		_lost_target = false
+	elif _chase_timer.is_stopped() and not _lost_target:
+		_chase_timer.start()
+	
+	if not _lost_target:
+		if _navigation_agent.target_position.distance_to(_target_player.global_position) > 0.5:
+			set_destination(_target_player.global_position)
+	
+	if _navigation_agent.is_navigation_finished():
+		_handle_idle()
+		
+		if _lost_target:
+			_end_chase()
+		
+		return
+	
+	_handle_movement()
+
+func _end_chase() -> void:
+	_target_player = null
+	_chase_timer.stop()
+	_lost_target = false
+	state = State.IDLE
+	resume_patrol()
+
+func _on_chase_timer_timeout() -> void:
+	_lost_target = true
+
+func _update_eyes() -> void:
+	for eye in _eye_materials:
+		if state == State.CHASING:
+			eye.material_override = _eye_materials[eye]
+		else:
+			eye.material_override = null

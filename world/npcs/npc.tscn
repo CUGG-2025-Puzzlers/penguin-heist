@@ -2,9 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bt0mj8u7lls57" path="res://world/npcs/npc.gd" id="1_dete1"]
 [ext_resource type="PackedScene" uid="uid://4v4fgigkhaq" path="res://world/player/ragdoll.tscn" id="1_x6rej"]
+[ext_resource type="Shader" uid="uid://kxp0ypn21wqq" path="res://world/npcs/eye.gdshader" id="2_6txl2"]
 [ext_resource type="PackedScene" uid="uid://bb7am1xds1tct" path="res://world/cosmetics/Security Hat by Casey Tumbers - 46Bl5Ook_xw.glb" id="3_xyxc1"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_7er00"]
+property_count = 1
+properties/0/path = NodePath(":state")
+properties/0/max_array_capacity = 0
+properties/0/interface_tag = ""
+properties/0/interpolate = 0
+properties/0/element_type = 0
+properties/0/element_class_name = ""
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
 radius = 0.4
@@ -17,6 +25,13 @@ albedo_color = Color(0.14, 0.1232, 0.1064, 1)
 radius = 0.4
 height = 1.8
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rtv5f"]
+render_priority = 0
+shader = ExtResource("2_6txl2")
+shader_parameter/eye_color = Color(1, 1, 1, 1)
+shader_parameter/angle = -0.29999996674999996
+shader_parameter/cut_height = 0.02
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyxc1"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_kyxc1"]
@@ -26,6 +41,13 @@ bottom_radius = 0.075
 height = 0.1
 radial_segments = 10
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7er00"]
+render_priority = 0
+shader = ExtResource("2_6txl2")
+shader_parameter/eye_color = Color(0, 0, 0, 1)
+shader_parameter/angle = -0.29999996674999996
+shader_parameter/cut_height = 0.02
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_sontw"]
 top_radius = 0.05
 bottom_radius = 0.05
@@ -33,6 +55,20 @@ height = 0.048461914
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq8a6"]
 albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_htm54"]
+render_priority = 0
+shader = ExtResource("2_6txl2")
+shader_parameter/eye_color = Color(1, 1, 1, 1)
+shader_parameter/angle = 0.3
+shader_parameter/cut_height = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1fwb4"]
+render_priority = 0
+shader = ExtResource("2_6txl2")
+shader_parameter/eye_color = Color(0, 0, 0, 1)
+shader_parameter/angle = 0.3
+shader_parameter/cut_height = 0.02
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7er00"]
 albedo_color = Color(0.91764706, 0.5764706, 0.22352941, 1)
@@ -85,20 +121,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 unique_name_in_owner = true
 
 [node name="LeftEye" type="MeshInstance3D" parent="Body/CharacterHead/Face" unique_id=29886845]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.15, -0.29999995, -0.36)
+material_override = SubResource("ShaderMaterial_rtv5f")
 mesh = SubResource("CylinderMesh_kyxc1")
 
 [node name="LeftEye2" type="MeshInstance3D" parent="Body/CharacterHead/Face" unique_id=1957543635]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.15, -0.29999995, -0.39182472)
+material_override = SubResource("ShaderMaterial_7er00")
 mesh = SubResource("CylinderMesh_sontw")
 surface_material_override/0 = SubResource("StandardMaterial3D_pq8a6")
 
 [node name="RightEye" type="MeshInstance3D" parent="Body/CharacterHead/Face" unique_id=1658135334]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.15, -0.29999995, -0.36)
+material_override = SubResource("ShaderMaterial_htm54")
 mesh = SubResource("CylinderMesh_kyxc1")
 
-[node name="LeftEye3" type="MeshInstance3D" parent="Body/CharacterHead/Face" unique_id=1395927893]
+[node name="RightEye2" type="MeshInstance3D" parent="Body/CharacterHead/Face" unique_id=1395927893]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.15172708, -0.30033365, -0.39292198)
+material_override = SubResource("ShaderMaterial_1fwb4")
 mesh = SubResource("CylinderMesh_sontw")
 surface_material_override/0 = SubResource("StandardMaterial3D_pq8a6")
 
@@ -122,4 +166,9 @@ transform = Transform3D(-0.4295091, -0.050781067, 1.644063, -0.294052, 1.6741873
 [node name="PauseTimer" type="Timer" parent="." unique_id=1049802105]
 unique_name_in_owner = true
 wait_time = 2.0
+one_shot = true
+
+[node name="ChaseTimer" type="Timer" parent="." unique_id=1626757001]
+unique_name_in_owner = true
+wait_time = 3.0
 one_shot = true
