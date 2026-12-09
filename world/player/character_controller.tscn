@@ -56,7 +56,7 @@ height = 0.048461914
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1fwb4"]
 albedo_color = Color(0, 0, 0, 1)
 
-[node name="CharacterController" type="CharacterBody3D" unique_id=1749621568 groups=["player"]]
+[node name="CharacterController" type="CharacterBody3D" unique_id=1749621568 groups=["player", "players"]]
 
 script = ExtResource("1_7er00")
 
