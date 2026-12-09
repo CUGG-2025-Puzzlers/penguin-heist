@@ -54,6 +54,8 @@ var current_interactable = null
 var held_item = null
 var can_throw : bool = true
 var slapping  : bool = false
+var in_restricted_area  : bool = false
+
 var state : int = State.STANDING
 var canThrow = true
 

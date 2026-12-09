@@ -37,6 +37,7 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	_update_visible_players()
+	_check_restricted_access()
 	
 	match state:
 		State.IDLE:
@@ -156,3 +157,8 @@ func _has_los(player: PlayerController) -> bool:
 	var result := space_state.intersect_ray(query)
 	
 	return not result.is_empty() and result.collider == player
+
+func _check_restricted_access() -> void:
+	for player in _visible_players:
+		if player.in_restricted_area:
+			print("Trespassing detected")
