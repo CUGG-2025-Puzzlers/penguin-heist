@@ -13,10 +13,9 @@ extends Node
 
 # Network Spawners
 @onready var _player_spawner  : FusionSpawner = %PlayerSpawner
-@onready var _snowball_spawner: FusionSpawner = %SnowballSpawner
+@onready var _entity_spawner  : FusionSpawner = %EntitySpawner
 @onready var _map_spawner     : FusionSpawner = %MapSpawner
-@onready var _money_spawner   : FusionSpawner = %MoneyPileSpawner
-@onready var _map_item_spawner: FusionSpawner = %MapItemSpawner
+@onready var _map_item_spawner     : FusionSpawner = %MapSpawner
 
 var _player      : PlayerController
 var _current_map : Map
