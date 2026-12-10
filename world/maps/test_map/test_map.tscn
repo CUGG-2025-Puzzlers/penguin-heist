@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c3gtpvl27vr4t"]
 
 [ext_resource type="Script" uid="uid://drlca3be4avwb" path="res://world/maps/test_map/test_map.gd" id="1_6h4uy"]
+[ext_resource type="PackedScene" uid="uid://dhhdklc3vtyh" path="res://world/items/snowpile/snowpile.tscn" id="2_6h4uy"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sontw"]
 albedo_color = Color(0.5132329, 0.5132329, 0.5132329, 1)
@@ -84,3 +85,6 @@ transform = Transform3D(-0.22075135, -0.33175611, -0.9171732, 0, -0.9403721, 0.3
 [node name="SpawnMoneyPile" type="Marker3D" parent="." unique_id=509094977]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.211, 1, -5.022)
+
+[node name="Snowpile" parent="." unique_id=297806172 instance=ExtResource("2_6h4uy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.174819, 0.539592, -2.773785)

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bsmgtg4twoy8j"]
 
 [ext_resource type="PackedScene" uid="uid://dju1e2uxrvme3" path="res://world/items/fish/Fish by Poly by Google - aEyLrUMMoUK.glb" id="1_np3ai"]
+[ext_resource type="Script" uid="uid://doiy2q22pq6f1" path="res://world/items/item.gd" id="1_v2clv"]
+
 [ext_resource type="Script" uid="uid://bo63mq1fco3lu" path="res://world/items/fish/fish.gd" id="1_v2clv"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_v2clv"]
@@ -34,10 +36,12 @@ unique_name_in_owner = true
 process_priority = -2147483647
 process_physics_priority = -2147483647
 
+
 [node name="Fish by Poly by Google - aEyLrUMMoUK" parent="." unique_id=1622420260 instance=ExtResource("1_np3ai")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=976540684]
+
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0016357452, -2.9802322e-08, -0.013623089)
 shape = SubResource("BoxShape3D_sontw")
 
@@ -45,5 +49,7 @@ shape = SubResource("BoxShape3D_sontw")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 visible = false
+
 billboard = 1
 text = "E to pick up"
+

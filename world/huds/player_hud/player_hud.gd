@@ -1,10 +1,12 @@
 extends HUD
 @onready var countdown_label : Label = %Countdown
 @onready var quota_label : Label = %Quota
+@onready var snowball_counter: Label = %SnowballCounter
 
 func _ready() -> void:
 	GlobalEvents.update_countdown_requested.connect(_update_countdown)
 	GlobalEvents.update_quota_requested.connect(_update_quota)
+	GlobalEvents.update_snowball_count_requested.connect(_update_snowball_count)
 
 func _update_countdown(seconds_left : int) -> void:
 	if not countdown_label.visible:
@@ -21,3 +23,6 @@ func _update_quota(cur_cash : int, quota : int) -> void:
 		quota_label.visible = true
 	
 	quota_label.text = "$%d/$%d" % [cur_cash, quota]
+
+func _update_snowball_count(count: int, capacity: int) -> void:
+	snowball_counter.text = "Snowballs: %d / %d" % [count, capacity]

@@ -1,3 +1,4 @@
+
 class_name PlayerController
 extends CharacterBody3D
 ## Based on the ProtoController
@@ -48,12 +49,22 @@ var _ragdoll : RigidBody3D
 		if is_node_ready():
 			_switch_visible_body()
 
+
 var current_interactable = null
 var held_item = null
 var can_throw : bool = true
 var slapping  : bool = false
-
 var state : int = State.STANDING
+var canThrow = true
+
+var snowball = preload("res://world/items/snowball/snowball.tscn")
+const maxSnowball = 3
+var snowballCount = 0
+
+var cursor_locked = true
+
+var held_fish = null
+
 
 enum State {
 	STANDING,
@@ -78,7 +89,9 @@ func _ready() -> void:
 	look_rotation.x = _head.rotation.x
 	_face.visible = Fusion.is_connected_to_photon() and not _replicator.has_authority()
 	
-	GlobalEvents.request_add_hud(HUD.ID.PLAYER)
+	if not Fusion.is_connected_to_photon() or _replicator.has_authority():
+		GlobalEvents.request_add_hud(HUD.ID.PLAYER)
+		update_snowball_counter()
 
 func _physics_process(delta: float) -> void:
 	# Prevent other players from controlling this character
@@ -301,11 +314,14 @@ func _use_held_item() -> void:
 	if held_item is Cash:
 		return #Maybe add throw function here?
 
-	if can_throw:
-		can_throw = false
-		_item_use_timer.start()
-		
-		GlobalEvents.request_snowball_throw(_snowball_pos, self)
+	if not can_throw or snowballCount <= 0:
+		return
+
+	snowballCount -= 1
+	update_snowball_counter()
+	can_throw = false
+	_item_use_timer.start()
+	GlobalEvents.request_snowball_throw(_snowball_pos, self)
 
 func _on_item_use_timer_timeout() -> void:
 	can_throw = true
@@ -405,3 +421,20 @@ func _on_ragdoll_spawned(node : Node3D) -> void:
 func receive_snowball_hit(vel: Vector3) -> void:
 	if _replicator.has_authority():
 		snowball_hit(vel)
+
+
+func hide_current_prompt():
+	if current_interactable:
+		current_interactable.hide_prompt()
+		current_interactable = null
+
+func refill_snowballs() -> void:
+	if Fusion.is_connected_to_photon() and not _replicator.has_authority():
+		return
+
+	if snowballCount < maxSnowball:
+		snowballCount = maxSnowball
+		update_snowball_counter()
+
+func update_snowball_counter() -> void:
+	GlobalEvents.request_update_snowball_count(snowballCount, maxSnowball)

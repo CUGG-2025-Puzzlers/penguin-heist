@@ -1,3 +1,4 @@
+
 class_name Snowball
 extends RigidBody3D
 

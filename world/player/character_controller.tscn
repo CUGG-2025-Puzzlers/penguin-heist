@@ -106,7 +106,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29026008, -0.66103363)
 
 [node name="ItemUseTimer" type="Timer" parent="." unique_id=423784113]
 unique_name_in_owner = true
-wait_time = 2.0
+wait_time = 0.5
 
 [node name="RagdollSpawner" type="FusionSpawner" parent="." unique_id=165921714]
 spawn_as_sub_object = true
