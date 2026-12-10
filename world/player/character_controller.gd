@@ -479,6 +479,18 @@ func imprison(pos: Vector3) -> void:
 	
 	state = State.STANDING
 
+func rescue() -> void:
+	if not _replicator.has_authority() or state != State.CAPTURED:
+		return
+	
+	_release_player()
+	_drag_marker = null
+	recover()
+
+@rpc("any_peer", "call_remote", "reliable")
+func receive_rescue() -> void:
+	rescue()
+
 @rpc("any_peer", "call_remote", "reliable")
 func receive_snowball_hit(vel: Vector3) -> void:
 	if _replicator.has_authority():

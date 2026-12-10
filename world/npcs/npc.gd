@@ -361,9 +361,15 @@ func stun(impulse: Vector3, duration: float = 2.0) -> void:
 	if state == State.STUNNED:
 		return
 
-	if state == State.DRAGGING:
-		return
-
+	if state == State.DRAGGING and is_instance_valid(_target_player):
+		if _target_player._replicator.has_authority():
+			_target_player.rescue()
+		else:
+			Fusion.rpc_to_player(
+				_target_player._replicator.get_owner_id(),
+				_target_player.receive_rescue
+			)
+	
 	_pause_timer.stop()
 	_chase_timer.stop()
 
@@ -399,3 +405,8 @@ func _recover() -> void:
 func snowball_hit(snowball_vel: Vector3):	
 	print("Snowball velocity: " + str(snowball_vel))
 	stun(snowball_vel * 0.4, 2.3)
+
+@rpc("any_peer", "call_remote", "reliable")
+func receive_snowball_hit(vel: Vector3) -> void:
+	if _replicator.has_authority():
+		snowball_hit(vel)

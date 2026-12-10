@@ -42,12 +42,13 @@ height = 0.048461914
 albedo_color = Color(0, 0, 0, 1)
 
 [node name="Ragdoll" type="RigidBody3D" unique_id=838273121]
+physics_interpolation_mode = 2
 can_sleep = false
 script = ExtResource("1_fibis")
 
 [node name="Replicator" type="FusionSharedReplicator" parent="." unique_id=536822838]
 root_replication_mode = 1
-root_interpolation_mode = 0
+root_interpolation_mode = 2
 root_max_forecast_time = 0.05
 unique_name_in_owner = true
 process_priority = -2147483647
