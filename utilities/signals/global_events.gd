@@ -51,13 +51,6 @@ func request_entity_despawn(entity: Entity) -> void:
 	print("Requesting to despawn entity `%s`" % entity.name)
 	entity_despawn_requested.emit(entity)
 
-# TODO: Remove after adding bound entity spawn
-signal cash_spawn_requested(pos: Vector3)
-
-func request_cash_spawn(hand: Marker3D, player: CharacterBody3D) -> void:
-	print("Requesting to spawn cash")
-	cash_spawn_requested.emit(hand, player)
-
 #endregion
 
 #region Menu Open/Close

@@ -36,12 +36,11 @@ func _ready() -> void:
 	GlobalEvents.remove_all_hud_requested.connect(_on_remove_all_hud_requested)
 	
 	GlobalEvents.player_spawn_requested.connect(_on_player_spawn_requested)
-	GlobalEvents.snowball_throw_requested.connect(_on_snowball_throw_requested)
 	GlobalEvents.player_names_requested.connect(_on_player_names_requested)
 	
-	GlobalEvents.money_spawn_requested.connect(_on_money_spawn_requested)
-	GlobalEvents.fish_spawn_requested.connect(_on_fish_spawn_requested)
-	GlobalEvents.cash_spawn_requested.connect(_on_cash_spawn_requested)
+	GlobalEvents.entity_spawn_requested.connect(_on_entity_spawn_requested)
+	GlobalEvents.bound_entity_spawn_requested.connect(_on_bound_entity_spawn_requested)
+	GlobalEvents.entity_despawn_requested.connect(_on_entity_despawn_requested)
 
 	GlobalEvents.end_round_requested.connect(_on_end_round_requested)
 
@@ -108,9 +107,11 @@ func _on_player_spawn_requested(pos: Vector3) -> void:
 	print("Player spawn request accepted. Spawning player")
 	_spawn_player(pos)
 
-func _on_entity_spawn_requested(entity_uid: UIDs., spawn_marker: Marker3D) -> void:
-	print("Entity spawn request accepted. Spawning %s at %s")
-	
+func _on_entity_spawn_requested(entity_id: Entity.ID, spawn_marker: Marker3D) -> void:
+	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()
+	print("Entity spawn request accepted. Spawning %s at %s" % 
+			[entity_name, spawn_marker.global_position])
+	_spawn_entity(entity_id, spawn_marker)
 
 ## Event Handler for when a snowball is requested to be thrown.[br]
 ## Attempts to spawn and throw the snowball from the marker given by 
@@ -119,9 +120,17 @@ func _on_snowball_throw_requested(spawn_marker: Marker3D, thrower: Node3D) -> vo
 	print("Snowball throw request accepted. Throwing snowball, watch out!")
 	_throw_snowball(spawn_marker, thrower)
 
-func _on_money_spawn_requested(pos: Vector3) -> void:
-	print("Money spawn request accepted. Spawning money pile at %s" % pos)
-	_spawn_money(pos)
+func _on_bound_entity_spawn_requested(
+		entity_id: Entity.ID, spawn_marker: Marker3D, target: Node3D
+) -> void:
+	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()
+	print("Bound entity spawn request accepted. Spawning %s at %s, bound to %s" % 
+			[entity_name, spawn_marker.global_position, target.name])
+	_spawn_bound_entity(entity_id, spawn_marker, target)
+
+func _on_entity_despawn_requested(entity: Entity) -> void:
+	print("Entity despawn request accepted. Despawning entity `%s`" % entity.name)
+	_despawn_entity(entity)
 
 #endregion
 
@@ -167,38 +176,51 @@ func _deferred_load_map(map_id: Map.ID) -> void:
 	
 	GlobalEvents.complete_map_change()
 
-func _spawn_money(pos: Vector3) -> void:
-	var money_pile = _money_spawner.spawn() as Node3D
-	money_pile.set_spawner(_money_spawner)
+func _load_entity(entity_id: Entity.ID) -> Entity:
+	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()
+	var entity_uid: String = UIDs.Entities[entity_id]
 	
-	if money_pile == null:
-		print("Error spawning money pile")
-		return
+	# Load the new entity
+	var entity_scene: PackedScene = ResourceLoader.load(entity_uid) as PackedScene
+	if entity_scene == null:
+		var error: String = "Could not load entity `%s` as PackedScene" % entity_name
+		push_error(error)
+		print(error)
+		return null
 	
-	money_pile.global_position = pos
+	# Instantiate the new entity
+	var entity: Entity = _entity_spawner.spawn(entity_scene) as Entity
+	if entity == null:
+		var error: String =\
+			"Loaded entity `%s` is not of type Entity or does not exist" % entity_name
+		push_error(error)
+		print(error)
+		return null
+	
+	return entity
 
-func _despawn_money(money_pile: MoneyPile) -> void:
-	_money_spawner.despawn(money_pile)
+func _spawn_entity(entity_id: Entity.ID, spawn_marker: Marker3D) -> void:
+	var entity = _load_entity(entity_id)
+	if entity == null:
+		return
+	
+	# Perform any immediate spawn actions
+	entity.global_position = spawn_marker.global_position
+	entity.on_spawn(spawn_marker)
 
-func _on_fish_spawn_requested(pos: Vector3) -> void:
-	var fish = _map_item_spawner.spawn(_map_item_spawner.get_spawnable_scene(Item.ID.FISH)) as Fish
-	
-	if fish == null:
-		print("Error spawning fish")
+func _spawn_bound_entity(
+		entity_id: Entity.ID, spawn_marker: Marker3D, target: Node3D
+) -> void:
+	var entity = _load_entity(entity_id)
+	if entity == null:
 		return
 	
-	fish.global_position = pos
-	
-func _on_cash_spawn_requested(hand: Marker3D, player: CharacterBody3D) -> void:
-	var cash = _map_item_spawner.spawn(_map_item_spawner.get_spawnable_scene(Item.ID.CASH)) as Cash
-	
-	if cash == null:
-		print("Error spawning cash")
-		return
-	
-	cash.interact(hand, player)
-	
-	cash.global_position = hand.position
+	# Perform any immediate spawn actions
+	entity.global_position = spawn_marker.global_position
+	entity.on_spawn(spawn_marker, target)
+
+func _despawn_entity(entity: Entity) -> void:
+	_entity_spawner.despawn(entity)
 
 #endregion
 
