@@ -10,7 +10,7 @@ enum ID {
 	NONE,
 	TEST,
 	GAME_LOBBY,
-	Bank,
+	BANK,
 }
 
 func _ready() -> void:

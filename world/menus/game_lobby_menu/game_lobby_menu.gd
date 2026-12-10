@@ -24,7 +24,7 @@ func _ready() -> void:
 	_set_room_code_label_text()
 	
 	# TODO: Change map selection to be from player input
-	selected_map = Map.ID.Bank
+	selected_map = Map.ID.BANK
 
 #region Event Handlers
 
