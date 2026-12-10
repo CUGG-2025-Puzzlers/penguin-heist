@@ -48,7 +48,7 @@ func request_bound_entity_spawn(
 	bound_entity_spawn_requested.emit(entity_id, marker, target_node)
 
 func request_entity_despawn(entity: Entity) -> void:
-	print("Requesting to despawn entity `%s` at %s" % entity.name)
+	print("Requesting to despawn entity `%s`" % entity.name)
 	entity_despawn_requested.emit(entity)
 
 # TODO: Remove after adding bound entity spawn
