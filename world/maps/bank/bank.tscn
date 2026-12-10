@@ -25,33 +25,10 @@ properties/1/interpolate = 0
 properties/1/element_type = 0
 properties/1/element_class_name = ""
 
-[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
-property_count = 2
-properties/0/path = NodePath(".:seconds_left")
-properties/0/max_array_capacity = 0
-properties/0/interface_tag = ""
-properties/0/interpolate = 0
-properties/0/element_type = 0
-properties/0/element_class_name = ""
-properties/1/path = NodePath(".:cur_cash")
-properties/1/max_array_capacity = 0
-properties/1/interface_tag = ""
-properties/1/interpolate = 0
-properties/1/element_type = 0
-properties/1/element_class_name = ""
-
 [sub_resource type="Environment" id="Environment_a7qfo"]
 ambient_light_source = 2
 ambient_light_color = Color(0.98803645, 0.98624766, 0.9960334, 1)
 ambient_light_energy = 0.8
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5hdh"]
-albedo_color = Color(0.9529412, 0.96862745, 0, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_l6v6b"]
-size = Vector3(2.5449219, 1, 1.7860107)
-
-[node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers")]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5hdh"]
 albedo_color = Color(0.9529412, 0.96862745, 0, 1)
