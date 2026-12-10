@@ -1,5 +1,5 @@
 class_name Entity
-extends Node
+extends RigidBody3D
 
 enum ID {
 	MONEY_PILE,
