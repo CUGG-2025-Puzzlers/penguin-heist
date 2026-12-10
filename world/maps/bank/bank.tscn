@@ -99,6 +99,7 @@ wait_time = 300.0
 one_shot = true
 
 [node name="Van" parent="." unique_id=1712143691 instance=ExtResource("7_rdmhx")]
+unique_name_in_owner = true
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.336368, -0.5571016, 35.380264)
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1060040440]

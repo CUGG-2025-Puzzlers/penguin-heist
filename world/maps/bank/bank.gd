@@ -1,10 +1,14 @@
 extends Map
 
-@export var round_time : int
 @export var quota : int = 800
 
 @onready var _round_timer : Timer = %RoundTimer
 @onready var _replicator : FusionSharedReplicator = %MapReplicator
+
+@onready var _van: Van = %Van
+
+var round_time : int
+var player_names: Dictionary
 
 var cur_cash : int = -1:
 	set(value):
@@ -23,6 +27,12 @@ var seconds_left : int:
 func _ready() -> void:
 	super._ready()
 	
+	if Fusion.is_master_client():
+		GlobalEvents.player_names_received.connect(_on_player_names_received)
+	
+	GlobalEvents.request_player_names()
+	
+	GlobalEvents.escape_requested.connect(_on_escape_requested)
 	GlobalEvents.add_cash_requested.connect(_on_add_cash_requested)
 	cur_cash = 0
 	
@@ -35,8 +45,21 @@ func _process(_delta: float) -> void:
 	if Fusion.is_master_client():
 		seconds_left = ceili(_round_timer.time_left)
 
-func _on_round_end() -> void:
-	GlobalEvents.request_end_round()
+func _on_round_end(player_id: int = -1) -> void:
+	if not _replicator.has_authority():
+		return
+	
+	var escaped_players = _van.get_escaped_players(player_id)
+	var results: Dictionary = _build_results(escaped_players)
+	
+	print("results: ", results)
+
+	Fusion.rpc(_receive_round_results, results)
+
+@rpc("authority", "call_local", "reliable")
+func _receive_round_results(results: Dictionary) -> void:
+	_round_timer.stop()
+	GlobalEvents.request_end_round(results)
 
 func _on_add_cash_requested(amount: int) -> void:
 	if _replicator.has_authority():
@@ -47,9 +70,54 @@ func _on_add_cash_requested(amount: int) -> void:
 			_add_cash, amount # amount is arg for _add_cash func
 		)
 
+func _on_escape_requested(player: PlayerController) -> void:
+	var player_id = player._replicator.get_owner_id()
+	
+	if _replicator.has_authority():
+		_escape(player_id)
+	else:
+		Fusion.rpc_to_player(
+			_replicator.get_owner_id(),
+			_escape,
+			player_id
+		)
+
+func _build_results(escaped_players: Dictionary) -> Dictionary:
+	var players := {}
+	
+	for player_id in player_names:
+		players[player_id] = {
+			"username": player_names[player_id],
+			"escaped": escaped_players.has(player_id)
+		}
+	
+	return {
+		"cash": cur_cash,
+		"quota": quota,
+		"players": players,
+		"total_players": players.size(),
+		"success": cur_cash >= quota and not escaped_players.is_empty()
+	}
+
+func _on_player_names_received(players: Dictionary) -> void:
+	player_names = players
+	print("Players: ", player_names)
+
 @rpc("any_peer", "call_remote", "reliable")
 func _add_cash(amount: int) -> void:
 	if not _replicator.has_authority():
 		return
 
 	cur_cash += amount
+
+@rpc("any_peer", "call_remote", "reliable")
+func _escape(player_id: int) -> void:
+	if not _replicator.has_authority():
+		return
+	
+	if cur_cash < quota:
+		print("Steal more money!! (you need at least $"+str(quota)+" to leave)")
+		# Maybe replace this print with a HUD popup?
+		return
+	
+	_on_round_end(player_id)

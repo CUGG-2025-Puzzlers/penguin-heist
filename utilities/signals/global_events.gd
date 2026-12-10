@@ -34,7 +34,7 @@ func request_menu_open(menu_id: Menu.ID) -> void:
 func complete_menu_open() -> void:
 	print("Menu opened successfully")
 	menu_opened.emit()
-
+	
 signal menu_close_requested()
 signal menu_closed()
 
@@ -47,6 +47,14 @@ func request_menu_close() -> void:
 func complete_menu_close() -> void:
 	print("Menu closed successfully")
 	menu_closed.emit()
+
+signal menu_change_requested(menu_id: Menu.ID)
+
+## Emits a signal that a menu was requested to be changed.
+func request_menu_change(menu_id: Menu.ID) -> void:
+	var menu_name: String = Menu.ID.find_key(menu_id).capitalize()
+	print("Requesting to change menu `%s`" % menu_name)
+	menu_change_requested.emit(menu_id)
 
 #endregion
 
@@ -63,6 +71,15 @@ signal snowball_throw_requested(spawn_marker: Marker3D, thrower: Node3D)
 func request_snowball_throw(spawn_marker: Marker3D, thrower: Node3D) -> void:
 	print("Requesting to throw a snowball")
 	snowball_throw_requested.emit(spawn_marker, thrower)
+
+signal player_names_requested()
+signal player_names_received(players: Dictionary)
+
+func request_player_names() -> void:
+	player_names_requested.emit()
+
+func provide_player_names(players: Dictionary) -> void:
+	player_names_received.emit(players)
 
 #endregion
 
@@ -126,13 +143,17 @@ func request_cash_spawn(hand: Marker3D, player: CharacterBody3D) -> void:
 
 #endregion
 
-#region Map Events
+#region Round Events
 
-signal end_round_requested()
+signal end_round_requested(results: Dictionary)
 
-func request_end_round() -> void:
+func request_end_round(results: Dictionary) -> void:
 	print("Requesting to end round")
-	end_round_requested.emit()
+	end_round_requested.emit(results)
 
+signal escape_requested(player: PlayerController)
+
+func request_escape(player: PlayerController) -> void:
+	escape_requested.emit(player)
 
 #endregion
