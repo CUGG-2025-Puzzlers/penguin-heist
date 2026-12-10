@@ -10,6 +10,8 @@ extends CharacterBody3D
 
 @export var chase_memory: float = 3.0
 
+@export var capture_distance: float = 1.3
+
 @onready var _head: Node3D = %CharacterHead
 
 @onready var _replicator: FusionSharedReplicator = %NPCReplicator
@@ -17,6 +19,9 @@ extends CharacterBody3D
 
 @onready var _pause_timer : Timer = %PauseTimer
 @onready var _chase_timer : Timer = %ChaseTimer
+
+@onready var _delivery_point: Marker3D = get_tree().get_first_node_in_group("delivery_point") as Marker3D
+@onready var _prisoner_spawn: Marker3D = get_tree().get_first_node_in_group("prisoner_spawn") as Marker3D
 
 var _lost_target: bool = false
 
@@ -42,7 +47,8 @@ enum State {
 	PATROL,
 	INVESTIGATING,
 	CHASING,
-	STUNNED
+	STUNNED,
+	DRAGGING
 }
 
 func _ready() -> void:
@@ -67,6 +73,8 @@ func _physics_process(delta: float) -> void:
 			_handle_patrol()
 		State.CHASING:
 			_handle_chasing()
+		State.DRAGGING:
+			_handle_dragging()
 		
 	# Apply gravity to velocity
 	if has_gravity:
@@ -182,7 +190,13 @@ func _has_los(player: PlayerController) -> bool:
 	return not result.is_empty() and result.collider == player
 
 func _check_crime() -> void:
+	if (state == State.DRAGGING):
+		return
+	
 	for player in _visible_players:
+		if player.state != PlayerController.State.STANDING:
+			continue
+		
 		if player.in_restricted_area or player.held_item is Cash:
 			_start_chase(player)
 			return
@@ -203,6 +217,14 @@ func _handle_chasing() -> void:
 	
 	if not is_instance_valid(_target_player):
 		_end_chase()
+		return
+	
+	if _target_player.state == PlayerController.State.CAPTURED:
+		_end_chase()
+		return
+	
+	if global_position.distance_to(_target_player.global_position) <= capture_distance and _has_los(_target_player):
+		_capture_player(_target_player)
 		return
 	
 	if _visible_players.has(_target_player):
@@ -226,7 +248,6 @@ func _handle_chasing() -> void:
 	_handle_movement()
 
 func _end_chase() -> void:
-	_target_player = null
 	_chase_timer.stop()
 	_lost_target = false
 	state = State.IDLE
@@ -241,3 +262,37 @@ func _update_eyes() -> void:
 			eye.material_override = _eye_materials[eye]
 		else:
 			eye.material_override = null
+
+func _capture_player(player: PlayerController) -> void:
+	if not Fusion.is_connected_to_photon() or player._replicator.has_authority():
+		player.capture()
+	else:
+		Fusion.rpc_to_player(player._replicator.get_owner_id(), player.receive_capture)
+	
+	_chase_timer.stop()
+	_lost_target = false
+	
+	state = State.DRAGGING
+	set_destination(_delivery_point.global_position)
+
+func _handle_dragging() -> void:
+	if _navigation_agent.is_navigation_finished():
+		if _navigation_agent.is_target_reached():
+			_imprison_player()
+		_handle_idle()
+		return
+	
+	_handle_movement()
+
+func _imprison_player() -> void:
+	if not Fusion.is_connected_to_photon() or _target_player._replicator.has_authority():
+		_target_player.imprison(_prisoner_spawn.global_position)
+	else:
+		Fusion.rpc_to_player(
+			_target_player._replicator.get_owner_id(),
+			_target_player.receive_imprison,
+			_prisoner_spawn.global_position
+		)
+
+	_target_player = null
+	_end_chase()

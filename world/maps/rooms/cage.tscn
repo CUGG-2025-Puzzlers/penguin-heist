@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dtnlmjibxq2ot"]
+
+[ext_resource type="PackedScene" uid="uid://dj4nmmdanmhtj" path="res://world/maps/rooms/Cage by iPoly3D - WcrsIHK2A3.glb" id="1_yyi3d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sontw"]
+size = Vector3(2, 2.54, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1c051"]
+size = Vector3(2, 2.53, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g2wet"]
+size = Vector3(2, 2.53, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6vfgm"]
+size = Vector3(2, 2, 0.1)
+
+[node name="Cage" type="StaticBody3D" unique_id=1617102261]
+transform = Transform3D(1.3, 0, 0, 0, 1.1, 0, 0, 0, 1.3, 0, 0, 0)
+
+[node name="Root Scene" parent="." unique_id=1728581878 instance=ExtResource("1_yyi3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 1.1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=898564489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.27, 0.14999999)
+shape = SubResource("BoxShape3D_sontw")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=783632647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.3000001, 2.05)
+shape = SubResource("BoxShape3D_1c051")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=831334706]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.14000003, 1.265, 1.0899999)
+shape = SubResource("BoxShape3D_g2wet")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=1950058177]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.06, 1.265, 1.09)
+shape = SubResource("BoxShape3D_6vfgm")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=1496675736]
+transform = Transform3D(-4.3711385e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 0, 1.0949999, 2.4850001, 1.09)
+shape = SubResource("BoxShape3D_6vfgm")
