@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bvo1yrsb2yl2i"]
 
 [ext_resource type="Script" uid="uid://bt0mj8u7lls57" path="res://world/npcs/npc.gd" id="1_dete1"]
-[ext_resource type="PackedScene" uid="uid://4v4fgigkhaq" path="res://world/player/ragdoll.tscn" id="1_x6rej"]
 [ext_resource type="Shader" uid="uid://kxp0ypn21wqq" path="res://world/npcs/eye.gdshader" id="2_6txl2"]
 [ext_resource type="PackedScene" uid="uid://bb7am1xds1tct" path="res://world/cosmetics/Security Hat by Casey Tumbers - 46Bl5Ook_xw.glb" id="3_xyxc1"]
+[ext_resource type="PackedScene" uid="uid://b7y83878jachg" path="res://world/npcs/guard_ragdoll.tscn" id="4_6txl2"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_7er00"]
 property_count = 1
@@ -113,6 +113,9 @@ material_override = SubResource("StandardMaterial3D_iof21")
 cast_shadow = 0
 mesh = SubResource("CapsuleMesh_ucva2")
 
+[node name="Security Hat by Casey Tumbers - 46Bl5Ook_xw" parent="Body" unique_id=1831934141 instance=ExtResource("3_xyxc1")]
+transform = Transform3D(-0.4295091, -0.050781067, 1.644063, -0.294052, 1.6741873, -0.02510913, -1.6183496, -0.2907204, -0.4317711, 0.00339917, 1.6810961, -0.30067918)
+
 [node name="CharacterHead" type="Node3D" parent="Body" unique_id=1791332881]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
@@ -152,16 +155,13 @@ mesh = SubResource("CylinderMesh_7er00")
 
 [node name="RagdollSpawner" type="FusionSpawner" parent="." unique_id=165921714]
 spawn_as_sub_object = true
-spawnable_scenes = Array[PackedScene]([ExtResource("1_x6rej")])
+spawnable_scenes = Array[PackedScene]([ExtResource("4_6txl2")])
 unique_name_in_owner = true
 
 [node name="KnockedTimer" type="Timer" parent="." unique_id=3114456]
 unique_name_in_owner = true
 wait_time = 2.3
 one_shot = true
-
-[node name="Security Hat by Casey Tumbers - 46Bl5Ook_xw" parent="." unique_id=1831934141 instance=ExtResource("3_xyxc1")]
-transform = Transform3D(-0.4295091, -0.050781067, 1.644063, -0.294052, 1.6741873, -0.02510913, -1.6183496, -0.2907204, -0.4317711, 0.00339917, 1.6810961, -0.30067918)
 
 [node name="PauseTimer" type="Timer" parent="." unique_id=1049802105]
 unique_name_in_owner = true

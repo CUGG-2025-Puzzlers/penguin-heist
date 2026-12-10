@@ -31,6 +31,13 @@ func _on_body_entered(_body: Node) -> void:
 		else:
 			Fusion.rpc_to_player(_body._replicator.get_owner_id(), _body.receive_snowball_hit, self.linear_velocity)
 	
+	if _body is NPC:
+		_body.snowball_hit(self.linear_velocity)
+	
+	if not Fusion.is_connected_to_photon() or not _spawner:
+		queue_free()
+		return
+	
 	despawn()
 
 #endregion

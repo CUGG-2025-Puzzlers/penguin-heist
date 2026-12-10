@@ -398,12 +398,12 @@ func slap() -> void:
 func snowball_hit(snowball_vel: Vector3):
 	if state == State.CAPTURED:
 		return
+	
 	print("Snowball velocity: " + str(snowball_vel))
 	state = State.KNOCKED
 	ragdoll_visible = true
 	_ragdoll.apply_central_impulse(snowball_vel * 0.7)
 	_knocked_timer.start()
-
 
 func _switch_visible_body():
 	if not is_instance_valid(_ragdoll):

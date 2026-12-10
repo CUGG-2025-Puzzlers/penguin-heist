@@ -23,6 +23,13 @@ extends CharacterBody3D
 @onready var _delivery_point: Marker3D = get_tree().get_first_node_in_group("delivery_point") as Marker3D
 @onready var _prisoner_spawn: Marker3D = get_tree().get_first_node_in_group("prisoner_spawn") as Marker3D
 
+@onready var _ragdoll_spawner: FusionSpawner = %RagdollSpawner
+@onready var _knocked_timer: Timer = %KnockedTimer
+@onready var _collider: CollisionShape3D = %CharacterCollider
+@onready var _body: Node3D = %Body
+
+var _ragdoll: RigidBody3D
+
 var _lost_target: bool = false
 
 var _patrol_route : Array[Marker3D]
@@ -39,8 +46,16 @@ var state: State = State.IDLE:
 		if state == value:
 			return
 
+		var was_stunned := state == State.STUNNED
 		state = value
+
+		if not is_node_ready():
+			return
+
 		_update_eyes()
+
+		if was_stunned or state == State.STUNNED:
+			_switch_visible_body()
 
 enum State {
 	IDLE,
@@ -54,15 +69,26 @@ enum State {
 func _ready() -> void:
 	_pause_timer.timeout.connect(_on_pause_timer_timeout)
 	_chase_timer.timeout.connect(_on_chase_timer_timeout)
-	
+	_knocked_timer.timeout.connect(_recover)
+
+	_ragdoll_spawner.spawned.connect(_on_ragdoll_spawned)
+
+	if Fusion.is_connected_to_photon() and _replicator.has_authority():
+		_ragdoll = _ragdoll_spawner.spawn()
+
 	for eye in [%LeftEye, %LeftEye2, %RightEye, %RightEye2]:
 		_eye_materials[eye] = eye.material_override
-	
+
+	_update_eyes()
+	_switch_visible_body()
 
 func _physics_process(delta: float) -> void:
 	if Fusion.is_connected_to_photon() and not _replicator.has_authority():
 		return
 	
+	if state == State.STUNNED:
+		return
+
 	_update_visible_players()
 	_check_crime()
 	
@@ -300,3 +326,76 @@ func _imprison_player() -> void:
 	
 	_target_player = null
 	_end_chase()
+
+func _on_ragdoll_spawned(node: Node3D) -> void:
+	_ragdoll = node as RigidBody3D
+	_ragdoll.face.visible = true
+	_switch_visible_body()
+	
+func _switch_visible_body() -> void:
+	if not is_instance_valid(_ragdoll):
+		return
+
+	var stunned := state == State.STUNNED
+
+	_body.visible = not stunned
+	_collider.set_deferred("disabled", stunned)
+
+	if stunned and _replicator.has_authority():
+		_ragdoll.global_transform = global_transform
+		_ragdoll.linear_velocity = Vector3.ZERO
+		_ragdoll.angular_velocity = Vector3.ZERO
+
+	_ragdoll.freeze = not stunned or not _replicator.has_authority()
+	_ragdoll.set_deferred("collision_layer", 1 if stunned else 0)
+	_ragdoll.set_deferred("collision_mask", 1 if stunned else 0)
+	_ragdoll.visible = stunned
+
+func stun(impulse: Vector3, duration: float = 2.0) -> void:
+	if not _replicator.has_authority():
+		return
+
+	if not is_instance_valid(_ragdoll):
+		return
+
+	if state == State.STUNNED:
+		return
+
+	if state == State.DRAGGING:
+		return
+
+	_pause_timer.stop()
+	_chase_timer.stop()
+
+	_target_player = null
+	_lost_target = false
+	velocity = Vector3.ZERO
+
+	state = State.STUNNED
+
+	_ragdoll.apply_central_impulse(impulse)
+	_knocked_timer.start(duration)
+	
+func _recover() -> void:
+	if not _replicator.has_authority():
+		return
+	
+	if state != State.STUNNED:
+		return
+	
+	var stand := create_tween()
+	stand.tween_property(_ragdoll, "rotation", Vector3.ZERO, 1.0)
+	await stand.finished
+	
+	global_position = _ragdoll.global_position
+	
+	_ragdoll.linear_velocity = Vector3.ZERO
+	_ragdoll.angular_velocity = Vector3.ZERO
+	velocity = Vector3.ZERO
+	
+	state = State.IDLE
+	resume_patrol()
+
+func snowball_hit(snowball_vel: Vector3):	
+	print("Snowball velocity: " + str(snowball_vel))
+	stun(snowball_vel * 0.4, 2.3)
