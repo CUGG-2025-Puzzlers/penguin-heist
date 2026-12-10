@@ -12,9 +12,15 @@ enum ID {
 
 @onready var _replicator: FusionSharedReplicator = %Replicator
 
+const AUTO_DESPAWN_Y_LEVEL: float = -5.0
+
 func _ready() -> void:
 	_replicator.authority_changed.connect(_on_authority_changed)
 	_replicator.authority_requested.connect(_on_authority_requested)
+
+func _process(_delta: float) -> void:
+	if global_position.y < AUTO_DESPAWN_Y_LEVEL:
+		despawn()
 
 #region Authority
 
