@@ -4,7 +4,7 @@ extends Interactable
 @export var count : int = 5
 
 func interact(hand: Marker3D, player: CharacterBody3D) -> void:
-	GlobalEvents.request_cash_spawn(hand, player)
+	GlobalEvents.request_bound_entity_spawn(Entity.ID.MONEY_STACK, hand, player)
 	
 	if _replicator.has_authority():
 		take_cash()
