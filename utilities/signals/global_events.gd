@@ -197,9 +197,9 @@ signal escape_requested(player: PlayerController)
 func request_escape(player: PlayerController) -> void:
 	escape_requested.emit(player)
 
-signal escape_requested(player: PlayerController)
+signal player_imprisoned(player_id: int)
 
-func request_escape(player: PlayerController) -> void:
-	escape_requested.emit(player)
+func notify_player_imprisoned(player_id: int) -> void:
+	player_imprisoned.emit(player_id)
 
 #endregion

@@ -285,14 +285,18 @@ func _handle_dragging() -> void:
 	_handle_movement()
 
 func _imprison_player() -> void:
+	var player_id = _target_player._replicator.get_owner_id()
+	
 	if not Fusion.is_connected_to_photon() or _target_player._replicator.has_authority():
 		_target_player.imprison(_prisoner_spawn.global_position)
 	else:
 		Fusion.rpc_to_player(
-			_target_player._replicator.get_owner_id(),
+			player_id,
 			_target_player.receive_imprison,
 			_prisoner_spawn.global_position
 		)
-
+	
+	GlobalEvents.notify_player_imprisoned(player_id)	
+	
 	_target_player = null
 	_end_chase()

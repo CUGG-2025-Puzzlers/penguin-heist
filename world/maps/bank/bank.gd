@@ -24,6 +24,8 @@ var seconds_left : int:
 		seconds_left = value
 		GlobalEvents.request_update_countdown(value)
 
+var imprisoned_players: Dictionary = {}
+
 func _ready() -> void:
 	super._ready()
 	
@@ -34,6 +36,8 @@ func _ready() -> void:
 	
 	GlobalEvents.escape_requested.connect(_on_escape_requested)
 	GlobalEvents.add_cash_requested.connect(_on_add_cash_requested)
+	GlobalEvents.player_imprisoned.connect(_on_player_imprisoned)
+	
 	cur_cash = 0
 	
 	if Fusion.is_master_client():
@@ -102,6 +106,12 @@ func _build_results(escaped_players: Dictionary) -> Dictionary:
 func _on_player_names_received(players: Dictionary) -> void:
 	player_names = players
 	print("Players: ", player_names)
+
+func _on_player_imprisoned(player_id: int) -> void:
+	imprisoned_players[player_id] = true
+
+	if imprisoned_players.size() == player_names.size():
+		_on_round_end()
 
 @rpc("any_peer", "call_remote", "reliable")
 func _add_cash(amount: int) -> void:

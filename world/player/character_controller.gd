@@ -78,6 +78,7 @@ enum State {
 }
 
 var display_name : String
+var is_imprisoned: bool = false
 
 #region Node Overrides
 
