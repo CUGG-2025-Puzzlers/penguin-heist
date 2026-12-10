@@ -15,6 +15,7 @@ func _ready() -> void:
 
 func on_spawn(marker: Marker3D, _target: Node3D = null) -> void:
 	# Launch this snowball in the forward direction of its marker
+	add_collision_exception_with(SceneContext.local_player)
 	global_position = marker.global_position
 	var launch_direction: Vector3 = -marker.global_basis.z
 	_launch(launch_direction)

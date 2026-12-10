@@ -344,7 +344,6 @@ func _throw_snowball(spawn_marker: Marker3D, thrower: Node3D) -> void:
 	if not snowball:
 		return
 	snowball.set_spawner(_snowball_spawner)
-	snowball.add_collision_exception_with(thrower)
 	snowball.global_position = spawn_marker.global_position
 	var launch_direction: Vector3 = -spawn_marker.global_basis.z
 	snowball.launch(launch_direction)
