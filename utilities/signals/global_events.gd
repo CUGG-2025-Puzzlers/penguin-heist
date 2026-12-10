@@ -209,6 +209,7 @@ func request_update_quota(cur_cash: int, quota: int) -> void:
 func request_update_snowball_count(count: int, capacity: int) -> void:
 	update_snowball_count_requested.emit(count, capacity)
 
+
 #endregion
 
 #region Round Events

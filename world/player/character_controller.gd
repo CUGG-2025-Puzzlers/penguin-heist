@@ -75,7 +75,6 @@ var state : int = State.STANDING
 const maxSnowball = 3
 var snowballCount = 0
 
-
 var cursor_locked = true
 
 var held_fish = null
@@ -564,7 +563,6 @@ func hide_current_prompt():
 		current_interactable.hide_prompt()
 		current_interactable = null
 
-
 func snowballThrow():
 	if Input.is_action_just_released("input_throw") && can_throw:
 		var snowballins = snowball.instantiate()
@@ -633,6 +631,4 @@ func slap():
 
 	await swing.finished
 	slapping = false
-
-
 
