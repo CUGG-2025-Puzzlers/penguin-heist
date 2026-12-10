@@ -57,7 +57,6 @@ var slapping  : bool = false
 var state : int = State.STANDING
 var canThrow = true
 
-var snowball = preload("res://world/items/snowball/snowball.tscn")
 const maxSnowball = 3
 var snowballCount = 0
 
