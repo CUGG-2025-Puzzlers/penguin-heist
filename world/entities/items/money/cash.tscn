@@ -27,6 +27,7 @@ albedo_color = Color(0, 1, 0, 1)
 size = Vector3(0.2, 0.1, 0.1)
 
 [node name="Cash" type="RigidBody3D" unique_id=2124409204]
+physics_interpolation_mode = 2
 script = ExtResource("1_risaw")
 
 [node name="Replicator" type="FusionSharedReplicator" parent="." unique_id=1442845957]
@@ -37,6 +38,7 @@ sync_sleeping = false
 unique_name_in_owner = true
 process_priority = -2147483647
 process_physics_priority = -2147483647
+physics_interpolation_mode = 2
 
 [node name="Label3D" type="Label3D" parent="." unique_id=321838515]
 unique_name_in_owner = true

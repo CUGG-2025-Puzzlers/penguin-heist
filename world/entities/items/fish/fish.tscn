@@ -22,12 +22,13 @@ properties/1/element_class_name = ""
 size = Vector3(0.1, 0.2, 0.8)
 
 [node name="Fish" type="RigidBody3D" unique_id=639482560]
+physics_interpolation_mode = 2
 script = ExtResource("1_v2clv")
 
 [node name="Replicator" type="FusionSharedReplicator" parent="." unique_id=586228258]
 replication_config = SubResource("FusionReplicationConfig_v2clv")
 root_replication_mode = 1
-root_interpolation_mode = 0
+root_interpolation_mode = 2
 root_forecast_gravity = false
 sync_sleeping = false
 unique_name_in_owner = true
