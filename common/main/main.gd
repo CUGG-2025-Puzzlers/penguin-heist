@@ -275,6 +275,10 @@ func _close_menu() -> void:
 ## Internally keeps track of open HUDs so that they can be closed later
 func _add_hud(hud_id: HUD.ID) -> void:
 	var hud_name: String = Menu.ID.find_key(hud_id).capitalize()
+	if _active_huds.has(hud_id):
+		print("HUD `%s` is already open" % hud_name)
+		return
+	
 	var hud_uid: String = UIDs.HUDs[hud_id]
 	var hud_scene: PackedScene = ResourceLoader.load(hud_uid) as PackedScene
 	if hud_scene == null:
