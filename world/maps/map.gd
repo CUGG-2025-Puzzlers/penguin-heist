@@ -37,4 +37,4 @@ func _spawn_entity(entity_id: Entity.ID, markers: Array[Marker3D]) -> void:
 	print("Spawning %d of %s" % [count, entity_name])
 	for i: int in range(count):
 		print("%s #%d" % [entity_name, i + 1])
-		GlobalEvents.request_entity_spawn(Entity.ID.FISH, markers[i])
+		GlobalEvents.request_entity_spawn(entity_id, markers[i])
