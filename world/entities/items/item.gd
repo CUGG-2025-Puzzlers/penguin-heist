@@ -9,11 +9,6 @@ var is_held: bool:
 		is_held = value
 		_apply_held_state()
 
-enum ID { 
-   FISH = 0,
-	CASH = 1,
-}
-
 #region Node Overrides
 
 func _ready() -> void:
