@@ -54,7 +54,6 @@ func despawn():
 	
 	# Only the owner can request to despawn this snowball
 	if not _replicator.has_authority():
-		print("Cannot despawn an entity you don't have authority over")
 		return
 	
 	GlobalEvents.request_entity_despawn(self)

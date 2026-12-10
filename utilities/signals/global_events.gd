@@ -100,12 +100,6 @@ func request_player_spawn(pos: Vector3) -> void:
 	print("Requesting to spawn player")
 	player_spawn_requested.emit(pos)
 
-signal snowball_throw_requested(spawn_marker: Marker3D, thrower: Node3D)
-
-func request_snowball_throw(spawn_marker: Marker3D, thrower: Node3D) -> void:
-	print("Requesting to throw a snowball")
-	snowball_throw_requested.emit(spawn_marker, thrower)
-
 signal player_names_requested()
 signal player_names_received(players: Dictionary)
 
@@ -156,25 +150,7 @@ func request_update_snowball_count(count: int, capacity: int) -> void:
 
 #endregion
 
-#region Map Events
-
-signal money_spawn_requested(pos: Vector3)
-
-func request_money_spawn(pos: Vector3):
-	print("Requesting to spawn money pile")
-	money_spawn_requested.emit(pos)
-
-signal fish_spawn_requested(pos: Vector3)
-
-func request_fish_spawn(pos: Vector3) -> void:
-	print("Requesting to spawn fish")
-	fish_spawn_requested.emit(pos)
-
-signal cash_spawn_requested(hand: Marker3D, player: CharacterBody3D)
-
-func request_cash_spawn(hand: Marker3D, player: CharacterBody3D) -> void:
-	print("Requesting to spawn cash")
-	cash_spawn_requested.emit(hand, player)
+#region Round Events
 
 #endregion
 

@@ -15,7 +15,6 @@ extends Node
 @onready var _player_spawner  : FusionSpawner = %PlayerSpawner
 @onready var _entity_spawner  : FusionSpawner = %EntitySpawner
 @onready var _map_spawner     : FusionSpawner = %MapSpawner
-@onready var _map_item_spawner     : FusionSpawner = %MapSpawner
 
 var _player      : PlayerController
 var _current_map : Map
@@ -112,13 +111,6 @@ func _on_entity_spawn_requested(entity_id: Entity.ID, spawn_marker: Marker3D) ->
 	print("Entity spawn request accepted. Spawning %s at %s" % 
 			[entity_name, spawn_marker.global_position])
 	_spawn_entity(entity_id, spawn_marker)
-
-## Event Handler for when a snowball is requested to be thrown.[br]
-## Attempts to spawn and throw the snowball from the marker given by 
-## [param spawn_marker]
-func _on_snowball_throw_requested(spawn_marker: Marker3D, thrower: Node3D) -> void:
-	print("Snowball throw request accepted. Throwing snowball, watch out!")
-	_throw_snowball(spawn_marker, thrower)
 
 func _on_bound_entity_spawn_requested(
 		entity_id: Entity.ID, spawn_marker: Marker3D, target: Node3D
@@ -332,21 +324,8 @@ func _spawn_player(pos: Vector3) -> void:
 		print("Error spawning player")
 		return
 	
+	SceneContext.local_player = _player
 	_player.global_position = pos
-
-## Spawns a snowball using the FusionSpawner to allow for networking
-## Sets the position to the [param spawn_marker]'s position and launches
-## it in the forward direction of the marker
-func _throw_snowball(spawn_marker: Marker3D, thrower: Node3D) -> void:
-	var snowball: Snowball = _snowball_spawner.spawn() as Snowball
-		
-	# TODO: Print some error if spawner did not spawn a snowball scene
-	if not snowball:
-		return
-	snowball.set_spawner(_snowball_spawner)
-	snowball.global_position = spawn_marker.global_position
-	var launch_direction: Vector3 = -spawn_marker.global_basis.z
-	snowball.launch(launch_direction)
 
 func _on_player_names_requested() -> void:
 	GlobalEvents.provide_player_names(get_player_names())
