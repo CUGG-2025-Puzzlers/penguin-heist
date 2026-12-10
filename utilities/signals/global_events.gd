@@ -74,6 +74,7 @@ signal remove_all_hud_requested()
 signal update_countdown_requested(seconds_left: int)
 signal add_cash_requested(amount: int)
 signal update_quota_requested(cur_cash: int, quota: int)
+signal update_snowball_count_requested(count: int, capacity: int)
 
 func request_add_hud(hud_id: HUD.ID) -> void:
 	var hud_name: String = HUD.ID.find_key(hud_id).capitalize()
@@ -98,6 +99,9 @@ func request_add_cash(amount: int) -> void:
 
 func request_update_quota(cur_cash: int, quota: int) -> void:
 	update_quota_requested.emit(cur_cash, quota)
+
+func request_update_snowball_count(count: int, capacity: int) -> void:
+	update_snowball_count_requested.emit(count, capacity)
 
 #endregion
 

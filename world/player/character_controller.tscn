@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://c6mor2d4870ba"]
 
 [ext_resource type="Script" uid="uid://devttgmosotk1" path="res://world/player/character_controller.gd" id="1_7er00"]
-
 [ext_resource type="PackedScene" uid="uid://4v4fgigkhaq" path="res://world/player/ragdoll.tscn" id="2_7er00"]
-
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_7er00"]
 property_count = 1
@@ -52,7 +50,6 @@ owner_mode = 1
 replication_config = SubResource("FusionReplicationConfig_7er00")
 root_replication_mode = 1
 root_snap_distance = 10.0
-
 unique_name_in_owner = true
 process_priority = -2147483647
 process_physics_priority = -2147483647
@@ -96,7 +93,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 
 [node name="InteractRay" type="RayCast3D" parent="Body/CharacterHead/PlayerCamera" unique_id=1185292218]
 unique_name_in_owner = true
-
 target_position = Vector3(0, 0, -4)
 collide_with_areas = true
 
@@ -112,7 +108,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29026008, -0.66103363)
 unique_name_in_owner = true
 wait_time = 0.5
 
-
 [node name="RagdollSpawner" type="FusionSpawner" parent="." unique_id=165921714]
 spawn_as_sub_object = true
 spawnable_scenes = Array[PackedScene]([ExtResource("2_7er00")])
@@ -122,25 +117,3 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 wait_time = 2.3
 one_shot = true
-
-[node name="SnowballHUD" type="CanvasLayer" parent="." unique_id=29458750]
-
-[node name="SnowballCounter" type="Label" parent="SnowballHUD" unique_id=673757520]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -191.0
-offset_top = -51.0
-offset_right = -79.0
-offset_bottom = -28.0
-grow_horizontal = 0
-grow_vertical = 0
-scale = Vector2(1.5, 1.5)
-text = "Snowball: 0 / 3"
-horizontal_alignment = 2
-
-[connection signal="timeout" from="ProtoController/item_use_timer" to="." method="_on_item_use_timer_timeout"]
-
-

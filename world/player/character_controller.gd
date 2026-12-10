@@ -61,8 +61,6 @@ var snowball = preload("res://world/items/snowball/snowball.tscn")
 const maxSnowball = 3
 var snowballCount = 0
 
-@onready var snowball_counter: Label = $SnowballHUD/SnowballCounter
-
 var cursor_locked = true
 
 var held_fish = null
@@ -91,8 +89,9 @@ func _ready() -> void:
 	look_rotation.x = _head.rotation.x
 	_face.visible = Fusion.is_connected_to_photon() and not _replicator.has_authority()
 	
-	update_snowball_counter()
-	GlobalEvents.request_add_hud(HUD.ID.PLAYER)
+	if not Fusion.is_connected_to_photon() or _replicator.has_authority():
+		GlobalEvents.request_add_hud(HUD.ID.PLAYER)
+		update_snowball_counter()
 
 func _physics_process(delta: float) -> void:
 	# Prevent other players from controlling this character
@@ -429,15 +428,13 @@ func hide_current_prompt():
 		current_interactable.hide_prompt()
 		current_interactable = null
 
-
-
-
-
 func refill_snowballs() -> void:
+	if Fusion.is_connected_to_photon() and not _replicator.has_authority():
+		return
+
 	if snowballCount < maxSnowball:
 		snowballCount = maxSnowball
 		update_snowball_counter()
 
-
 func update_snowball_counter() -> void:
-	snowball_counter.text = "Snowballs: " + str(snowballCount) + " / " + str(maxSnowball)
+	GlobalEvents.request_update_snowball_count(snowballCount, maxSnowball)
