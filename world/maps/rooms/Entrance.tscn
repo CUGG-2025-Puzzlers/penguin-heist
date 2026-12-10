@@ -55,8 +55,8 @@ albedo_color = Color(0.15, 0.5, 0.2, 1)
 use_collision = true
 
 [node name="Floor" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1823755738]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.113873, -0.9984302, 24.713995)
-size = Vector3(18.07129, 1, 21.434448)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.113873, -0.9984302, 24.66561)
+size = Vector3(18.07129, 1, 21.53122)
 material = SubResource("StandardMaterial3D_tile1")
 
 [node name="Ceiling" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1340511562]

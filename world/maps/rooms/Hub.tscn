@@ -1,0 +1,211 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://080l1t08cap3" path="res://world/props/alarm/alarm.tscn" id="1_alarm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tile2"]
+albedo_color = Color(0.86, 0.83, 0.76, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall3"]
+albedo_color = Color(0.5632026, 0.5977858, 0.5520428, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ceil2"]
+albedo_color = Color(0.95, 0.95, 0.95, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_door3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone"]
+albedo_color = Color(0.7, 0.7, 0.72, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
+albedo_color = Color(0.25, 0.55, 0.85, 1)
+roughness = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bench"]
+albedo_color = Color(0.4, 0.24, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pot02"]
+albedo_color = Color(0.6, 0.32, 0.22, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plnt2"]
+albedo_color = Color(0.15, 0.5, 0.2, 1)
+
+[node name="Hub" type="Node3D" unique_id=1517390264]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=740291853]
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1093857261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -1, 22)
+size = Vector3(18, 1, 18)
+material = SubResource("StandardMaterial3D_tile2")
+
+[node name="Ceiling" type="CSGBox3D" parent="CSGCombiner3D" unique_id=318750462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3, 22)
+size = Vector3(18, 1, 18)
+material = SubResource("StandardMaterial3D_ceil2")
+
+[node name="NorthWall" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1629384710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 13.5)
+size = Vector3(18, 3, 1)
+material = SubResource("StandardMaterial3D_wall3")
+
+[node name="SouthWall" type="CSGBox3D" parent="CSGCombiner3D" unique_id=504918372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 30.5)
+size = Vector3(18, 3, 1)
+material = SubResource("StandardMaterial3D_wall3")
+
+[node name="WestWall" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1384029576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1, 22)
+size = Vector3(1, 3, 18)
+material = SubResource("StandardMaterial3D_wall3")
+
+[node name="EastWall" type="CSGBox3D" parent="CSGCombiner3D" unique_id=927461038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 1, 22)
+size = Vector3(1, 3, 18)
+material = SubResource("StandardMaterial3D_wall3")
+
+[node name="Door North" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1750392846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.8, 13.5)
+operation = 2
+size = Vector3(2.5, 2.6, 1.1)
+material = SubResource("StandardMaterial3D_door3")
+
+[node name="Door South" type="CSGBox3D" parent="CSGCombiner3D" unique_id=286103947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.8, 30.5)
+operation = 2
+size = Vector3(2.5, 2.6, 1.1)
+material = SubResource("StandardMaterial3D_door3")
+
+[node name="Door West" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1938475016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.8, 22)
+operation = 2
+size = Vector3(1.1, 2.6, 2.5)
+material = SubResource("StandardMaterial3D_door3")
+
+[node name="Door East" type="CSGBox3D" parent="CSGCombiner3D" unique_id=659201843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0.8, 22)
+operation = 2
+size = Vector3(1.1, 2.6, 2.5)
+material = SubResource("StandardMaterial3D_door3")
+
+[node name="Fountain Basin" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1204857369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.2, 22)
+radius = 1.6
+height = 0.6
+sides = 24
+material = SubResource("StandardMaterial3D_stone")
+
+[node name="Water" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=830194625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.12, 22)
+radius = 1.4
+height = 0.04
+sides = 24
+material = SubResource("StandardMaterial3D_water")
+
+[node name="Fountain Pillar" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1659302847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.6, 22)
+radius = 0.25
+height = 1.0
+sides = 12
+material = SubResource("StandardMaterial3D_stone")
+
+[node name="Bench NW" type="CSGBox3D" parent="CSGCombiner3D" unique_id=472910385]
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 7.5, -0.25, 18.5)
+size = Vector3(2.4, 0.5, 0.7)
+material = SubResource("StandardMaterial3D_bench")
+
+[node name="Bench NE" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1302948576]
+transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, 14.5, -0.25, 18.5)
+size = Vector3(2.4, 0.5, 0.7)
+material = SubResource("StandardMaterial3D_bench")
+
+[node name="Bench SW" type="CSGBox3D" parent="CSGCombiner3D" unique_id=918374620]
+transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, 7.5, -0.25, 25.5)
+size = Vector3(2.4, 0.5, 0.7)
+material = SubResource("StandardMaterial3D_bench")
+
+[node name="Bench SE" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1748203956]
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 14.5, -0.25, 25.5)
+size = Vector3(2.4, 0.5, 0.7)
+material = SubResource("StandardMaterial3D_bench")
+
+[node name="Plant Pot NW" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=365019284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -0.2, 14.8)
+radius = 0.35
+height = 0.6
+sides = 12
+material = SubResource("StandardMaterial3D_pot02")
+
+[node name="Plant" type="CSGBox3D" parent="CSGCombiner3D/Plant Pot NW" unique_id=1829304756]
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 0, 0.7, 0)
+size = Vector3(0.7, 0.8, 0.7)
+material = SubResource("StandardMaterial3D_plnt2")
+
+[node name="Plant Pot NE" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1093746512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, -0.2, 14.8)
+radius = 0.35
+height = 0.6
+sides = 12
+material = SubResource("StandardMaterial3D_pot02")
+
+[node name="Plant" type="CSGBox3D" parent="CSGCombiner3D/Plant Pot NE" unique_id=574920183]
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 0, 0.7, 0)
+size = Vector3(0.7, 0.8, 0.7)
+material = SubResource("StandardMaterial3D_plnt2")
+
+[node name="Plant Pot SW" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1475839206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -0.2, 29.2)
+radius = 0.35
+height = 0.6
+sides = 12
+material = SubResource("StandardMaterial3D_pot02")
+
+[node name="Plant" type="CSGBox3D" parent="CSGCombiner3D/Plant Pot SW" unique_id=209384751]
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 0, 0.7, 0)
+size = Vector3(0.7, 0.8, 0.7)
+material = SubResource("StandardMaterial3D_plnt2")
+
+[node name="Plant Pot SE" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1638492057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, -0.2, 29.2)
+radius = 0.35
+height = 0.6
+sides = 12
+material = SubResource("StandardMaterial3D_pot02")
+
+[node name="Plant" type="CSGBox3D" parent="CSGCombiner3D/Plant Pot SE" unique_id=847201936]
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 0, 0.7, 0)
+size = Vector3(0.7, 0.8, 0.7)
+material = SubResource("StandardMaterial3D_plnt2")
+
+[node name="RoomLights" type="Node3D" parent="." unique_id=1120394857]
+
+[node name="CeilingWest" type="OmniLight3D" parent="RoomLights" unique_id=693820145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2.4, 22)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 1.5
+light_size = 0.1
+shadow_enabled = true
+omni_range = 10.0
+omni_attenuation = 1.6
+
+[node name="CeilingEast" type="OmniLight3D" parent="RoomLights" unique_id=1580392746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2.4, 22)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 1.5
+light_size = 0.1
+shadow_enabled = true
+omni_range = 10.0
+omni_attenuation = 1.6
+
+[node name="Alarm" parent="." unique_id=1596823090 instance=ExtResource("1_alarm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, 18)
+
+[node name="Alarm2" parent="." unique_id=1182039475 instance=ExtResource("1_alarm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2, 18)
+
+[node name="Alarm3" parent="." unique_id=739201846 instance=ExtResource("1_alarm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, 26)
+
+[node name="Alarm4" parent="." unique_id=1650293817 instance=ExtResource("1_alarm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2, 26)

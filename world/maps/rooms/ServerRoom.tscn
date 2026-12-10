@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://080l1t08cap3" path="res://world/props/alarm/alarm.tscn" id="1_alarm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floo0"]
+albedo_color = Color(0.2, 0.21, 0.24, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall1"]
+albedo_color = Color(0.35, 0.37, 0.42, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ceil2"]
+albedo_color = Color(0.95, 0.95, 0.95, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_door3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rack4"]
+albedo_color = Color(0.12, 0.13, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow5"]
+albedo_color = Color(0.1, 0.3, 0.1, 1)
+emission_enabled = true
+emission = Color(0.3, 1, 0.4, 1)
+emission_energy_multiplier = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_desk6"]
+albedo_color = Color(0.45, 0.45, 0.48, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_scrn7"]
+albedo_color = Color(0.05, 0.1, 0.15, 1)
+emission_enabled = true
+emission = Color(0.35, 0.65, 1, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chai8"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+
+[node name="ServerRoom" type="Node3D" unique_id=1952099019]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=2137822335]
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="CSGCombiner3D" unique_id=992695476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -1, 23)
+size = Vector3(10, 1, 8)
+material = SubResource("StandardMaterial3D_floo0")
+
+[node name="Ceiling" type="CSGBox3D" parent="CSGCombiner3D" unique_id=382947329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3, 23)
+size = Vector3(10, 1, 8)
+material = SubResource("StandardMaterial3D_ceil2")
+
+[node name="NorthWall" type="CSGBox3D" parent="CSGCombiner3D" unique_id=161098808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 19.5)
+size = Vector3(10, 3, 1)
+material = SubResource("StandardMaterial3D_wall1")
+
+[node name="SouthWall" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1424107815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 26.5)
+size = Vector3(10, 3, 1)
+material = SubResource("StandardMaterial3D_wall1")
+
+[node name="WestWall" type="CSGBox3D" parent="CSGCombiner3D" unique_id=938085127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1, 23)
+size = Vector3(1, 3, 8)
+material = SubResource("StandardMaterial3D_wall1")
+
+[node name="EastWall" type="CSGBox3D" parent="CSGCombiner3D" unique_id=913788856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 1, 23)
+size = Vector3(1, 3, 8)
+material = SubResource("StandardMaterial3D_wall1")
+
+[node name="Door Hole" type="CSGBox3D" parent="CSGCombiner3D" unique_id=789317830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.8, 26.5)
+operation = 2
+size = Vector3(2.5, 2.6, 1.1)
+material = SubResource("StandardMaterial3D_door3")
+
+[node name="Rack1" type="CSGBox3D" parent="CSGCombiner3D" unique_id=690803523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0.6, 20.5)
+size = Vector3(1.2, 2.2, 0.9)
+material = SubResource("StandardMaterial3D_rack4")
+
+[node name="Rack1 Lights1" type="CSGBox3D" parent="CSGCombiner3D" unique_id=497091625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0.1, 20.96)
+size = Vector3(1, 0.04, 0.02)
+material = SubResource("StandardMaterial3D_glow5")
+
+[node name="Rack1 Lights2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1207121707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0.7, 20.96)
+size = Vector3(1, 0.04, 0.02)
+material = SubResource("StandardMaterial3D_glow5")
+
+[node name="Rack1 Lights3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1160106688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 1.3, 20.96)
+size = Vector3(1, 0.04, 0.02)
+material = SubResource("StandardMaterial3D_glow5")
+
+[node name="Rack2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=151411011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.6, 20.5)
+size = Vector3(1.2, 2.2, 0.9)
+material = SubResource("StandardMaterial3D_rack4")
+
+[node name="Rack2 Lights1" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1847350149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.1, 20.96)
+size = Vector3(1, 0.04, 0.02)
+material = SubResource("StandardMaterial3D_glow5")
+
+[node name="Rack2 Lights2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1107537441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.7, 20.96)
+size = Vector3(1, 0.04, 0.02)
+material = SubResource("StandardMaterial3D_glow5")
+
+[node name="Rack2 Lights3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=437974951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1.3, 20.96)
+size = Vector3(1, 0.04, 0.02)
+material = SubResource("StandardMaterial3D_glow5")
+
+[node name="Rack3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=434643198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0.6, 20.5)
+size = Vector3(1.2, 2.2, 0.9)
+material = SubResource("StandardMaterial3D_rack4")
+
+[node name="Rack3 Lights1" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1332208055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0.1, 20.96)
+size = Vector3(1, 0.04, 0.02)
+material = SubResource("StandardMaterial3D_glow5")
+
+[node name="Rack3 Lights2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1738842013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0.7, 20.96)
+size = Vector3(1, 0.04, 0.02)
+material = SubResource("StandardMaterial3D_glow5")
+
+[node name="Rack3 Lights3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1542939279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 1.3, 20.96)
+size = Vector3(1, 0.04, 0.02)
+material = SubResource("StandardMaterial3D_glow5")
+
+[node name="Tech Desk" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1123125168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, 0, 24)
+size = Vector3(0.8, 1, 1.6)
+material = SubResource("StandardMaterial3D_desk6")
+
+[node name="Tech Screen" type="CSGBox3D" parent="CSGCombiner3D" unique_id=357483575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.17, 0.75, 24)
+size = Vector3(0.05, 0.45, 0.8)
+material = SubResource("StandardMaterial3D_scrn7")
+
+[node name="Tech Chair" type="CSGBox3D" parent="CSGCombiner3D" unique_id=157929671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, -0.25, 24)
+size = Vector3(0.6, 0.5, 0.6)
+material = SubResource("StandardMaterial3D_chai8")
+
+[node name="RoomLights" type="Node3D" parent="." unique_id=372251355]
+
+[node name="Ceiling1" type="OmniLight3D" parent="RoomLights" unique_id=1186159748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.4, 23)
+light_color = Color(0.7, 0.85, 1, 1)
+light_energy = 0.8
+light_size = 0.1
+shadow_enabled = true
+omni_range = 6
+omni_attenuation = 1.6
+
+[node name="Alarm" parent="." unique_id=405098590 instance=ExtResource("1_alarm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, 23)
