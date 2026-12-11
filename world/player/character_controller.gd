@@ -503,6 +503,7 @@ func refill_snowballs() -> void:
 		return
 
 	if snowballCount < maxSnowball:
+		AudioManager.play_3d(AudioManager.SFX.REFILL_SNOW, global_position)
 		snowballCount = maxSnowball
 		update_snowball_counter()
 
