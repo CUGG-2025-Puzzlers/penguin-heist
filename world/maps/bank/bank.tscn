@@ -8,14 +8,15 @@
 [ext_resource type="PackedScene" uid="uid://ccbg2pf0vtams" path="res://world/maps/rooms/Office.tscn" id="6_mc3dx"]
 [ext_resource type="PackedScene" uid="uid://dmk3vk88o3ylp" path="res://world/maps/van/van.tscn" id="7_rdmhx"]
 [ext_resource type="PackedScene" uid="uid://51apqe7mulp2" path="res://world/maps/oddly_convenient_rock/rock.tscn" id="8_hbdvm"]
-[ext_resource type="PackedScene" uid="uid://dhhdklc3vtyh" path="res://world/items/snowpile/snowpile.tscn" id="9_oa2u1"]
 [ext_resource type="PackedScene" path="res://world/maps/rooms/Hub.tscn" id="9_hub"]
+[ext_resource type="PackedScene" uid="uid://dhhdklc3vtyh" path="res://world/items/snowpile/snowpile.tscn" id="9_oa2u1"]
 [ext_resource type="PackedScene" path="res://world/maps/rooms/ServerRoom.tscn" id="10_serverroom"]
 [ext_resource type="PackedScene" path="res://world/maps/rooms/Toilet.tscn" id="11_toilet"]
 [ext_resource type="PackedScene" path="res://world/maps/rooms/BreakRoom.tscn" id="12_breakroom"]
 [ext_resource type="PackedScene" path="res://world/maps/rooms/Storage.tscn" id="13_storage"]
 [ext_resource type="PackedScene" path="res://world/maps/rooms/Cubicles.tscn" id="14_cubicles"]
 [ext_resource type="PackedScene" path="res://world/maps/rooms/MeetingRoom.tscn" id="15_meetingroom"]
+[ext_resource type="PackedScene" uid="uid://buur3td2lt77f" path="res://world/props/lasers/laser.tscn" id="16_laser"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
 property_count = 2
@@ -171,3 +172,35 @@ shape = SubResource("BoxShape3D_l6v6b")
 
 [node name="Snowpile" parent="." unique_id=297806172 instance=ExtResource("9_oa2u1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.165258, -0.48821795, 31.505674)
+
+[node name="SafeHallwayGate" type="Node3D" parent="." unique_id=1560241127]
+
+[node name="GateLaser1" parent="SafeHallwayGate" unique_id=1183081030 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 8.5, 0.8, -3.6)
+length = 2.55
+blink_on_time = 3.0
+blink_off_time = 1.5
+
+[node name="GateLaser2" parent="SafeHallwayGate" unique_id=466655869 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 9, 0.8, -3.6)
+length = 2.55
+blink_on_time = 3.0
+blink_off_time = 1.5
+
+[node name="GateLaser3" parent="SafeHallwayGate" unique_id=748166977 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 9.5, 0.8, -3.6)
+length = 2.55
+blink_on_time = 3.0
+blink_off_time = 1.5
+
+[node name="GateLaser4" parent="SafeHallwayGate" unique_id=2138240631 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 10, 0.8, -3.6)
+length = 2.55
+blink_on_time = 3.0
+blink_off_time = 1.5
+
+[node name="GateLaser5" parent="SafeHallwayGate" unique_id=1376898982 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 10.5, 0.8, -3.6)
+length = 2.55
+blink_on_time = 3.0
+blink_off_time = 1.5

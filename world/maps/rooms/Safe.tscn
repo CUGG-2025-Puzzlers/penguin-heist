@@ -342,8 +342,55 @@ spot_range = 4.0
 spot_attenuation = 2.0
 spot_angle = 62.0
 
-[node name="Laser" parent="." unique_id=1861462984 instance=ExtResource("1_b7yed")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 20)
-
 [node name="Alarm" parent="." unique_id=1596823090 instance=ExtResource("2_tsqha")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, 22)
+
+[node name="MoneyField" type="Node3D" parent="." unique_id=179660628]
+
+[node name="FieldLaser1" parent="MoneyField" unique_id=747967087 instance=ExtResource("1_b7yed")]
+transform = Transform3D(0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071068, 13.2126, 0.05, 16.4874)
+length = 1.3786
+
+[node name="FieldLaser2" parent="MoneyField" unique_id=643483813 instance=ExtResource("1_b7yed")]
+transform = Transform3D(0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071068, 11.657, 0.05, 18.043)
+length = 5.7786
+
+[node name="FieldLaser3" parent="MoneyField" unique_id=246490190 instance=ExtResource("1_b7yed")]
+transform = Transform3D(0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071068, 11, 0.05, 20.4974)
+length = 7.6368
+
+[node name="FieldLaser4" parent="MoneyField" unique_id=1311200355 instance=ExtResource("1_b7yed")]
+transform = Transform3D(0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071068, 11, 0.05, 23.6086)
+length = 7.6368
+
+[node name="FieldLaser5" parent="MoneyField" unique_id=638781375 instance=ExtResource("1_b7yed")]
+transform = Transform3D(0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071068, 10.29, 0.05, 26.01)
+length = 5.6287
+
+[node name="FieldLaser6" parent="MoneyField" unique_id=1322513378 instance=ExtResource("1_b7yed")]
+transform = Transform3D(0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071068, 8.7344, 0.05, 27.5656)
+length = 1.2287
+
+[node name="FieldLaser7" parent="MoneyField" unique_id=1860187798 instance=ExtResource("1_b7yed")]
+transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, 8.7054, 0.05, 16.4054)
+length = 1.1467
+
+[node name="FieldLaser8" parent="MoneyField" unique_id=1401663630 instance=ExtResource("1_b7yed")]
+transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, 10.261, 0.05, 17.961)
+length = 5.5467
+
+[node name="FieldLaser9" parent="MoneyField" unique_id=1201754202 instance=ExtResource("1_b7yed")]
+transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, 11, 0.05, 20.3334)
+length = 7.6368
+
+[node name="FieldLaser10" parent="MoneyField" unique_id=216193819 instance=ExtResource("1_b7yed")]
+transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, 11, 0.05, 23.4446)
+length = 7.6368
+
+[node name="FieldLaser11" parent="MoneyField" unique_id=1630303633 instance=ExtResource("1_b7yed")]
+transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, 11.628, 0.05, 25.928)
+length = 5.8606
+
+[node name="FieldLaser12" parent="MoneyField" unique_id=1518284966 instance=ExtResource("1_b7yed")]
+transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, 13.1836, 0.05, 27.4836)
+length = 1.4606
