@@ -15,6 +15,7 @@ extends Node
 @onready var _player_spawner  : FusionSpawner = %PlayerSpawner
 @onready var _entity_spawner  : FusionSpawner = %EntitySpawner
 @onready var _map_spawner     : FusionSpawner = %MapSpawner
+@onready var _npc_spawner     : FusionSpawner = %NPCSpawner
 
 var _player      : PlayerController
 var _current_map : Map
@@ -35,7 +36,6 @@ func _ready() -> void:
 	GlobalEvents.remove_all_hud_requested.connect(_on_remove_all_hud_requested)
 	
 	GlobalEvents.player_spawn_requested.connect(_on_player_spawn_requested)
-	GlobalEvents.snowball_throw_requested.connect(_on_snowball_throw_requested)
 	GlobalEvents.player_names_requested.connect(_on_player_names_requested)
 	
 	GlobalEvents.entity_spawn_requested.connect(_on_entity_spawn_requested)
@@ -340,24 +340,6 @@ func _spawn_player(pos: Vector3) -> void:
 func _on_player_names_requested() -> void:
 	GlobalEvents.provide_player_names(get_player_names())
 
-## Spawns a snowball using the FusionSpawner to allow for networking
-## Sets the position to the [param spawn_marker]'s position and launches
-## it in the forward direction of the marker
-func _throw_snowball(spawn_marker: Marker3D, thrower: Node3D) -> void:
-	var snowball: Snowball = _snowball_spawner.spawn() as Snowball
-		
-	# TODO: Print some error if spawner did not spawn a snowball scene
-	if not snowball:
-		return
-	snowball.set_spawner(_snowball_spawner)
-	snowball.add_collision_exception_with(thrower)
-	snowball.global_position = spawn_marker.global_position
-	var launch_direction: Vector3 = -spawn_marker.global_basis.z
-	snowball.launch(launch_direction)
-
-func _on_player_names_requested() -> void:
-	GlobalEvents.provide_player_names(get_player_names())
-
 #endregion
 
 #region NPC Functions
@@ -370,40 +352,6 @@ func _spawn_npc(pos: Vector3, route: Array[Marker3D]) -> void:
 	
 	npc.global_position = pos
 	npc.start_patrol(route)
-
-#endregion
-
-#region Map Functions
-
-func _on_money_spawn_requested(pos: Vector3) -> void:
-	var money_pile = _money_spawner.spawn() as Node3D
-	money_pile.set_spawner(_money_spawner)
-	
-	if money_pile == null:
-		print("Error spawning money pile")
-		return
-	
-	money_pile.global_position = pos
-
-func _on_fish_spawn_requested(pos: Vector3) -> void:
-	var fish = _map_item_spawner.spawn(_map_item_spawner.get_spawnable_scene(Item.ID.FISH)) as Fish
-	
-	if fish == null:
-		print("Error spawning fish")
-		return
-	
-	fish.global_position = pos
-	
-func _on_cash_spawn_requested(hand: Marker3D, player: CharacterBody3D) -> void:
-	var cash = _map_item_spawner.spawn(_map_item_spawner.get_spawnable_scene(Item.ID.CASH)) as Cash
-	
-	if cash == null:
-		print("Error spawning cash")
-		return
-	
-	cash.interact(hand, player)
-	
-	cash.global_position = hand.position
 
 #endregion
 

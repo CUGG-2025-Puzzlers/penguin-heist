@@ -40,9 +40,6 @@ func _on_body_entered(_body: Node) -> void:
 				_body.receive_snowball_hit,
 				linear_velocity
 			)
-	if not Fusion.is_connected_to_photon() or not _spawner:
-		queue_free()
-		return
 	
 	despawn()
 
