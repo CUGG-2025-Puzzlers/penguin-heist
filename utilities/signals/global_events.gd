@@ -53,6 +53,17 @@ func request_entity_despawn(entity: Entity) -> void:
 
 #endregion
 
+#region Alarm trigger
+
+signal alarm_triggered()
+
+## Emits a signal that the security alarm was triggered.
+func trigger_alarm() -> void:
+	print("Alarm triggered successfully")
+	alarm_triggered.emit()
+
+#endregion
+
 #region Menu Open/Close
 
 signal menu_open_requested(menu_id: Menu.ID)

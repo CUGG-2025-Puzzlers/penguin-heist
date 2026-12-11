@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://d1w5ciq1ogcqt"]
 
+[ext_resource type="PackedScene" uid="uid://080l1t08cap3" path="res://world/props/alarm/alarm.tscn" id="1_mxi7q"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
 albedo_color = Color(0.3526, 0.3602533, 0.41, 1)
 
@@ -144,3 +146,6 @@ light_color = Color(0.45, 0.7, 1, 1)
 light_energy = 0.8
 omni_range = 4.0
 omni_attenuation = 2.0
+
+[node name="Alarm" parent="." unique_id=1596823090 instance=ExtResource("1_mxi7q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, 22)

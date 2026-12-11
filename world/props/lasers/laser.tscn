@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://buur3td2lt77f"]
+
+[ext_resource type="Script" uid="uid://rg50qxvrjvrv" path="res://world/props/lasers/laser.gd" id="1_4uwcf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a7qfo"]
+size = Vector3(5.5, 0.05, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gudoq"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.8666667, 0.07450981, 0, 0.8392157)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a7qfo"]
+material = SubResource("StandardMaterial3D_gudoq")
+size = Vector3(5.5, 0.05, 0.05)
+
+[node name="Laser" type="Area3D" unique_id=1861462984]
+script = ExtResource("1_4uwcf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=856786302]
+shape = SubResource("BoxShape3D_a7qfo")
+
+[node name="BeamMesh" type="MeshInstance3D" parent="." unique_id=1279202685]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_a7qfo")

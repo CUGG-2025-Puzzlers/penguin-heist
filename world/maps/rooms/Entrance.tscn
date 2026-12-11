@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dirsil2benw3j"]
 
+[ext_resource type="PackedScene" uid="uid://080l1t08cap3" path="res://world/props/alarm/alarm.tscn" id="1_alarm"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8s5ki"]
 albedo_color = Color(0.5632026, 0.5977858, 0.5520428, 1)
 
@@ -53,8 +55,8 @@ albedo_color = Color(0.15, 0.5, 0.2, 1)
 use_collision = true
 
 [node name="Floor" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1823755738]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.113873, -0.9984302, 24.713995)
-size = Vector3(18.07129, 1, 21.434448)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.113873, -0.9984302, 24.66561)
+size = Vector3(18.07129, 1, 21.53122)
 material = SubResource("StandardMaterial3D_tile1")
 
 [node name="Ceiling" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1340511562]
@@ -227,14 +229,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18)
 transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 6, 2.4, 0)
 light_size = 0.1
 shadow_enabled = true
-omni_range = 30.0
+omni_range = 10.0
 omni_attenuation = 1.6
 
 [node name="OmniLight3D6" type="OmniLight3D" parent="LightsRow3" unique_id=357823549]
 transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 18, 2.4, 0)
 light_size = 0.1
 shadow_enabled = true
-omni_range = 30.0
+omni_range = 10.0
 omni_attenuation = 1.6
 
 [node name="LightsMiddle" type="Node3D" parent="." unique_id=1333876057]
@@ -243,12 +245,21 @@ omni_attenuation = 1.6
 transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 8, 2.4, 22)
 light_size = 0.1
 shadow_enabled = true
-omni_range = 30.0
+omni_range = 10.0
 omni_attenuation = 1.6
 
 [node name="OmniLight3D6" type="OmniLight3D" parent="LightsMiddle" unique_id=836582824]
 transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 15, 2.4, 22)
 light_size = 0.1
 shadow_enabled = true
-omni_range = 30.0
+omni_range = 10.0
 omni_attenuation = 1.6
+
+[node name="Alarm" parent="." unique_id=1596823090 instance=ExtResource("1_alarm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 2, 18.5)
+
+[node name="Alarm2" parent="." unique_id=1847203956 instance=ExtResource("1_alarm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 2, 18.5)
+
+[node name="Alarm3" parent="." unique_id=629384017 instance=ExtResource("1_alarm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, 25.5)

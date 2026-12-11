@@ -1,17 +1,12 @@
 [gd_scene format=3 uid="uid://cggb381w5poes"]
 
+[ext_resource type="PackedScene" uid="uid://buur3td2lt77f" path="res://world/props/lasers/laser.tscn" id="1_b7yed"]
+[ext_resource type="PackedScene" uid="uid://080l1t08cap3" path="res://world/props/alarm/alarm.tscn" id="2_tsqha"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sontw"]
 albedo_color = Color(0.62, 0.64, 0.68, 1)
 metallic = 0.5
 roughness = 0.35
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hndl1"]
-albedo_color = Color(0.75, 0.6, 0.25, 1)
-metallic = 0.5
-roughness = 0.4
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hzrd1"]
-albedo_color = Color(0.95, 0.75, 0.1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hj6nr"]
 albedo_color = Color(0, 0.7294118, 0, 1)
@@ -35,6 +30,14 @@ albedo_color = Color(0.3, 0.32, 0.35, 1)
 albedo_color = Color(1.4211367, 1.1797094, 0, 1)
 metallic = 1.0
 metallic_specular = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hndl1"]
+albedo_color = Color(0.75, 0.6, 0.25, 1)
+metallic = 0.5
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hzrd1"]
+albedo_color = Color(0.95, 0.75, 0.1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l6v6b"]
 
@@ -338,3 +341,9 @@ shadow_enabled = true
 spot_range = 4.0
 spot_attenuation = 2.0
 spot_angle = 62.0
+
+[node name="Laser" parent="." unique_id=1861462984 instance=ExtResource("1_b7yed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 20)
+
+[node name="Alarm" parent="." unique_id=1596823090 instance=ExtResource("2_tsqha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, 22)
