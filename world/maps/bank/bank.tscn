@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://51apqe7mulp2" path="res://world/maps/oddly_convenient_rock/rock.tscn" id="8_hbdvm"]
 [ext_resource type="PackedScene" path="res://world/maps/rooms/Hub.tscn" id="9_hub"]
 [ext_resource type="PackedScene" uid="uid://dhhdklc3vtyh" path="res://world/items/snowpile/snowpile.tscn" id="9_oa2u1"]
-[ext_resource type="PackedScene" path="res://world/maps/rooms/ServerRoom.tscn" id="10_serverroom"]
+[ext_resource type="PackedScene" uid="uid://y3s3w8by66lc" path="res://world/maps/rooms/ServerRoom.tscn" id="10_serverroom"]
 [ext_resource type="PackedScene" path="res://world/maps/rooms/Toilet.tscn" id="11_toilet"]
 [ext_resource type="PackedScene" path="res://world/maps/rooms/BreakRoom.tscn" id="12_breakroom"]
 [ext_resource type="PackedScene" path="res://world/maps/rooms/Storage.tscn" id="13_storage"]

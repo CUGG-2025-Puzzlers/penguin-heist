@@ -4,6 +4,8 @@ extends Entity
 
 @export var launch_speed: float = 1
 
+var thrower_id: int = -1
+
 #region Node Overrides
 
 func _ready() -> void:
@@ -16,6 +18,7 @@ func _ready() -> void:
 func on_spawn(marker: Marker3D, _target: Node3D = null) -> void:
 	# Launch this snowball in the forward direction of its marker
 	add_collision_exception_with(SceneContext.local_player)
+	thrower_id = SceneContext.local_player._replicator.get_owner_id()
 	global_position = marker.global_position
 	var launch_direction: Vector3 = -marker.global_basis.z
 	_launch(launch_direction)
@@ -25,21 +28,15 @@ func on_spawn(marker: Marker3D, _target: Node3D = null) -> void:
 #region Event Handlers
 
 func _on_body_entered(_body: Node) -> void:
+	if Fusion.is_connected_to_photon() and not _replicator.has_authority():
+		return
+	
+	#NOTE: Different impulse, not sure why but it makes it feel more similar
 	if _body is PlayerController:
-		if not Fusion.is_connected_to_photon() or _body._replicator.has_authority():
-			_body.snowball_hit(self.linear_velocity)
-		else:
-			Fusion.rpc_to_player(_body._replicator.get_owner_id(), _body.receive_snowball_hit, self.linear_velocity)
+		_body.request_stun(linear_velocity * 0.7, 2.3, thrower_id)
 	
 	if _body is NPC:
-		if _body._replicator.has_authority():
-			_body.snowball_hit.call_deferred(linear_velocity)
-		else:
-			Fusion.rpc_to_player(
-				_body._replicator.get_owner_id(),
-				_body.receive_snowball_hit,
-				linear_velocity
-			)
+		_body.request_stun(linear_velocity * 0.4, 2.3, thrower_id)
 	
 	despawn()
 

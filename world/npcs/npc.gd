@@ -351,7 +351,7 @@ func _switch_visible_body() -> void:
 	_ragdoll.set_deferred("collision_mask", 1 if stunned else 0)
 	_ragdoll.visible = stunned
 
-func stun(impulse: Vector3, duration: float = 2.0) -> void:
+func stun(impulse: Vector3, duration: float, attacker_id: int) -> void:
 	if not _replicator.has_authority():
 		return
 
@@ -374,6 +374,13 @@ func stun(impulse: Vector3, duration: float = 2.0) -> void:
 	_chase_timer.stop()
 
 	_target_player = null
+	
+	if attacker_id != -1:
+			for player in get_tree().get_nodes_in_group("players"):
+				if player is PlayerController and player._replicator.get_owner_id() == attacker_id:
+					_target_player = player
+					break
+	
 	_lost_target = false
 	velocity = Vector3.ZERO
 
@@ -400,13 +407,24 @@ func _recover() -> void:
 	velocity = Vector3.ZERO
 	
 	state = State.IDLE
-	resume_patrol()
+	
+	if is_instance_valid(_target_player):
+		_start_chase(_target_player)
+	else:
+		resume_patrol()
 
-func snowball_hit(snowball_vel: Vector3):	
-	print("Snowball velocity: " + str(snowball_vel))
-	stun(snowball_vel * 0.4, 2.3)
+func request_stun(impulse: Vector3, duration: float, attacker_id: int) -> void:
+	if _replicator.has_authority():
+		stun.call_deferred(impulse, duration, attacker_id)
+	else:
+		Fusion.rpc_to_player(
+			_replicator.get_owner_id(),
+			receive_stun,
+			impulse,
+			duration,
+			attacker_id
+		)
 
 @rpc("any_peer", "call_remote", "reliable")
-func receive_snowball_hit(vel: Vector3) -> void:
-	if _replicator.has_authority():
-		snowball_hit(vel)
+func receive_stun(impulse: Vector3, duration: float, attacker_id: int) -> void:
+	stun(impulse, duration, attacker_id)

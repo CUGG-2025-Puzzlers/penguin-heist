@@ -56,7 +56,6 @@ var _ragdoll : RigidBody3D
 var current_interactable = null
 var held_item = null
 var can_throw : bool = true
-var slapping  : bool = false
 var in_restricted_area  : bool = false
 
 var state : int = State.STANDING
@@ -333,7 +332,7 @@ func _use_held_item() -> void:
 	# TODO: Refactor item use logic to individual item scripts and just call
 	# held_item.use() or equivalent
 	if held_item is Fish:
-		slap()
+		held_item.slap(_raycast)
 		return
 
 	if held_item is Cash:
@@ -375,36 +374,24 @@ func pick_up(item: RigidBody3D) -> void:
 	
 	held_item = item
 
-func slap() -> void:
-	if slapping:
-		return
-
-	slapping = true
-	var swing = create_tween()
-	swing.tween_property(held_item, "rotation_degrees:y", 180.0 + 65.0, 0.10)
-	swing.tween_property(held_item, "rotation_degrees:y", 180.0, 0.18)
-
-	_raycast.force_raycast_update()
-	var target = _raycast.get_collider()
-
-	if target is RigidBody3D and _raycast.global_position.distance_to(_raycast.get_collision_point()) < 2.5:
-		target.apply_central_impulse(-_raycast.global_basis.z * 8.0)
-
-	await swing.finished
-	slapping = false
-
 #endregion
 
-func snowball_hit(snowball_vel: Vector3):
-	if state == State.CAPTURED:
-		return
-	
-	print("Snowball velocity: " + str(snowball_vel))
-	state = State.KNOCKED
-	ragdoll_visible = true
-	_ragdoll.apply_central_impulse(snowball_vel * 0.7)
-	_knocked_timer.start()
+func request_stun(impulse: Vector3, duration: float, attacker_id: int) -> void:
+	if _replicator.has_authority():
+		stun.call_deferred(impulse, duration, attacker_id)
+	else:
+		Fusion.rpc_to_player(
+			_replicator.get_owner_id(),
+			receive_stun,
+			impulse,
+			duration,
+			attacker_id
+		)
 
+@rpc("any_peer", "call_remote", "reliable")
+func receive_stun(impulse: Vector3, duration: float, attacker_id: int) -> void:
+	stun(impulse, duration, attacker_id)
+	
 func _switch_visible_body():
 	if not is_instance_valid(_ragdoll):
 		return
@@ -491,12 +478,6 @@ func rescue() -> void:
 func receive_rescue() -> void:
 	rescue()
 
-@rpc("any_peer", "call_remote", "reliable")
-func receive_snowball_hit(vel: Vector3) -> void:
-	if _replicator.has_authority():
-		snowball_hit(vel)
-
-
 func hide_current_prompt():
 	if current_interactable:
 		current_interactable.hide_prompt()
@@ -522,3 +503,15 @@ func receive_capture() -> void:
 func receive_imprison(pos: Vector3) -> void:
 	if _replicator.has_authority():
 		imprison(pos)
+
+func stun(impulse: Vector3, duration: float, _attacker_id: int) -> void:
+	if not _replicator.has_authority():
+		return
+
+	if state == State.CAPTURED or not is_instance_valid(_ragdoll):
+		return
+
+	state = State.KNOCKED
+	ragdoll_visible = true
+	_ragdoll.apply_central_impulse(impulse)
+	_knocked_timer.start(duration)
