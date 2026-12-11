@@ -8,6 +8,8 @@ enum SFX {
 	IMPRISON,
 	ON_STUNNED,
 	CASH_DEPOSIT,
+	SEEN_ALERT,
+	REFILL_SNOW,
 	WADDLE_STEP
 }
 
@@ -23,6 +25,8 @@ const SOUNDS = {
 	SFX.IMPRISON: preload("res://audio/imprison.wav"),
 	SFX.ON_STUNNED: preload("res://audio/on_stunned.wav"),
 	SFX.CASH_DEPOSIT: preload("res://audio/cash_deposit.wav"),
+	SFX.SEEN_ALERT: preload("res://audio/seen_alert.wav"),
+	SFX.REFILL_SNOW: preload("res://audio/refill_snow.wav"),
 	SFX.WADDLE_STEP: [
 		preload("res://audio/waddle_step_01.wav"),
 		preload("res://audio/waddle_step_02.wav"),
