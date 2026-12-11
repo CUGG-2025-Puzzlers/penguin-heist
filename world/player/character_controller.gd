@@ -288,7 +288,7 @@ func _check_hover_collision() -> void:
 	if not collider:
 		return
 	
-	if not (collider is Interactable):
+	if not (collider is InteractableEntity or collider is InteractableObject):
 		collider = null
 
 	if collider == current_interactable:
@@ -344,7 +344,7 @@ func activate() -> void:
 	if hit == null:
 		return
 
-	if hit and hit is Interactable:
+	if hit and (hit is InteractableEntity or hit is InteractableObject):
 		_hide_current_prompt()
 		hit.interact(_hand, self)
 
