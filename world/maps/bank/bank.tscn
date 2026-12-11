@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" path="res://world/maps/rooms/Cubicles.tscn" id="14_cubicles"]
 [ext_resource type="PackedScene" path="res://world/maps/rooms/MeetingRoom.tscn" id="15_meetingroom"]
 
-[ext_resource type="Script" uid="uid://b1s1p26bbm7h8" path="res://world/maps/bank/restricted_area.gd" id="9_oa2u1"]
+[ext_resource type="Script" uid="uid://b1s1p26bbm7h8" path="res://world/maps/bank/restricted_area.gd" id="10_restricted"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
 property_count = 2
@@ -223,21 +223,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3, 0, -4.7000003)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 17.2)
 
 [node name="RestricedArea1" type="Area3D" parent="." unique_id=2146115799]
-script = ExtResource("9_oa2u1")
+script = ExtResource("10_restricted")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RestricedArea1" unique_id=590719929]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0500003, 1, 6.45)
 shape = SubResource("BoxShape3D_sontw")
 
 [node name="RestricedArea2" type="Area3D" parent="." unique_id=856380229]
-script = ExtResource("9_oa2u1")
+script = ExtResource("10_restricted")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RestricedArea2" unique_id=2064192374]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.55, 1, -8.9)
 shape = SubResource("BoxShape3D_hbdvm")
 
 [node name="RestricedArea3" type="Area3D" parent="." unique_id=1576316002]
-script = ExtResource("9_oa2u1")
+script = ExtResource("10_restricted")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RestricedArea3" unique_id=998037179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.99999994, 6.5)
