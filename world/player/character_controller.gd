@@ -42,6 +42,9 @@ var freeflying : bool = false
 @onready var _replicator : FusionSharedReplicator = %CharacterReplicator
 @onready var _ragdoll_spawner : FusionSpawner = %RagdollSpawner
 
+@export var waddle_step_distance: float = 1.8
+var _waddle_distance: float = 0.0
+
 var _pin_joint : PinJoint3D
 var _drag_marker : Marker3D
 
@@ -131,6 +134,8 @@ func _physics_process(delta: float) -> void:
 	
 	# Use velocity to actually move
 	move_and_slide()
+	
+	_update_waddle()
 	
 	_check_hover_collision()
 	
@@ -374,6 +379,9 @@ func pick_up(item: RigidBody3D) -> void:
 		held_item.drop()
 	
 	held_item = item
+	
+	if item is Fish:
+		AudioManager.play_3d(AudioManager.SFX.FISH_PICKUP, item.global_position)
 
 #endregion
 
@@ -440,6 +448,8 @@ func capture() -> void:
 	
 	state = State.CAPTURED
 	
+	AudioManager.play_3d(AudioManager.SFX.CAPTURE, global_position)
+	
 	if held_item:
 		held_item.drop()
 		held_item = null
@@ -468,6 +478,8 @@ func imprison(pos: Vector3) -> void:
 	velocity = Vector3.ZERO
 	
 	state = State.STANDING
+	
+	AudioManager.play_3d(AudioManager.SFX.IMPRISON, pos)
 
 func rescue() -> void:
 	if not _replicator.has_authority() or state != State.CAPTURED:
@@ -475,7 +487,7 @@ func rescue() -> void:
 	
 	Fusion.rpc(_release_player)
 	_drag_marker = null
-	recover()
+	recover() 	
 
 @rpc("any_peer", "call_remote", "reliable")
 func receive_rescue() -> void:
@@ -515,6 +527,22 @@ func stun(impulse: Vector3, duration: float, _attacker_id: int) -> void:
 		return
 
 	state = State.KNOCKED
+	
+	AudioManager.play_3d(AudioManager.SFX.ON_STUNNED, _ragdoll.global_position)
+	
 	ragdoll_visible = true
 	_ragdoll.apply_central_impulse(impulse)
 	_knocked_timer.start(duration)
+
+func _update_waddle() -> void:
+	var motion := get_position_delta()
+	var distance := Vector2(motion.x, motion.z).length()
+
+	if not is_on_floor() or distance < 0.001:
+		_waddle_distance = 0.0
+		return
+
+	_waddle_distance += distance
+	if _waddle_distance >= waddle_step_distance:
+		_waddle_distance -= waddle_step_distance
+		AudioManager.play_3d(AudioManager.SFX.WADDLE_STEP, global_position)
