@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dju1e2uxrvme3"
-path="res://.godot/imported/Fish by Poly by Google - aEyLrUMMoUK.glb-8a2eb22f438066e8ce03cb653ee3ce22.scn"
+path="res://.godot/imported/Fish by Poly by Google - aEyLrUMMoUK.glb-34a30b775d3a5f78af3db1ef2cd49b35.scn"
 
 [deps]
 
-source_file="res://world/items/fish/Fish by Poly by Google - aEyLrUMMoUK.glb"
-dest_files=["res://.godot/imported/Fish by Poly by Google - aEyLrUMMoUK.glb-8a2eb22f438066e8ce03cb653ee3ce22.scn"]
+source_file="res://world/entities/items/fish/Fish by Poly by Google - aEyLrUMMoUK.glb"
+dest_files=["res://.godot/imported/Fish by Poly by Google - aEyLrUMMoUK.glb-34a30b775d3a5f78af3db1ef2cd49b35.scn"]
 
 [params]
 

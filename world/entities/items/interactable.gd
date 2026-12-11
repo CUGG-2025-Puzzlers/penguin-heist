@@ -1,5 +1,5 @@
-extends Node3D
 class_name Interactable
+extends Entity
 
 @onready var prompt: Label3D = %Label3D
 

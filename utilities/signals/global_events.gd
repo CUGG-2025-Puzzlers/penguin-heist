@@ -1,7 +1,17 @@
 # Autoload
 extends Node
 
-#region Map Change
+#region Custom Connection Events
+
+signal became_master_client()
+
+func become_master_client() -> void:
+	print("[%s] I am the Master Client now!" % GameSettings.display_name)
+	became_master_client.emit()
+
+#endregion
+
+#region Map Events
 
 signal map_change_requested(map_id: Map.ID)
 signal map_changed()
@@ -16,6 +26,30 @@ func request_map_change(map_id: Map.ID) -> void:
 func complete_map_change() -> void:
 	print("Map change completed")
 	map_changed.emit()
+
+signal entity_spawn_requested(entity_id: Entity.ID, marker: Marker3D)
+signal bound_entity_spawn_requested(entity_id: Entity.ID, marker: Marker3D, target_node: Node3D)
+signal entity_despawn_requested(entity: Entity)
+
+func request_entity_spawn(entity_id: Entity.ID, marker: Marker3D) -> void:
+	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()
+	print("Requesting to spawn entity `%s` at %s" % [entity_name, marker.global_position])
+	entity_spawn_requested.emit(entity_id, marker)
+
+func request_bound_entity_spawn(
+		entity_id: Entity.ID,
+		marker: Marker3D,
+		target_node: Node3D
+) -> void:
+	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()
+	print("Requesting to spawn entity `%s` at %s, bound to `%s`" % (
+			[entity_name, marker.global_position, target_node.name])
+	)
+	bound_entity_spawn_requested.emit(entity_id, marker, target_node)
+
+func request_entity_despawn(entity: Entity) -> void:
+	print("Requesting to despawn entity `%s`" % entity.name)
+	entity_despawn_requested.emit(entity)
 
 #endregion
 
@@ -65,12 +99,6 @@ signal player_spawn_requested(pos: Vector3)
 func request_player_spawn(pos: Vector3) -> void:
 	print("Requesting to spawn player")
 	player_spawn_requested.emit(pos)
-
-signal snowball_throw_requested(spawn_marker: Marker3D, thrower: Node3D)
-
-func request_snowball_throw(spawn_marker: Marker3D, thrower: Node3D) -> void:
-	print("Requesting to throw a snowball")
-	snowball_throw_requested.emit(spawn_marker, thrower)
 
 signal player_names_requested()
 signal player_names_received(players: Dictionary)
@@ -122,24 +150,7 @@ func request_update_snowball_count(count: int, capacity: int) -> void:
 
 #endregion
 
-#region Map Events
-signal money_spawn_requested(pos: Vector3)
-
-func request_money_spawn(pos: Vector3):
-	print("Requesting to spawn money pile")
-	money_spawn_requested.emit(pos)
-
-signal fish_spawn_requested(pos: Vector3)
-
-func request_fish_spawn(pos: Vector3) -> void:
-	print("Requesting to spawn fish")
-	fish_spawn_requested.emit(pos)
-
-signal cash_spawn_requested(hand: Marker3D, player: CharacterBody3D)
-
-func request_cash_spawn(hand: Marker3D, player: CharacterBody3D) -> void:
-	print("Requesting to spawn cash")
-	cash_spawn_requested.emit(hand, player)
+#region Round Events
 
 #endregion
 

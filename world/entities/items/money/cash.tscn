@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://nl3qrs3f2xix"]
 
-[ext_resource type="Script" uid="uid://buns2glo6pnm1" path="res://world/items/money/cash.gd" id="1_risaw"]
+[ext_resource type="Script" uid="uid://buns2glo6pnm1" path="res://world/entities/items/money/cash.gd" id="1_risaw"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_risaw"]
 property_count = 2

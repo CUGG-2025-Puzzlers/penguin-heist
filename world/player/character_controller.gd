@@ -57,7 +57,6 @@ var slapping  : bool = false
 var state : int = State.STANDING
 var canThrow = true
 
-var snowball = preload("res://world/items/snowball/snowball.tscn")
 const maxSnowball = 3
 var snowballCount = 0
 
@@ -326,7 +325,8 @@ func _use_held_item() -> void:
 	update_snowball_counter()
 	can_throw = false
 	_item_use_timer.start()
-	GlobalEvents.request_snowball_throw(_snowball_pos, self)
+	
+	GlobalEvents.request_entity_spawn(Entity.ID.SNOWBALL, _snowball_pos)
 
 func _on_item_use_timer_timeout() -> void:
 	can_throw = true

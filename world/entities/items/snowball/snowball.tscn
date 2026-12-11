@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://rpctaayobx1q"]
-[ext_resource type="Script" uid="uid://chiy4rdsyavn7" path="res://world/items/snowball/snowball.gd" id="1_ldjt7"]
+
+[ext_resource type="Script" uid="uid://chiy4rdsyavn7" path="res://world/entities/items/snowball/snowball.gd" id="1_ldjt7"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_cc37w"]
 radius = 0.05
