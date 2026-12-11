@@ -119,6 +119,12 @@ func _add_cash(amount: int) -> void:
 		return
 
 	cur_cash += amount
+	
+	if amount > 0:
+		AudioManager.play_3d(
+			AudioManager.SFX.CASH_DEPOSIT,
+			_van._extraction_point.global_position
+		)
 
 @rpc("any_peer", "call_remote", "reliable")
 func _escape(player_id: int) -> void:
