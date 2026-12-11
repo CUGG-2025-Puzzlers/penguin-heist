@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://daevfplksijj2" path="res://world/maps/rooms/MeetingRoom.tscn" id="15_meetingroom"]
 [ext_resource type="ArrayOccluder3D" uid="uid://dq3urvp01gud" path="res://world/maps/bank/bank.occ" id="18_1iru3"]
 [ext_resource type="PackedScene" uid="uid://w42pqcv6swqp" path="res://world/maps/bank/exterior/winter_exterior.tscn" id="winter_exterior"]
+[ext_resource type="PackedScene" uid="uid://buur3td2lt77f" path="res://world/props/lasers/laser.tscn" id="16_laser"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
 property_count = 2
@@ -327,3 +328,35 @@ shape = SubResource("BoxShape3D_1iru3")
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="Barrier" unique_id=212085985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.300503, 12.85, -4)
 shape = SubResource("BoxShape3D_1iru3")
+
+[node name="SafeHallwayGate" type="Node3D" parent="." unique_id=1560241127]
+
+[node name="GateLaser1" parent="SafeHallwayGate" unique_id=1183081030 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 8.5, 0.8, -3.6)
+length = 2.55
+blink_on_time = 3.0
+blink_off_time = 1.5
+
+[node name="GateLaser2" parent="SafeHallwayGate" unique_id=466655869 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 9, 0.8, -3.6)
+length = 2.55
+blink_on_time = 3.0
+blink_off_time = 1.5
+
+[node name="GateLaser3" parent="SafeHallwayGate" unique_id=748166977 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 9.5, 0.8, -3.6)
+length = 2.55
+blink_on_time = 3.0
+blink_off_time = 1.5
+
+[node name="GateLaser4" parent="SafeHallwayGate" unique_id=2138240631 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 10, 0.8, -3.6)
+length = 2.55
+blink_on_time = 3.0
+blink_off_time = 1.5
+
+[node name="GateLaser5" parent="SafeHallwayGate" unique_id=1376898982 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 10.5, 0.8, -3.6)
+length = 2.55
+blink_on_time = 3.0
+blink_off_time = 1.5
