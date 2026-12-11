@@ -39,11 +39,22 @@ const SOUNDS = {
 	],
 }
 
+const VOLUME_DB = {
+	SFX.SEEN_ALERT: 48.0,
+	SFX.WADDLE_STEP: -22.0,
+	SFX.FISH_SLAP: -4.0,
+	SFX.SNOWBALL_HIT: -4.0,
+	SFX.FISH_PICKUP: -3.0,
+	SFX.ON_STUNNED: -5.0,
+	SFX.REFILL_SNOW: -4.0,
+}
+
 func play_3d(sound: SFX, pos: Vector3) -> void:
 	var player := AudioStreamPlayer3D.new()
 	var source = SOUNDS[sound]
 	if source is Array:
 		source = source.pick_random()
+	player.volume_db = VOLUME_DB.get(sound, 0.0)
 	player.stream = source
 	player.bus = "SFX"
 	player.pitch_scale = randf_range(0.9, 1.1)
