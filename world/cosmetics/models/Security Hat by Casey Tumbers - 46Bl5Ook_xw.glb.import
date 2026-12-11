@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bb7am1xds1tct"
-path="res://.godot/imported/Security Hat by Casey Tumbers - 46Bl5Ook_xw.glb-4864d2d65967ea840433e0429a74968b.scn"
+path="res://.godot/imported/Security Hat by Casey Tumbers - 46Bl5Ook_xw.glb-03e101eb35ea64814fb61f2ddf41d36f.scn"
 
 [deps]
 
-source_file="res://world/cosmetics/Security Hat by Casey Tumbers - 46Bl5Ook_xw.glb"
-dest_files=["res://.godot/imported/Security Hat by Casey Tumbers - 46Bl5Ook_xw.glb-4864d2d65967ea840433e0429a74968b.scn"]
+source_file="res://world/cosmetics/models/Security Hat by Casey Tumbers - 46Bl5Ook_xw.glb"
+dest_files=["res://.godot/imported/Security Hat by Casey Tumbers - 46Bl5Ook_xw.glb-03e101eb35ea64814fb61f2ddf41d36f.scn"]
 
 [params]
 

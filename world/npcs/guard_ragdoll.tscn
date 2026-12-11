@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b7y83878jachg"]
 
 [ext_resource type="Script" uid="uid://43hrx35afpf6" path="res://world/player/ragdoll.gd" id="1_fibis"]
-[ext_resource type="PackedScene" uid="uid://bb7am1xds1tct" path="res://world/cosmetics/Security Hat by Casey Tumbers - 46Bl5Ook_xw.glb" id="2_ytdp6"]
+[ext_resource type="PackedScene" uid="uid://bb7am1xds1tct" path="res://world/cosmetics/models/Security Hat by Casey Tumbers - 46Bl5Ook_xw.glb" id="2_ytdp6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_freip"]
 albedo_color = Color(0.14, 0.1232, 0.1064, 1)

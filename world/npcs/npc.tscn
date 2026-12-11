@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bt0mj8u7lls57" path="res://world/npcs/npc.gd" id="1_dete1"]
 [ext_resource type="Shader" uid="uid://kxp0ypn21wqq" path="res://world/npcs/eye.gdshader" id="2_6txl2"]
-[ext_resource type="PackedScene" uid="uid://bb7am1xds1tct" path="res://world/cosmetics/Security Hat by Casey Tumbers - 46Bl5Ook_xw.glb" id="3_xyxc1"]
+[ext_resource type="PackedScene" uid="uid://bb7am1xds1tct" path="res://world/cosmetics/models/Security Hat by Casey Tumbers - 46Bl5Ook_xw.glb" id="3_xyxc1"]
 [ext_resource type="PackedScene" uid="uid://b7y83878jachg" path="res://world/npcs/guard_ragdoll.tscn" id="4_6txl2"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_7er00"]
