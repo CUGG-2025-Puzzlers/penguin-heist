@@ -1,5 +1,5 @@
 class_name Item
-extends Interactable
+extends InteractableEntity
 
 var old_layer: int
 var old_mask: int

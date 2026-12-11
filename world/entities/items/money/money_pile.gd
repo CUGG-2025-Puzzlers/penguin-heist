@@ -1,5 +1,5 @@
 class_name MoneyPile
-extends Interactable
+extends InteractableEntity
 
 @export var count : int = 5
 

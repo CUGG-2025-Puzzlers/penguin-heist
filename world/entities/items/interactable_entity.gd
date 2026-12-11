@@ -1,4 +1,4 @@
-class_name Interactable
+class_name InteractableEntity
 extends Entity
 
 @onready var prompt: Label3D = %Label3D
