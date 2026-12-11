@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://v8ly8nftjqth" path="res://world/maps/bank/bank.tscn" id="4_5okgu"]
 [ext_resource type="PackedScene" uid="uid://nl3qrs3f2xix" path="res://world/entities/items/money/cash.tscn" id="6_wiimp"]
 [ext_resource type="PackedScene" uid="uid://bvo1yrsb2yl2i" path="res://world/npcs/npc.tscn" id="10_06hnu"]
+[ext_resource type="AudioStream" uid="uid://0lq0atpcbt36" path="res://audio/Penguin_heist_theme.wav" id="11_4l7q7"]
 
 [sub_resource type="Environment" id="Environment_4eugw"]
 background_mode = 1
@@ -110,3 +111,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=711219012]
+stream = ExtResource("11_4l7q7")
+volume_db = -16.0
+autoplay = true

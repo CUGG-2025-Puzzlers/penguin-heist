@@ -21,6 +21,7 @@ GameSettings="*uid://ce5nduykx84ec"
 SceneContext="*uid://wvp432pd228j"
 GlobalEvents="*uid://cq1o6bk2jxsyc"
 ConnectionManager="*uid://25pc452dsh8b"
+AudioManager="*uid://cf2ktlado2f0i"
 
 [display]
 
