@@ -48,10 +48,10 @@ script = ExtResource("1_dipnx")
 [node name="Replicator" type="FusionSharedReplicator" parent="." unique_id=536822838]
 root_replication_mode = 1
 root_interpolation_mode = 2
-root_max_forecast_time = 0.05
 unique_name_in_owner = true
 process_priority = -2147483647
 process_physics_priority = -2147483647
+physics_interpolation_mode = 2
 
 [node name="CharacterMesh" type="MeshInstance3D" parent="." unique_id=334262159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

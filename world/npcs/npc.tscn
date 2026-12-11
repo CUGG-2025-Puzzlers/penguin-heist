@@ -81,6 +81,7 @@ height = 0.15
 radial_segments = 10
 
 [node name="NPC" type="CharacterBody3D" unique_id=1749621568]
+physics_interpolation_mode = 2
 script = ExtResource("1_dete1")
 
 [node name="NPCReplicator" type="FusionSharedReplicator" parent="." unique_id=550040161]
@@ -91,6 +92,7 @@ root_snap_distance = 10.0
 unique_name_in_owner = true
 process_priority = -2147483647
 process_physics_priority = -2147483647
+physics_interpolation_mode = 2
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=17285203]
 unique_name_in_owner = true
@@ -179,3 +181,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5007529, 0.4060765)
 
 [node name="PinJoint" type="PinJoint3D" parent="DragMarker" unique_id=1491216116]
 unique_name_in_owner = true
+physics_interpolation_mode = 1

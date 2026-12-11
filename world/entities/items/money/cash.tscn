@@ -33,7 +33,7 @@ script = ExtResource("1_risaw")
 [node name="Replicator" type="FusionSharedReplicator" parent="." unique_id=1442845957]
 replication_config = SubResource("FusionReplicationConfig_risaw")
 root_replication_mode = 1
-root_interpolation_mode = 0
+root_interpolation_mode = 2
 sync_sleeping = false
 unique_name_in_owner = true
 process_priority = -2147483647

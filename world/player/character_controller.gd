@@ -52,7 +52,6 @@ var _ragdoll : RigidBody3D
 		if is_node_ready():
 			_switch_visible_body()
 
-
 var current_interactable = null
 var held_item = null
 var can_throw : bool = true
@@ -217,7 +216,9 @@ func _handle_movement() -> void:
 		velocity.x = move_toward(velocity.x, 0, move_speed)
 		velocity.z = move_toward(velocity.z, 0, move_speed)
 
+@rpc("any_peer", "call_local", "reliable")
 func _attach_to_guard() -> void:
+	_drag_marker = get_tree().get_first_node_in_group("drag_marker") as Marker3D
 	var guard := _drag_marker.get_parent() as NPC
 	_pin_joint = _drag_marker.get_node("PinJoint")
 	
@@ -230,7 +231,7 @@ func _attach_to_guard() -> void:
 	
 	_pin_joint.node_a = _pin_joint.get_path_to(guard)
 	_pin_joint.node_b = _pin_joint.get_path_to(_ragdoll)
-
+	
 ## Rotate us to look around.
 ## Base of controller rotates around y (left/right). Head rotates around x (up/down).
 ## Modifies look_rotation based on rot_input, then resets basis and rotates by look_rotation.
@@ -447,16 +448,18 @@ func capture() -> void:
 	_hide_current_prompt()
 	
 	ragdoll_visible = true
-	_attach_to_guard()
+	
+	Fusion.rpc(_attach_to_guard)
 	
 	print("Player captured")
 
+@rpc("any_peer", "call_local", "reliable")
 func _release_player() -> void:
 	_pin_joint.node_a = NodePath()
 	_pin_joint.node_b = NodePath()
 
 func imprison(pos: Vector3) -> void:
-	_release_player()
+	Fusion.rpc(_release_player)
 	_drag_marker = null
 	
 	ragdoll_visible = false
@@ -470,7 +473,7 @@ func rescue() -> void:
 	if not _replicator.has_authority() or state != State.CAPTURED:
 		return
 	
-	_release_player()
+	Fusion.rpc(_release_player)
 	_drag_marker = null
 	recover()
 
