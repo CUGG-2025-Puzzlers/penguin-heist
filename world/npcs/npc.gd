@@ -216,7 +216,7 @@ func _has_los(player: PlayerController) -> bool:
 	return not result.is_empty() and result.collider == player
 
 func _check_crime() -> void:
-	if (state == State.DRAGGING):
+	if state == State.CHASING or state == State.DRAGGING:
 		return
 	
 	for player in _visible_players:
@@ -225,12 +225,14 @@ func _check_crime() -> void:
 		
 		if player.in_restricted_area or player.held_item is Cash:
 			_start_chase(player)
+			AudioManager.play_3d(AudioManager.SFX.SEEN_ALERT, global_position)
 			return
 
 func _start_chase(player: PlayerController) -> void:
 	if state == State.CHASING:
 		return
 	
+	movement_speed = 5
 	_pause_timer.stop()
 	_target_player = player
 	state = State.CHASING
@@ -274,6 +276,7 @@ func _handle_chasing() -> void:
 	_handle_movement()
 
 func _end_chase() -> void:
+	movement_speed = 3
 	_chase_timer.stop()
 	_lost_target = false
 	state = State.IDLE
@@ -369,6 +372,8 @@ func stun(impulse: Vector3, duration: float, attacker_id: int) -> void:
 				_target_player._replicator.get_owner_id(),
 				_target_player.receive_rescue
 			)
+	
+	AudioManager.play_3d(AudioManager.SFX.ON_STUNNED, global_position)
 	
 	_pause_timer.stop()
 	_chase_timer.stop()
