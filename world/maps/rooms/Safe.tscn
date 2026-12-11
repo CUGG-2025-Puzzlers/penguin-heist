@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://cggb381w5poes"]
 
 [ext_resource type="PackedScene" uid="uid://buur3td2lt77f" path="res://world/props/lasers/laser.tscn" id="1_b7yed"]
+[ext_resource type="PackedScene" uid="uid://fevqerecs00l" path="res://world/maps/rooms/restricted_area.tscn" id="1_j5bnh"]
 [ext_resource type="PackedScene" uid="uid://080l1t08cap3" path="res://world/props/alarm/alarm.tscn" id="2_tsqha"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x2aiy"]
+size = Vector3(17.2, 4.8, 15.7)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sontw"]
 albedo_color = Color(0.62, 0.64, 0.68, 1)
@@ -42,6 +46,14 @@ albedo_color = Color(0.95, 0.75, 0.1, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l6v6b"]
 
 [node name="Safe" type="Node3D" unique_id=510669196]
+
+[node name="RestrictedArea1" parent="." unique_id=626964061 instance=ExtResource("1_j5bnh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7, 0, 23.4)
+
+[node name="CollisionShape3D" parent="RestrictedArea1" index="0" unique_id=1809876814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35000134, 0.9000001, -1.5999985)
+shape = SubResource("BoxShape3D_x2aiy")
+debug_color = Color(0, 1, 0.099999905, 1)
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=484807707]
 use_collision = true
@@ -347,3 +359,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 20)
 
 [node name="Alarm" parent="." unique_id=1596823090 instance=ExtResource("2_tsqha")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, 22)
+
+[editable path="RestrictedArea1"]

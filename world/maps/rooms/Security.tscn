@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://d1w5ciq1ogcqt"]
 
 [ext_resource type="PackedScene" uid="uid://080l1t08cap3" path="res://world/props/alarm/alarm.tscn" id="1_mxi7q"]
-
+[ext_resource type="PackedScene" uid="uid://fevqerecs00l" path="res://world/maps/rooms/restricted_area.tscn" id="1_p1jv5"]
 [ext_resource type="PackedScene" uid="uid://dtnlmjibxq2ot" path="res://world/maps/rooms/cage.tscn" id="2_cage"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1akdi"]
+size = Vector3(10.5, 3, 8.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
 albedo_color = Color(0.3526, 0.3602533, 0.41, 1)
@@ -29,6 +32,14 @@ albedo_color = Color(0.25, 0.32, 0.42, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cctv1"]
 
 [node name="Security" type="Node3D" unique_id=1738204561]
+
+[node name="RestrictedArea1" parent="." unique_id=626964061 instance=ExtResource("1_p1jv5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.800001, 0, 23.000002)
+
+[node name="CollisionShape3D" parent="RestrictedArea1" index="0" unique_id=1809876814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3000002, 1, -1)
+shape = SubResource("BoxShape3D_1akdi")
+debug_color = Color(0, 1, 0.099999905, 1)
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1460931827]
 use_collision = true
@@ -162,3 +173,5 @@ omni_attenuation = 2.0
 
 [node name="Alarm" parent="." unique_id=1596823090 instance=ExtResource("1_mxi7q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, 22)
+
+[editable path="RestrictedArea1"]

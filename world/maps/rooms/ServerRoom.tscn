@@ -1,15 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://y3s3w8by66lc"]
 
 [ext_resource type="PackedScene" uid="uid://080l1t08cap3" path="res://world/props/alarm/alarm.tscn" id="1_alarm"]
+[ext_resource type="PackedScene" uid="uid://fevqerecs00l" path="res://world/maps/rooms/restricted_area.tscn" id="1_brg26"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8wopt"]
+size = Vector3(9.1, 4.6, 7.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floo0"]
 albedo_color = Color(0.2, 0.21, 0.24, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall1"]
-albedo_color = Color(0.35, 0.37, 0.42, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ceil2"]
 albedo_color = Color(0.95, 0.95, 0.95, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall1"]
+albedo_color = Color(0.35, 0.37, 0.42, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_door3"]
 
@@ -20,7 +24,6 @@ albedo_color = Color(0.12, 0.13, 0.15, 1)
 albedo_color = Color(0.1, 0.3, 0.1, 1)
 emission_enabled = true
 emission = Color(0.3, 1, 0.4, 1)
-emission_energy_multiplier = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_desk6"]
 albedo_color = Color(0.45, 0.45, 0.48, 1)
@@ -35,6 +38,14 @@ emission_energy_multiplier = 0.6
 albedo_color = Color(0.12, 0.12, 0.14, 1)
 
 [node name="ServerRoom" type="Node3D" unique_id=1952099019]
+
+[node name="RestrictedArea1" parent="." unique_id=626964061 instance=ExtResource("1_brg26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.900001, 0, 19)
+
+[node name="CollisionShape3D" parent="RestrictedArea1" index="0" unique_id=1809876814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8000002, 0.79999995, 3.7000008)
+shape = SubResource("BoxShape3D_8wopt")
+debug_color = Color(0, 1, 0.099999905, 1)
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=2137822335]
 use_collision = true
@@ -158,8 +169,10 @@ light_color = Color(0.7, 0.85, 1, 1)
 light_energy = 0.8
 light_size = 0.1
 shadow_enabled = true
-omni_range = 6
+omni_range = 6.0
 omni_attenuation = 1.6
 
 [node name="Alarm" parent="." unique_id=405098590 instance=ExtResource("1_alarm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, 23)
+
+[editable path="RestrictedArea1"]
