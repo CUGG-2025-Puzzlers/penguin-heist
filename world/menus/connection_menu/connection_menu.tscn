@@ -11,33 +11,63 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_nltye")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=500227227]
+[node name="MenuContainer" type="Control" parent="." unique_id=707798511]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -100.0
+offset_right = 125.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="Panel" parent="MenuContainer" unique_id=1834799072]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 450
-theme_override_constants/margin_right = 450
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=492848299]
+[node name="MarginContainer" type="MarginContainer" parent="MenuContainer" unique_id=500227227]
+custom_minimum_size = Vector2(200, 100)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OuterVBoxContainer" type="VBoxContainer" parent="MenuContainer/MarginContainer" unique_id=492848299]
 layout_mode = 2
-alignment = 1
+theme_override_constants/separation = 12
 
-[node name="DisplayNameInput" type="LineEdit" parent="MarginContainer/VBoxContainer" unique_id=462216131]
+[node name="DisplayNameContainer" type="VBoxContainer" parent="MenuContainer/MarginContainer/OuterVBoxContainer" unique_id=366860660]
+layout_mode = 2
+
+[node name="DisplayNameLabel" type="Label" parent="MenuContainer/MarginContainer/OuterVBoxContainer/DisplayNameContainer" unique_id=1993060885]
+layout_mode = 2
+text = "Display Name"
+
+[node name="DisplayNameInput" type="LineEdit" parent="MenuContainer/MarginContainer/OuterVBoxContainer/DisplayNameContainer" unique_id=462216131]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ConnectButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1644274365]
+[node name="ConnectButton" type="Button" parent="MenuContainer/MarginContainer/OuterVBoxContainer" unique_id=1644274365]
 unique_name_in_owner = true
 layout_mode = 2
 text = "  Connect  "
 
-[node name="ErrorLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1578985686]
+[node name="ErrorLabel" type="Label" parent="MenuContainer/MarginContainer/OuterVBoxContainer" unique_id=1578985686]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(250, 110)
+custom_minimum_size = Vector2(250, 75)
+custom_maximum_size = Vector2(250, 75)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.827451, 0.18431373, 0.18431373, 1)
+theme_type_variation = &"ErrorLabel"
 text = "ERROR TEXT"
 autowrap_mode = 3
