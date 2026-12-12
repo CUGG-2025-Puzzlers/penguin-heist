@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://v8ly8nftjqth" path="res://world/maps/bank/bank.tscn" id="4_5okgu"]
 [ext_resource type="PackedScene" uid="uid://nl3qrs3f2xix" path="res://world/entities/items/money/cash.tscn" id="6_wiimp"]
 [ext_resource type="PackedScene" uid="uid://bvo1yrsb2yl2i" path="res://world/npcs/npc.tscn" id="10_06hnu"]
-[ext_resource type="AudioStream" uid="uid://0lq0atpcbt36" path="res://audio/Penguin_heist_theme.wav" id="11_4l7q7"]
+[ext_resource type="AudioStream" uid="uid://cw4k6c2nl7agi" path="res://audio/Penguin_heist_high_pitch.wav" id="20_fmh7f"]
 [ext_resource type="PackedScene" uid="uid://uapxe6fbyhq2" path="res://world/cosmetics/scenes/cone.tscn" id="headwear_cone"]
 [ext_resource type="PackedScene" uid="uid://cnokt06vc2lxw" path="res://world/cosmetics/scenes/cowboy_hat.tscn" id="headwear_cowboy_hat"]
 [ext_resource type="PackedScene" uid="uid://byns05puv366c" path="res://world/cosmetics/scenes/pirate_hat.tscn" id="headwear_pirate_hat"]
@@ -122,6 +122,6 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=711219012]
-stream = ExtResource("11_4l7q7")
-volume_db = -8.0
+stream = ExtResource("20_fmh7f")
+volume_db = -17.0
 autoplay = true
