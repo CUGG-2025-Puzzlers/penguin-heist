@@ -352,11 +352,16 @@ func _on_item_use_timer_timeout() -> void:
 	can_throw = true
 
 func activate() -> void:
-	var hit := _raycast.get_collider()
+	var hit = _raycast.get_collider() if _raycast.is_colliding() else null
 
 	if hit is Headwear:
 		_hide_current_prompt()
 		hit.interact(_headwear_socket, self)
+		return
+
+	if hit is VaultDoor and held_item is VaultKey:
+		_hide_current_prompt()
+		hit.interact(_hand, self)
 		return
 
 	if held_item:
