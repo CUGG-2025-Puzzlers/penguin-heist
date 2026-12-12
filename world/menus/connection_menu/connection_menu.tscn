@@ -49,9 +49,11 @@ theme_override_constants/separation = 12
 
 [node name="DisplayNameContainer" type="VBoxContainer" parent="MenuContainer/MarginContainer/OuterVBoxContainer" unique_id=366860660]
 layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="DisplayNameLabel" type="Label" parent="MenuContainer/MarginContainer/OuterVBoxContainer/DisplayNameContainer" unique_id=1993060885]
 layout_mode = 2
+theme_override_font_sizes/font_size = 10
 text = "Display Name"
 
 [node name="DisplayNameInput" type="LineEdit" parent="MenuContainer/MarginContainer/OuterVBoxContainer/DisplayNameContainer" unique_id=462216131]
