@@ -1,17 +1,11 @@
 [gd_scene format=3 uid="uid://cggb381w5poes"]
 
+[ext_resource type="Script" uid="uid://fern8m2nx0ix" path="res://world/maps/rooms/vault_door.gd" id="1_b7yed"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sontw"]
 albedo_color = Color(0.62, 0.64, 0.68, 1)
 metallic = 0.5
 roughness = 0.35
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hndl1"]
-albedo_color = Color(0.75, 0.6, 0.25, 1)
-metallic = 0.5
-roughness = 0.4
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hzrd1"]
-albedo_color = Color(0.95, 0.75, 0.1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hj6nr"]
 albedo_color = Color(0, 0.7294118, 0, 1)
@@ -36,19 +30,24 @@ albedo_color = Color(1.4211367, 1.1797094, 0, 1)
 metallic = 1.0
 metallic_specular = 1.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hndl1"]
+albedo_color = Color(0.75, 0.6, 0.25, 1)
+metallic = 0.5
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hzrd1"]
+albedo_color = Color(0.95, 0.75, 0.1, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l6v6b"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_nuw01"]
+height = 0.35
+radius = 1.2
 
 [node name="Safe" type="Node3D" unique_id=510669196]
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=484807707]
 use_collision = true
-
-[node name="Vault Door4" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=301569810]
-transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 3.5527137e-15, 8, 0.8499999, 26.325)
-radius = 1.2
-height = 1.25
-sides = 16
-material = SubResource("StandardMaterial3D_sontw")
 
 [node name="Vault Door5" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=736942564]
 transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 3.5527137e-15, 8, 0.85, 21.725)
@@ -229,13 +228,6 @@ radius = 1.2
 height = 1.25
 sides = 16
 
-[node name="Vault Handle1" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1203948571]
-transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 3.5527137e-15, 8.7, 0.85, 26.325)
-radius = 0.35
-height = 0.15
-sides = 12
-material = SubResource("StandardMaterial3D_hndl1")
-
 [node name="Vault Handle2" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=618293740]
 transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 3.5527137e-15, 8.7, 0.85, 21.725)
 radius = 0.35
@@ -338,3 +330,32 @@ shadow_enabled = true
 spot_range = 4.0
 spot_attenuation = 2.0
 spot_angle = 62.0
+
+[node name="VaultDoor4Hinge" type="AnimatableBody3D" parent="." unique_id=1001968512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.3, 0.85, 25.125)
+script = ExtResource("1_b7yed")
+
+[node name="Vault Door4" type="CSGCylinder3D" parent="VaultDoor4Hinge" unique_id=301569810]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 3.5527137e-15, 0.15, 0, 1.2)
+radius = 1.2
+height = 0.35
+sides = 16
+material = SubResource("StandardMaterial3D_sontw")
+
+[node name="Vault Handle1" type="CSGCylinder3D" parent="VaultDoor4Hinge" unique_id=1203948571]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 3.5527137e-15, 0.4, 0, 1.2)
+radius = 0.35
+height = 0.15
+sides = 12
+material = SubResource("StandardMaterial3D_hndl1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VaultDoor4Hinge" unique_id=359606484]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.15, 0, 1.2)
+shape = SubResource("CylinderShape3D_nuw01")
+
+[node name="Label3D" type="Label3D" parent="VaultDoor4Hinge" unique_id=192279793]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.55, 1.2)
+visible = false
+billboard = 1
+text = "E to unlock with vault key"

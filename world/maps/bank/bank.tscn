@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dmk3vk88o3ylp" path="res://world/maps/van/van.tscn" id="7_rdmhx"]
 [ext_resource type="PackedScene" uid="uid://51apqe7mulp2" path="res://world/maps/oddly_convenient_rock/rock.tscn" id="8_hbdvm"]
 [ext_resource type="PackedScene" uid="uid://dhhdklc3vtyh" path="res://world/items/snowpile/snowpile.tscn" id="9_oa2u1"]
+[ext_resource type="PackedScene" uid="uid://dcw5cfjt2waq4" path="res://world/items/vaultkey/vaultkey.tscn" id="10_n5p7n"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
 property_count = 2
@@ -24,6 +25,12 @@ properties/1/interface_tag = ""
 properties/1/interpolate = 0
 properties/1/element_type = 0
 properties/1/element_class_name = ""
+properties/2/path = NodePath(".:vault_unlocked")
+properties/2/max_array_capacity = 0
+properties/2/interface_tag = ""
+properties/2/interpolate = 0
+properties/2/element_type = 0
+properties/2/element_class_name = ""
 
 [sub_resource type="Environment" id="Environment_a7qfo"]
 ambient_light_source = 2
@@ -136,3 +143,8 @@ shape = SubResource("BoxShape3D_l6v6b")
 
 [node name="Snowpile" parent="." unique_id=297806172 instance=ExtResource("9_oa2u1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.165258, -0.48821795, 31.505674)
+
+[node name="VaultKeySpawner" type="FusionSpawner" parent="." unique_id=146725714]
+spawn_as_sub_object = true
+spawnable_scenes = Array[PackedScene]([ExtResource("10_n5p7n")])
+unique_name_in_owner = true
