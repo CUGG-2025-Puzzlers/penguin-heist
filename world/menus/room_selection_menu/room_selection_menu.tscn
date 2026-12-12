@@ -19,9 +19,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -150.0
-offset_top = -145.0
+offset_top = -165.0
 offset_right = 150.0
-offset_bottom = 145.0
+offset_bottom = 165.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -45,7 +45,6 @@ theme_override_constants/margin_right = 20
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MenuContainer/MarginContainer" unique_id=1009737470]
 layout_mode = 2
-theme_override_constants/separation = 48
 alignment = 1
 
 [node name="CreateRoomContainer" type="VBoxContainer" parent="MenuContainer/MarginContainer/VBoxContainer" unique_id=1923183695]
@@ -66,7 +65,8 @@ text = "Create"
 
 [node name="CreateErrorLabel" type="Label" parent="MenuContainer/MarginContainer/VBoxContainer/CreateRoomContainer" unique_id=980699815]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(250, 110)
+custom_minimum_size = Vector2(250, 75)
+custom_maximum_size = Vector2(250, 75)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.827451, 0.18431373, 0.18431373, 1)
 text = "ERROR TEXT"
@@ -96,7 +96,8 @@ text = "Join"
 
 [node name="JoinErrorLabel" type="Label" parent="MenuContainer/MarginContainer/VBoxContainer/JoinRoomContainer" unique_id=760160433]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(250, 110)
+custom_minimum_size = Vector2(250, 75)
+custom_maximum_size = Vector2(250, 75)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.827451, 0.18431373, 0.18431373, 1)
 text = "ERROR TEXT"
