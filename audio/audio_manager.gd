@@ -10,10 +10,12 @@ enum SFX {
 	CASH_DEPOSIT,
 	SEEN_ALERT,
 	REFILL_SNOW,
-	WADDLE_STEP
+	WADDLE_STEP,
+	WEAR_HAT,
 }
 
 const SOUNDS = {
+	SFX.WEAR_HAT: preload("res://audio/wearing_hat.wav"),
 	SFX.CAPTURE: preload("res://audio/caught_scream.wav"),
 	SFX.SNOWBALL_HIT: [
 		preload("res://audio/snowball_hit1.wav"),
@@ -47,6 +49,7 @@ const VOLUME_DB = {
 	SFX.FISH_PICKUP: -12.0,
 	SFX.ON_STUNNED: -5.0,
 	SFX.REFILL_SNOW: -4.0,
+	SFX.WEAR_HAT: -16.0,
 }
 
 func play_3d(sound: SFX, pos: Vector3) -> void:
