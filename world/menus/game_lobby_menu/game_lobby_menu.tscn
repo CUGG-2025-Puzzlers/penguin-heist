@@ -13,28 +13,42 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_pvv55")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1502733558]
+[node name="PlayerList" type="Control" parent="." unique_id=902392420]
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 162.0
+
+[node name="PlayerListBackground" type="Panel" parent="PlayerList" unique_id=1037017366]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"TransparentPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="PlayerList" unique_id=1502733558]
 layout_mode = 0
 offset_right = 200.0
-offset_bottom = 300.0
+offset_bottom = 162.0
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="PlayerList" type="VBoxContainer" parent="MarginContainer" unique_id=376669755]
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerList/MarginContainer" unique_id=376669755]
 layout_mode = 2
 
-[node name="Header" type="Label" parent="MarginContainer/PlayerList" unique_id=621886879]
+[node name="Header" type="Label" parent="PlayerList/MarginContainer/VBoxContainer" unique_id=621886879]
 layout_mode = 2
 text = "Players"
 horizontal_alignment = 1
 
-[node name="DisplayNameLabelSpawner" type="FusionSpawner" parent="MarginContainer/PlayerList" unique_id=1041266921]
+[node name="DisplayNameLabelSpawner" type="FusionSpawner" parent="PlayerList/MarginContainer/VBoxContainer" unique_id=1041266921]
 spawnable_scenes = Array[PackedScene]([ExtResource("2_jf84x")])
 unique_name_in_owner = true
 
-[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=911782052]
+[node name="RoomCode" type="Control" parent="." unique_id=1841373547]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -43,12 +57,29 @@ offset_left = -100.0
 offset_right = 100.0
 offset_bottom = 50.0
 grow_horizontal = 2
+
+[node name="Panel" type="Panel" parent="RoomCode" unique_id=1075209007]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"TransparentPanel"
+
+[node name="MarginContainer2" type="MarginContainer" parent="RoomCode" unique_id=911782052]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="RoomCodeLabel" type="Label" parent="MarginContainer2" unique_id=2032770027]
+[node name="RoomCodeLabel" type="Label" parent="RoomCode/MarginContainer2" unique_id=2032770027]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 1
@@ -64,9 +95,9 @@ anchor_right = 1.0
 offset_left = -139.0
 offset_bottom = 51.0
 grow_horizontal = 0
-theme_override_constants/margin_left = 10
+theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
+theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 10
 
 [node name="LeaveGameButton" type="Button" parent="MarginContainer3" unique_id=1743324444]
@@ -86,13 +117,12 @@ offset_top = -51.0
 offset_right = 69.5
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/margin_left = 10
+theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
+theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 10
 
 [node name="StartGameButton" type="Button" parent="MarginContainer4" unique_id=449637651]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 text = "Start Game"
