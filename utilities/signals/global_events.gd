@@ -120,25 +120,6 @@ func request_player_names() -> void:
 func provide_player_names(players: Dictionary) -> void:
 	player_names_received.emit(players)
 
-signal player_names_requested()
-signal player_names_received(players: Dictionary)
-
-func request_player_names() -> void:
-	player_names_requested.emit()
-
-func provide_player_names(players: Dictionary) -> void:
-	player_names_received.emit(players)
-
-#endregion
-
-#region NPC Events
-
-signal npc_spawn_requested(pos: Vector3, route: Array[Marker3D])
-
-func request_npc_spawn(pos: Vector3, route: Array[Marker3D]) -> void:
-	print("Requesting to spawn npc")
-	npc_spawn_requested.emit(pos, route)
-
 #endregion
 
 #region NPC Events
