@@ -33,6 +33,10 @@ window/stretch/aspect="expand"
 connection/app_id="6cf5a1a0-d173-46e3-a010-8af6cbd0ea23"
 connection/app_version="0.1"
 
+[gui]
+
+theme/custom="uid://drlatahs0afl1"
+
 [input]
 
 input_forward={
