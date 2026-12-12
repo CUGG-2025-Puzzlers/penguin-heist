@@ -33,7 +33,7 @@ func _on_body_entered(_body: Node) -> void:
 	
 	#NOTE: Different impulse, not sure why but it makes it feel more similar
 	if _body is PlayerController:
-		_body.request_stun(linear_velocity * 0.7, 2.3, thrower_id)
+		_body.request_stun(linear_velocity * 1, 2.3, thrower_id)
 	
 	if _body is NPC:
 		_body.request_stun(linear_velocity * 0.4, 2.3, thrower_id)

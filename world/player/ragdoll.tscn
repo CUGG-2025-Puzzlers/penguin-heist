@@ -68,6 +68,10 @@ shape = SubResource("CapsuleShape3D_lq030")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
+[node name="HeadwearSocket" type="Marker3D" parent="CharacterHead" unique_id=714825720]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.30000007, 0)
+
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="CharacterHead" unique_id=1913035375]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 remote_path = NodePath("../RagdollCamera")

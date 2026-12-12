@@ -86,6 +86,10 @@ mesh = SubResource("CapsuleMesh_ucva2")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
+[node name="HeadwearSocket" type="Marker3D" parent="Body/CharacterHead" unique_id=2025122677]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.30000007, 0)
+
 [node name="Face" type="Node3D" parent="Body/CharacterHead" unique_id=750773325]
 unique_name_in_owner = true
 
