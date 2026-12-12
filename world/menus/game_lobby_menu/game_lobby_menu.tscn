@@ -16,8 +16,10 @@ script = ExtResource("1_pvv55")
 [node name="PlayerList" type="Control" parent="." unique_id=902392420]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_right = 200.0
-offset_bottom = 162.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 210.0
+offset_bottom = 172.0
 
 [node name="PlayerListBackground" type="Panel" parent="PlayerList" unique_id=1037017366]
 layout_mode = 1
@@ -56,8 +58,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -100.0
+offset_top = 10.0
 offset_right = 100.0
-offset_bottom = 50.0
+offset_bottom = 60.0
 grow_horizontal = 2
 
 [node name="Panel" type="Panel" parent="RoomCode" unique_id=1075209007]
