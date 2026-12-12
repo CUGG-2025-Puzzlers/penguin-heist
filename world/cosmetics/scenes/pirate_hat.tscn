@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://byns05puv366c"]
+
+[ext_resource type="Script" uid="uid://bcypbwkko7qlg" path="res://world/cosmetics/headwear.gd" id="1_jf2pf"]
+[ext_resource type="PackedScene" uid="uid://c0wur6xx6wf7r" path="res://world/cosmetics/models/Pirate hat by Poly by Google - 9QEds6cYAy6.glb" id="2_k0jvv"]
+
+[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_v2clv"]
+property_count = 2
+properties/0/path = NodePath(".:hand")
+properties/0/max_array_capacity = 0
+properties/0/interface_tag = ""
+properties/0/interpolate = 0
+properties/0/element_type = 0
+properties/0/element_class_name = ""
+properties/1/path = NodePath(".:is_held")
+properties/1/max_array_capacity = 0
+properties/1/interface_tag = ""
+properties/1/interpolate = 0
+properties/1/element_type = 0
+properties/1/element_class_name = ""
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sontw"]
+size = Vector3(1.02, 0.4, 0.90000004)
+
+[node name="PirateHat" type="RigidBody3D" unique_id=639482560]
+physics_interpolation_mode = 2
+script = ExtResource("1_jf2pf")
+
+[node name="Replicator" type="FusionSharedReplicator" parent="." unique_id=586228258]
+replication_config = SubResource("FusionReplicationConfig_v2clv")
+root_replication_mode = 1
+root_interpolation_mode = 2
+root_forecast_gravity = false
+sync_sleeping = false
+unique_name_in_owner = true
+process_priority = -2147483647
+process_physics_priority = -2147483647
+
+[node name="Model" parent="." unique_id=1622420260 instance=ExtResource("2_k0jvv")]
+transform = Transform3D(5.039824e-18, 0, 0.08230657, 0, 0.08230657, 0, -0.08230657, 0, 5.039824e-18, -0.0055465586, 0.059999987, 0.01168929)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=976540684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22465841, -0.076799124)
+shape = SubResource("BoxShape3D_sontw")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=748256911]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74465847, 0)
+visible = false
+billboard = 1
+text = "E to wear"
