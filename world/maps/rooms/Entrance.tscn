@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://dirsil2benw3j"]
 
 [ext_resource type="PackedScene" uid="uid://080l1t08cap3" path="res://world/props/alarm/alarm.tscn" id="1_alarm"]
+[ext_resource type="PackedScene" path="res://world/props/shutter/shutter.tscn" id="2_shutter"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tile1"]
 albedo_color = Color(0.86, 0.83, 0.76, 1)
@@ -396,3 +397,6 @@ shape = SubResource("ConcavePolygonShape3D_8s5ki")
 
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1334550845]
 mesh = SubResource("ArrayMesh_4phhg")
+
+[node name="FrontDoorShutter" parent="." unique_id=1830492717 instance=ExtResource("2_shutter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2.1, 28.9)

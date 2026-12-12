@@ -62,6 +62,13 @@ func trigger_alarm() -> void:
 	print("Alarm triggered successfully")
 	alarm_triggered.emit()
 
+signal threat_updated(threat: float, lockdown: Lockdown.State, seconds_to_lockdown: float)
+
+## threat (0 to 100) and lockdown state
+## sent like once a second
+func update_threat(threat: float, lockdown: Lockdown.State, seconds_to_lockdown: float) -> void:
+	threat_updated.emit(threat, lockdown, seconds_to_lockdown)
+
 #endregion
 
 #region Menu Open/Close

@@ -1,6 +1,15 @@
 extends Map
 
 @export var quota : int = 800
+@export_group("Lockdown")
+## out of 100
+@export var threat_per_alarm : float = 50.0
+@export var threat_decay_per_second : float = 2.0
+## seconds for the shutter to come down
+@export var lockdown_delay : float = 15.0
+## shutter opens once threat drops to this
+@export var reopen_threat : float = 50.0
+@export_group("")
 
 @onready var _round_timer : Timer = %RoundTimer
 @onready var _replicator : FusionSharedReplicator = %MapReplicator
@@ -9,6 +18,11 @@ extends Map
 
 var round_time : int
 var player_names: Dictionary
+
+# host only, everyone else gets these from _receive_threat
+var _threat : float = 0.0
+var _lockdown : Lockdown.State = Lockdown.State.CALM
+var _lockdown_countdown : float = 0.0
 
 var cur_cash : int = -1:
 	set(value):
@@ -43,15 +57,19 @@ func _ready() -> void:
 	GlobalEvents.player_imprisoned.connect(_on_player_imprisoned)
 	
 	cur_cash = 0
+	GlobalEvents.alarm_triggered.connect(_on_alarm_triggered)
 	
 	if Fusion.is_master_client():
 		_round_timer.timeout.connect(_on_round_end)
 		seconds_left = round_time
 		_round_timer.start(round_time)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if Fusion.is_master_client():
 		seconds_left = ceili(_round_timer.time_left)
+
+	if _replicator.has_authority():
+		_update_lockdown(delta)
 
 func _on_round_end(player_id: int = -1) -> void:
 	if not _replicator.has_authority():
@@ -89,6 +107,76 @@ func _on_escape_requested(player: PlayerController) -> void:
 			_escape,
 			player_id
 		)
+
+#region Threat & Lockdown
+
+## send to host, it owns the threat
+func _on_alarm_triggered() -> void:
+	if _replicator.has_authority():
+		_add_alarm_threat()
+	else:
+		Fusion.rpc_to_player(_replicator.get_owner_id(), _report_alarm)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _report_alarm() -> void:
+	if not _replicator.has_authority():
+		return
+
+	_add_alarm_threat()
+
+func _add_alarm_threat() -> void:
+	_threat = minf(_threat + threat_per_alarm, 100.0)
+	
+	if _threat >= 100.0:
+		_start_lockdown()
+		return
+	
+	if _lockdown == Lockdown.State.CALM:
+		_lockdown = Lockdown.State.ALERT
+	_broadcast_threat()
+
+## host only. already locked just tops the threat back up
+func _start_lockdown() -> void:
+	_threat = 100.0
+	if _lockdown == Lockdown.State.CALM or _lockdown == Lockdown.State.ALERT:
+		_lockdown = Lockdown.State.COUNTDOWN
+		_lockdown_countdown = lockdown_delay
+	_broadcast_threat()
+
+## host only
+func _update_lockdown(delta: float) -> void:
+	match _lockdown:
+		Lockdown.State.ALERT, Lockdown.State.LOCKED:
+			var shown_before: int = ceili(_threat)
+			_threat = maxf(_threat - threat_decay_per_second * delta, 0.0)
+			if _threat <= 0.0:
+				_lockdown = Lockdown.State.CALM
+				_broadcast_threat()
+			elif _lockdown == Lockdown.State.LOCKED and _threat <= reopen_threat:
+				_lockdown = Lockdown.State.ALERT
+				_broadcast_threat()
+			elif ceili(_threat) != shown_before:
+				_broadcast_threat()
+		
+		Lockdown.State.COUNTDOWN:
+			var shown_before: int = ceili(_lockdown_countdown)
+			_lockdown_countdown -= delta
+			if _lockdown_countdown <= 0.0:
+				_lockdown_countdown = 0.0
+				_lockdown = Lockdown.State.LOCKED
+				_broadcast_threat()
+			elif ceili(_lockdown_countdown) != shown_before:
+				_broadcast_threat()
+
+func _broadcast_threat() -> void:
+	Fusion.rpc(_receive_threat, _threat, _lockdown, _lockdown_countdown)
+
+## runs on everyone
+@rpc("authority", "call_local", "reliable")
+func _receive_threat(threat: float, lockdown: int, seconds_to_lockdown: float) -> void:
+	GlobalEvents.update_threat(threat, lockdown as Lockdown.State, seconds_to_lockdown)
+
+#endregion
 
 func _build_results(escaped_players: Dictionary) -> Dictionary:
 	var players := {}
