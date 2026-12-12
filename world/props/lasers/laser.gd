@@ -8,6 +8,8 @@ extends Area3D
 		length = value
 		_update_size()
 
+## keycard scanner turns this off for a bit
+@export var opened_by_scanner: bool = false
 
 @export_group("Blinking")
 ## seconds on cycle - 0 bc no blinking
@@ -34,6 +36,8 @@ func _ready() -> void:
 		return
 
 	body_entered.connect(_on_body_entered)
+	if opened_by_scanner:
+		GlobalEvents.gate_opened.connect(_on_gate_opened)
 	if blink_on_time > 0.0 and blink_off_time > 0.0:
 		_start_blinking()
 
@@ -50,6 +54,10 @@ func _on_body_entered(body: Node3D) -> void:
 
 func _is_local_player(player: PlayerController) -> bool:
 	return not Fusion.is_connected_to_photon() or player._replicator.has_authority()
+
+func _on_gate_opened(duration: float) -> void:
+	_set_beam(false)
+	get_tree().create_timer(duration).timeout.connect(_set_beam.bind(true))
 
 func _start_blinking() -> void:
 	var tween: Tween = create_tween().set_loops()

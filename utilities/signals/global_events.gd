@@ -88,6 +88,19 @@ signal threat_updated(threat: float, lockdown: Lockdown.State, seconds_to_lockdo
 func update_threat(threat: float, lockdown: Lockdown.State, seconds_to_lockdown: float) -> void:
 	threat_updated.emit(threat, lockdown, seconds_to_lockdown)
 
+signal gate_open_requested()
+signal gate_opened(duration: float)
+
+## keycard scanned
+func request_gate_open() -> void:
+	print("Requesting to open the gate")
+	gate_open_requested.emit()
+
+## gate off for some seconds
+func open_gate(duration: float) -> void:
+	print("Gate open for %s seconds" % duration)
+	gate_opened.emit(duration)
+
 #endregion
 
 #region Menu Open/Close

@@ -3,6 +3,9 @@ extends Map
 @export var quota : int = 800
 ## seconds to turn cameras back on before lockdown
 @export var security_off_time : float = 15.0
+## seconds the gate stays off after a keycard scan
+@export var gate_open_time : float = 5.0
+@export var _keycard_spawn_markers : Array[Marker3D]
 
 @export_group("Lockdown")
 ## out of 100
@@ -70,8 +73,10 @@ func _ready() -> void:
 	add_child(_security_timer)
 
 	GlobalEvents.alarm_triggered.connect(_on_alarm_triggered)
+	GlobalEvents.gate_open_requested.connect(_on_gate_open_requested)
 	
 	if Fusion.is_master_client():
+		_spawn_entity(Entity.ID.KEYCARD, _keycard_spawn_markers)
 		_round_timer.timeout.connect(_on_round_end)
 		seconds_left = round_time
 		_round_timer.start(round_time)
@@ -160,6 +165,30 @@ func _receive_security_on() -> void:
 	GlobalEvents.restore_security()
 
 #endregion
+
+#region Keycard Gate
+
+## send to host
+func _on_gate_open_requested() -> void:
+	if _replicator.has_authority():
+		_request_gate_open()
+	else:
+		Fusion.rpc_to_player(_replicator.get_owner_id(), _request_gate_open)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_gate_open() -> void:
+	if not _replicator.has_authority():
+		return
+
+	Fusion.rpc(_receive_gate_open, gate_open_time)
+
+## runs on everyone
+@rpc("authority", "call_local", "reliable")
+func _receive_gate_open(duration: float) -> void:
+	GlobalEvents.open_gate(duration)
+
+#endregion
+
 #region Threat & Lockdown
 
 ## send to host, it owns the threat
