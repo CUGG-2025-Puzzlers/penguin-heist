@@ -408,6 +408,19 @@ func _spawn_npc(pos: Vector3, route: Array[Marker3D]) -> void:
 
 #endregion
 
+#region NPC Functions
+
+func _spawn_npc(pos: Vector3, route: Array[Marker3D]) -> void:
+	var npc = _npc_spawner.spawn() as NPC
+	if npc == null:
+		print("Error spawning NPC")
+		return
+	
+	npc.global_position = pos
+	npc.start_patrol(route)
+
+#endregion
+
 #region Round Functions
 
 func _on_end_round_requested(results: Dictionary) -> void:
