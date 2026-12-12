@@ -102,3 +102,4 @@ renderer/rendering_method.mobile="gl_compatibility"
 limits/opengl/max_renderable_lights=64
 limits/opengl/max_lights_per_object=16
 environment/defaults/default_clear_color=Color(0.7254902, 0.8509804, 0.9843137, 1)
+occlusion_culling/use_occlusion_culling=true

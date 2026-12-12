@@ -8,14 +8,15 @@
 [ext_resource type="PackedScene" uid="uid://ccbg2pf0vtams" path="res://world/maps/rooms/Office.tscn" id="6_mc3dx"]
 [ext_resource type="PackedScene" uid="uid://dmk3vk88o3ylp" path="res://world/maps/van/van.tscn" id="7_rdmhx"]
 [ext_resource type="PackedScene" uid="uid://51apqe7mulp2" path="res://world/maps/oddly_convenient_rock/rock.tscn" id="8_hbdvm"]
-[ext_resource type="PackedScene" path="res://world/maps/rooms/Hub.tscn" id="9_hub"]
+[ext_resource type="PackedScene" uid="uid://v1x72hm4403e" path="res://world/maps/rooms/Hub.tscn" id="9_hub"]
 [ext_resource type="PackedScene" uid="uid://dhhdklc3vtyh" path="res://world/items/snowpile/snowpile.tscn" id="9_oa2u1"]
 [ext_resource type="PackedScene" uid="uid://y3s3w8by66lc" path="res://world/maps/rooms/ServerRoom.tscn" id="10_serverroom"]
-[ext_resource type="PackedScene" path="res://world/maps/rooms/Toilet.tscn" id="11_toilet"]
-[ext_resource type="PackedScene" path="res://world/maps/rooms/BreakRoom.tscn" id="12_breakroom"]
-[ext_resource type="PackedScene" path="res://world/maps/rooms/Storage.tscn" id="13_storage"]
-[ext_resource type="PackedScene" path="res://world/maps/rooms/Cubicles.tscn" id="14_cubicles"]
-[ext_resource type="PackedScene" path="res://world/maps/rooms/MeetingRoom.tscn" id="15_meetingroom"]
+[ext_resource type="PackedScene" uid="uid://cbdod44ffvx2y" path="res://world/maps/rooms/Toilet.tscn" id="11_toilet"]
+[ext_resource type="PackedScene" uid="uid://y3egqcg8wik1" path="res://world/maps/rooms/BreakRoom.tscn" id="12_breakroom"]
+[ext_resource type="PackedScene" uid="uid://4fn2drb5jvhk" path="res://world/maps/rooms/Storage.tscn" id="13_storage"]
+[ext_resource type="PackedScene" uid="uid://fwixn7i63t7d" path="res://world/maps/rooms/Cubicles.tscn" id="14_cubicles"]
+[ext_resource type="PackedScene" uid="uid://daevfplksijj2" path="res://world/maps/rooms/MeetingRoom.tscn" id="15_meetingroom"]
+[ext_resource type="ArrayOccluder3D" uid="uid://dq3urvp01gud" path="res://world/maps/bank/bank.occ" id="18_1iru3"]
 [ext_resource type="PackedScene" uid="uid://w42pqcv6swqp" path="res://world/maps/bank/exterior/winter_exterior.tscn" id="winter_exterior"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
@@ -51,9 +52,6 @@ polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(5, 4, 3), PackedInt32Arr
 agent_height = 1.8
 agent_radius = 0.4
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5hdh"]
-albedo_color = Color(0.9529412, 0.96862745, 0, 1)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_l6v6b"]
 size = Vector3(2.5449219, 1, 1.7860107)
 
@@ -73,14 +71,14 @@ ambient_light_source = 3
 ambient_light_color = Color(0.65154296, 0.7573293, 1, 1)
 ambient_light_energy = 0.42
 
-[node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers", "_npc_spawn_markers", "_route_1", "_valuable_spawn_markers")]
+[node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers", "_valuable_spawn_markers", "_npc_spawn_markers", "_route_1")]
 script = ExtResource("1_i5hdh")
 _player_spawn_markers = [NodePath("PlayerSpawnMarker/Marker3D"), NodePath("PlayerSpawnMarker/Marker3D2"), NodePath("PlayerSpawnMarker/Marker3D3"), NodePath("PlayerSpawnMarker/Marker3D4")]
 _fish_spawn_markers = [NodePath("FishSpawn1"), NodePath("FishSpawn2")]
 _money_spawn_markers = [NodePath("MoneySpawn1"), NodePath("MoneySpawn2")]
+_valuable_spawn_markers = [NodePath("ValuableSpawns/BreakRoom1"), NodePath("ValuableSpawns/BreakRoom2"), NodePath("ValuableSpawns/Cubicles1"), NodePath("ValuableSpawns/Cubicles2"), NodePath("ValuableSpawns/Entrance1"), NodePath("ValuableSpawns/Entrance2"), NodePath("ValuableSpawns/Hub1"), NodePath("ValuableSpawns/Hub2"), NodePath("ValuableSpawns/MeetingRoom1"), NodePath("ValuableSpawns/MeetingRoom2"), NodePath("ValuableSpawns/Office1"), NodePath("ValuableSpawns/Office2"), NodePath("ValuableSpawns/Safe1"), NodePath("ValuableSpawns/Safe2"), NodePath("ValuableSpawns/Security1"), NodePath("ValuableSpawns/Security2"), NodePath("ValuableSpawns/ServerRoom1"), NodePath("ValuableSpawns/ServerRoom2"), NodePath("ValuableSpawns/Storage1"), NodePath("ValuableSpawns/Storage2"), NodePath("ValuableSpawns/Toilet1"), NodePath("ValuableSpawns/Toilet2")]
 _npc_spawn_markers = [NodePath("NPCSpawnMarker/NPCSpawn1")]
 _route_1 = [NodePath("PatrolRoutes/Route1/Security"), NodePath("PatrolRoutes/Route1/Office"), NodePath("PatrolRoutes/Route1/Safe"), NodePath("PatrolRoutes/Route1/Entrance")]
-_valuable_spawn_markers = [NodePath("ValuableSpawns/BreakRoom1"), NodePath("ValuableSpawns/BreakRoom2"), NodePath("ValuableSpawns/Cubicles1"), NodePath("ValuableSpawns/Cubicles2"), NodePath("ValuableSpawns/Entrance1"), NodePath("ValuableSpawns/Entrance2"), NodePath("ValuableSpawns/Hub1"), NodePath("ValuableSpawns/Hub2"), NodePath("ValuableSpawns/MeetingRoom1"), NodePath("ValuableSpawns/MeetingRoom2"), NodePath("ValuableSpawns/Office1"), NodePath("ValuableSpawns/Office2"), NodePath("ValuableSpawns/Safe1"), NodePath("ValuableSpawns/Safe2"), NodePath("ValuableSpawns/Security1"), NodePath("ValuableSpawns/Security2"), NodePath("ValuableSpawns/ServerRoom1"), NodePath("ValuableSpawns/ServerRoom2"), NodePath("ValuableSpawns/Storage1"), NodePath("ValuableSpawns/Storage2"), NodePath("ValuableSpawns/Toilet1"), NodePath("ValuableSpawns/Toilet2")]
 
 [node name="MapReplicator" type="FusionSharedReplicator" parent="." unique_id=1859141942]
 owner_mode = 3
@@ -96,6 +94,7 @@ environment = SubResource("Environment_a7qfo")
 [node name="WinterExterior" parent="." unique_id=1557252345 instance=ExtResource("winter_exterior")]
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=426588277]
+unique_name_in_owner = true
 navigation_mesh = SubResource("NavigationMesh_pq8a6")
 
 [node name="Entrance" parent="NavigationRegion3D" unique_id=510669196 instance=ExtResource("2_rdmhx")]
@@ -159,73 +158,73 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, 34.5)
 [node name="Marker3D4" type="Marker3D" parent="PlayerSpawnMarker" unique_id=850701734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.5, 34.5)
 
-[node name="ValuableSpawns" type="Node3D" parent="."]
+[node name="ValuableSpawns" type="Node3D" parent="." unique_id=2144847045]
 
-[node name="BreakRoom1" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(23.5, -0.34, -3.6)
+[node name="BreakRoom1" type="Marker3D" parent="ValuableSpawns" unique_id=1769640503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, -0.34, -3.6)
 
-[node name="BreakRoom2" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(28.5, -0.34, -3.6)
+[node name="BreakRoom2" type="Marker3D" parent="ValuableSpawns" unique_id=605919809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, -0.34, -3.6)
 
-[node name="Cubicles1" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(-9.5, -0.34, -3.6)
+[node name="Cubicles1" type="Marker3D" parent="ValuableSpawns" unique_id=784177163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -0.34, -3.6)
 
-[node name="Cubicles2" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(-4.5, -0.34, -3.6)
+[node name="Cubicles2" type="Marker3D" parent="ValuableSpawns" unique_id=783247540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -0.34, -3.6)
 
-[node name="Entrance1" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(8.614, -0.338, 24.666)
+[node name="Entrance1" type="Marker3D" parent="ValuableSpawns" unique_id=1775743125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.614, -0.338, 24.666)
 
-[node name="Entrance2" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(13.614, -0.338, 24.666)
+[node name="Entrance2" type="Marker3D" parent="ValuableSpawns" unique_id=808208149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.614, -0.338, 24.666)
 
-[node name="Hub1" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(7, -0.34, 4.9)
+[node name="Hub1" type="Marker3D" parent="ValuableSpawns" unique_id=625664868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.34, 4.9)
 
-[node name="Hub2" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(12, -0.34, 4.9)
+[node name="Hub2" type="Marker3D" parent="ValuableSpawns" unique_id=310504298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.34, 4.9)
 
-[node name="MeetingRoom1" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(-4.5, -0.34, 13.4)
+[node name="MeetingRoom1" type="Marker3D" parent="ValuableSpawns" unique_id=294722732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -0.34, 13.4)
 
-[node name="MeetingRoom2" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(-9.5, -0.34, 13.4)
+[node name="MeetingRoom2" type="Marker3D" parent="ValuableSpawns" unique_id=1696386999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -0.34, 13.4)
 
-[node name="Office1" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(-20.9, 0.66, 5.8)
+[node name="Office1" type="Marker3D" parent="ValuableSpawns" unique_id=180624536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.9, 0.66, 5.8)
 
-[node name="Office2" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(-20.9, 0.66, 3.65)
+[node name="Office2" type="Marker3D" parent="ValuableSpawns" unique_id=555358406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.9, 0.66, 3.65)
 
-[node name="Safe1" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(9.5, -0.34, -23.6)
+[node name="Safe1" type="Marker3D" parent="ValuableSpawns" unique_id=1809653618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, -0.34, -23.6)
 
-[node name="Safe2" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(9.5, -0.34, -30.6)
+[node name="Safe2" type="Marker3D" parent="ValuableSpawns" unique_id=812874800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, -0.34, -30.6)
 
-[node name="Security1" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(38.5, -0.34, 2.4)
+[node name="Security1" type="Marker3D" parent="ValuableSpawns" unique_id=1206461656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, -0.34, 2.4)
 
-[node name="Security2" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(38.5, -0.34, 6.4)
+[node name="Security2" type="Marker3D" parent="ValuableSpawns" unique_id=993745526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, -0.34, 6.4)
 
-[node name="ServerRoom1" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(2.65, 0.66, -15.3)
+[node name="ServerRoom1" type="Marker3D" parent="ValuableSpawns" unique_id=2083121135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0.66, -15.3)
 
-[node name="ServerRoom2" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(3.35, 0.66, -15.3)
+[node name="ServerRoom2" type="Marker3D" parent="ValuableSpawns" unique_id=1648036460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 0.66, -15.3)
 
-[node name="Storage1" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(28.5, -0.34, 13.4)
+[node name="Storage1" type="Marker3D" parent="ValuableSpawns" unique_id=365769230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, -0.34, 13.4)
 
-[node name="Storage2" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(23.5, -0.34, 13.4)
+[node name="Storage2" type="Marker3D" parent="ValuableSpawns" unique_id=1083786537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, -0.34, 13.4)
 
-[node name="Toilet1" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(17, -0.34, -14.1)
+[node name="Toilet1" type="Marker3D" parent="ValuableSpawns" unique_id=1339675797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -0.34, -14.1)
 
-[node name="Toilet2" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(17, -0.34, -9.1)
+[node name="Toilet2" type="Marker3D" parent="ValuableSpawns" unique_id=1005782648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -0.34, -9.1)
 
 [node name="MoneySpawn1" type="Marker3D" parent="." unique_id=1730951922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.418068, 0.118263066, -27.12873)
@@ -250,30 +249,6 @@ one_shot = true
 [node name="Van" parent="." unique_id=1712143691 instance=ExtResource("7_rdmhx")]
 unique_name_in_owner = true
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.336368, -0.5571016, 35.380264)
-
-[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1060040440]
-visible = false
-use_collision = true
-
-[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1406839678]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.337676, -0.29296875, 33.037598)
-size = Vector3(3.0822754, 0.4140625, 0.35559082)
-material = SubResource("StandardMaterial3D_i5hdh")
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1698619111]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.001189, -0.29296875, 34.08509)
-size = Vector3(0.40930176, 0.4140625, 2.4505768)
-material = SubResource("StandardMaterial3D_i5hdh")
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=323704057]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.40515, -0.29296875, 35.13426)
-size = Vector3(3.2172241, 0.4140625, 0.35224152)
-material = SubResource("StandardMaterial3D_i5hdh")
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=16930685]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.87297, -0.29296875, 34.08544)
-size = Vector3(0.2815857, 0.4140625, 2.4498768)
-material = SubResource("StandardMaterial3D_i5hdh")
 
 [node name="Rock" parent="." unique_id=767862551 instance=ExtResource("8_hbdvm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.200001, -0.3, 32.5)
@@ -325,3 +300,6 @@ sky_mode = 1
 
 [node name="WorldEnvironment2" type="WorldEnvironment" parent="." unique_id=811627627]
 environment = SubResource("Environment_sontw")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=1124353568]
+occluder = ExtResource("18_1iru3")
