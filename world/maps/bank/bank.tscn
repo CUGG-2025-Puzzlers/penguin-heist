@@ -71,6 +71,12 @@ ambient_light_source = 3
 ambient_light_color = Color(0.65154296, 0.7573293, 1, 1)
 ambient_light_energy = 0.42
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_sontw"]
+size = Vector3(129.3, 26.7, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1iru3"]
+size = Vector3(0.001, 26.7, 121.4)
+
 [node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers", "_valuable_spawn_markers", "_npc_spawn_markers", "_route_1")]
 script = ExtResource("1_i5hdh")
 _player_spawn_markers = [NodePath("PlayerSpawnMarker/Marker3D"), NodePath("PlayerSpawnMarker/Marker3D2"), NodePath("PlayerSpawnMarker/Marker3D3"), NodePath("PlayerSpawnMarker/Marker3D4")]
@@ -303,3 +309,21 @@ environment = SubResource("Environment_sontw")
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=1124353568]
 occluder = ExtResource("18_1iru3")
+
+[node name="Barrier" type="StaticBody3D" parent="." unique_id=1365624392]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Barrier" unique_id=464912642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999237, 12.85, 56.2)
+shape = SubResource("BoxShape3D_sontw")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Barrier" unique_id=1651457976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999237, 12.85, -64.5)
+shape = SubResource("BoxShape3D_sontw")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Barrier" unique_id=2146031495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.5995, 12.85, -4)
+shape = SubResource("BoxShape3D_1iru3")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Barrier" unique_id=212085985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.300503, 12.85, -4)
+shape = SubResource("BoxShape3D_1iru3")
