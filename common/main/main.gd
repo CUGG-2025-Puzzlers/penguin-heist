@@ -179,7 +179,8 @@ func _load_entity(entity_id: Entity.ID) -> Entity:
 	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()
 	var entity_uid: String = UIDs.Entities[entity_id]
 
-	var entity_scene := _resolve_entity_scene(entity_uid)
+	# Load the new entity
+	var entity_scene: PackedScene = ResourceLoader.load(entity_uid) as PackedScene
 	if entity_scene == null:
 		var error: String = "Could not load entity `%s` as PackedScene" % entity_name
 		push_error(error)
@@ -196,23 +197,6 @@ func _load_entity(entity_id: Entity.ID) -> Entity:
 		return null
 	
 	return entity
-
-func _resolve_entity_scene(entity_uid: String) -> PackedScene:
-	var uid := ResourceUID.text_to_id(entity_uid)
-	if uid == ResourceUID.INVALID_ID:
-		return null
-	if ResourceUID.has_id(uid):
-		return ResourceLoader.load(entity_uid) as PackedScene
-
-	# The spawner already has the scenes even when the editor UID cache is stale.
-	var uid_attribute := 'uid="%s"' % entity_uid
-	for scene in _entity_spawner.spawnable_scenes:
-		if scene == null or scene.resource_path.get_extension() != "tscn":
-			continue
-		var scene_file := FileAccess.open(scene.resource_path, FileAccess.READ)
-		if scene_file != null and scene_file.get_line().contains(uid_attribute):
-			return scene
-	return null
 
 func _spawn_entity(entity_id: Entity.ID, spawn_marker: Marker3D) -> void:
 	var entity = _load_entity(entity_id)
