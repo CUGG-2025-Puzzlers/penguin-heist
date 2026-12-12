@@ -1,10 +1,6 @@
 extends StaticBody3D
 
-
-
-
 @onready var pickup_area: Area3D = %PickupArea
-
 
 func _physics_process(_delta: float) -> void:
 	for body in pickup_area.get_overlapping_bodies():

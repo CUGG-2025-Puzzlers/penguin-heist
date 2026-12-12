@@ -22,8 +22,10 @@ func slap(raycast: RayCast3D) -> void:
 			var impulse := -raycast.global_basis.z * 8.0
 			if target is NPC or target is PlayerController:
 				target.request_stun(impulse, 4.0, _replicator.get_owner_id())
+				AudioManager.play_3d(AudioManager.SFX.FISH_SLAP, raycast.get_collision_point())
 			elif target is RigidBody3D:
 				target.apply_central_impulse(impulse)
+				AudioManager.play_3d(AudioManager.SFX.FISH_SLAP, raycast.get_collision_point())
 	
 	await swing.finished
 	slapping = false

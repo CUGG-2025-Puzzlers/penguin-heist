@@ -38,6 +38,9 @@ func _on_body_entered(_body: Node) -> void:
 	if _body is NPC:
 		_body.request_stun(linear_velocity * 0.4, 2.3, thrower_id)
 	
+	if _body is PlayerController or _body is NPC:
+		AudioManager.play_3d(AudioManager.SFX.SNOWBALL_HIT, global_position)
+	
 	despawn()
 
 #endregion
