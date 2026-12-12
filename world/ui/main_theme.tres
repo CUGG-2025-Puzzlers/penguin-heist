@@ -106,6 +106,7 @@ ErrorLabel/colors/font_color = Color(0.6509804, 0.19607843, 0.19607843, 1)
 Label/colors/font_color = Color(0.11764706, 0.20784314, 0.42745098, 1)
 LineEdit/colors/caret_color = Color(0.14117648, 0.24313726, 0.49019608, 1)
 LineEdit/colors/font_color = Color(0.14117648, 0.24313726, 0.49019608, 1)
+LineEdit/colors/font_placeholder_color = Color(0.1421, 0.24647002, 0.49, 0.6)
 LineEdit/styles/focus = SubResource("StyleBoxFlat_kaqv4")
 LineEdit/styles/normal = SubResource("StyleBoxFlat_s60d4")
 MarginContainer/constants/margin_bottom = 10
