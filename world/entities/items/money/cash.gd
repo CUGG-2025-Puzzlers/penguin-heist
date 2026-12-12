@@ -1,7 +1,5 @@
 class_name Cash
-extends Item
-
-@export var value : int = 200
+extends Valuable
 
 func on_spawn(marker: Marker3D, target: Node3D = null) -> void:
 	if target == null:

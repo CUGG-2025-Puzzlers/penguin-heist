@@ -11,7 +11,7 @@ func _on_body_entered(body: Node3D) -> void:
 	if body is PlayerController:
 		occupants[body._replicator.get_owner_id()] = true
 	
-	if not (body is Cash or body is Fish):
+	if not (body is Valuable or body is Fish):
 		return
 	
 	if body.is_held or not body._replicator.has_authority():
@@ -23,7 +23,7 @@ func _on_body_exited(body: Node3D) -> void:
 	if body is PlayerController:
 		occupants.erase(body._replicator.get_owner_id())
 
-	if not (body is Cash or body is Fish):
+	if not (body is Valuable or body is Fish):
 		return
 	
 	if not body._replicator.has_authority():

@@ -33,4 +33,10 @@ const Entities: Dictionary[Entity.ID, String] = {
 	Entity.ID.SECURITY_HAT: "uid://i6jhv6mcebkm",
 	Entity.ID.TOP_HAT: "uid://blmbd54l1w8st",
 	Entity.ID.WIZARD_HAT: "uid://p5ngm16sqs4b",
+	Entity.ID.RAM: "uid://ykc6kau163i4",
+	Entity.ID.GRAPHICS_CARD: "uid://b1yjeaq3ximvu",
+	Entity.ID.PEARL_NECKLACE: "uid://cdn5thl76fowj",
+	Entity.ID.GOLD_BAR: "uid://owhk4n45wt7a",
+	Entity.ID.GEM: "uid://bfvivvvclrqce",
+	Entity.ID.CROWN: "uid://jpa6fvr2lkp4",
 }

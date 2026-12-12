@@ -344,7 +344,7 @@ func _use_held_item() -> void:
 		held_item.slap(_raycast)
 		return
 
-	if held_item is Cash:
+	if held_item is Valuable:
 		return #Maybe add throw function here?
 
 	if not can_throw or snowballCount <= 0:
@@ -382,6 +382,7 @@ func pick_up(item: RigidBody3D) -> void:
 		if is_instance_valid(equipped_headwear) and equipped_headwear != item:
 			equipped_headwear.drop()
 		equipped_headwear = item
+		AudioManager.play_3d(AudioManager.SFX.WEAR_HAT, global_position)
 		return
 
 	if held_item:

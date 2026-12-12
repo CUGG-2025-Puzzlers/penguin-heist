@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://nl3qrs3f2xix"]
 
 [ext_resource type="Script" uid="uid://buns2glo6pnm1" path="res://world/entities/items/money/cash.gd" id="1_risaw"]
+[ext_resource type="PackedScene" uid="uid://d03mso4nffxwc" path="res://world/entities/items/money/cash_model.glb" id="2_model"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_risaw"]
 property_count = 2
@@ -17,14 +18,8 @@ properties/1/interpolate = 0
 properties/1/element_type = 0
 properties/1/element_class_name = ""
 
-[sub_resource type="BoxMesh" id="BoxMesh_risaw"]
-size = Vector3(0.2, 0.1, 0.1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v2clv"]
-albedo_color = Color(0, 1, 0, 1)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_l6v6b"]
-size = Vector3(0.2, 0.1, 0.1)
+size = Vector3(0.40524, 0.058781, 0.172261)
 
 [node name="Cash" type="RigidBody3D" unique_id=2124409204]
 physics_interpolation_mode = 2
@@ -47,9 +42,9 @@ visible = false
 billboard = 1
 text = "E to pick up"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=352375258]
-mesh = SubResource("BoxMesh_risaw")
-surface_material_override/0 = SubResource("StandardMaterial3D_v2clv")
+[node name="Model" parent="." unique_id=1023709692 instance=ExtResource("2_model")]
+transform = Transform3D(-2.8849516e-09, 0, 0.066, 0, 0.066, 0, -0.066, 0, -2.8849516e-09, 2.89828, 0.04695887, 5.233917)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1973198733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030045182, -0.002026, 0.005489409)
 shape = SubResource("BoxShape3D_l6v6b")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bfvivvvclrqce"]
+
+[ext_resource type="PackedScene" uid="uid://cmrx0fskpukuq" path="res://world/entities/items/valuables/valuable_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://yiu2r8pbhcei" path="res://world/entities/items/valuables/models/gem.glb" id="2_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_item"]
+size = Vector3(0.2549999640, 0.18243244935, 0.255)
+
+[node name="Gem" instance=ExtResource("1_base")]
+continuous_cd = true
+value = 325
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(0.00000115127596935, 0.0, 0.0, 0.0, 0.00000115127596935, 0.0, 0.0, 0.0, 0.00000115127596935, 0.105055029510, -0.29031709935, 0.52928991675)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape_item")

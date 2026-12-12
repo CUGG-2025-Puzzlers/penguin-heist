@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c2vrskj1bu6t7"]
 
 [ext_resource type="Script" uid="uid://ctly4x6dv3j12" path="res://world/entities/items/money/money_pile.gd" id="1_5gfrf"]
+[ext_resource type="PackedScene" uid="uid://br2phfry1cbx3" path="res://world/entities/items/money/money_pile_model.glb" id="2_model"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_5gfrf"]
 property_count = 1
@@ -12,11 +13,7 @@ properties/0/element_type = 0
 properties/0/element_class_name = ""
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5gfrf"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_l6v6b"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lhwd4"]
-albedo_color = Color(0, 1, 0, 1)
+size = Vector3(2, 0.272, 1.728)
 
 [node name="MoneyPile" type="RigidBody3D" unique_id=1359435363]
 freeze = true
@@ -32,11 +29,11 @@ process_priority = -2147483647
 process_physics_priority = -2147483647
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=194448712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.5322056, -0.3)
 shape = SubResource("BoxShape3D_5gfrf")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1160297571]
-mesh = SubResource("BoxMesh_l6v6b")
-surface_material_override/0 = SubResource("StandardMaterial3D_lhwd4")
+[node name="Model" parent="." unique_id=896130528 instance=ExtResource("2_model")]
+transform = Transform3D(0.044, 0, 0, 0, 0.044, 0, 0, 0, 0.044, -0.21768016, -0.36332607, 0.33287105)
 
 [node name="Label3D" type="Label3D" parent="." unique_id=2047280137]
 unique_name_in_owner = true

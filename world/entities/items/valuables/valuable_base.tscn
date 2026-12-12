@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cmrx0fskpukuq"]
+
+[ext_resource type="Script" uid="uid://cgd1pjvtcq67a" path="res://world/entities/items/valuables/valuable.gd" id="1_script"]
+
+[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_risaw"]
+property_count = 2
+properties/0/path = NodePath(".:hand")
+properties/0/max_array_capacity = 0
+properties/0/interface_tag = ""
+properties/0/interpolate = 0
+properties/0/element_type = 0
+properties/0/element_class_name = ""
+properties/1/path = NodePath(".:is_held")
+properties/1/max_array_capacity = 0
+properties/1/interface_tag = ""
+properties/1/interpolate = 0
+properties/1/element_type = 0
+properties/1/element_class_name = ""
+
+[node name="Valuable" type="RigidBody3D" unique_id=2124409204]
+physics_interpolation_mode = 2
+script = ExtResource("1_script")
+
+[node name="Replicator" type="FusionSharedReplicator" parent="." unique_id=1442845957]
+replication_config = SubResource("FusionReplicationConfig_risaw")
+root_replication_mode = 1
+root_interpolation_mode = 2
+root_forecast_gravity = false
+sync_sleeping = false
+unique_name_in_owner = true
+process_priority = -2147483647
+process_physics_priority = -2147483647
+physics_interpolation_mode = 2
+
+[node name="Label3D" type="Label3D" parent="." unique_id=321838515]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+visible = false
+billboard = 1
+text = "E to pick up"

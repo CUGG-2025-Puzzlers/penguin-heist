@@ -17,6 +17,12 @@ enum ID {
 	SECURITY_HAT,
 	TOP_HAT,
 	WIZARD_HAT,
+	RAM,
+	GRAPHICS_CARD,
+	PEARL_NECKLACE,
+	GOLD_BAR,
+	GEM,
+	CROWN,
 }
 
 @onready var _replicator: FusionSharedReplicator = %Replicator

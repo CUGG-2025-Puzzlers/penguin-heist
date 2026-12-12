@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cdn5thl76fowj"]
+
+[ext_resource type="PackedScene" uid="uid://cmrx0fskpukuq" path="res://world/entities/items/valuables/valuable_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://ct2l6aalwhdxw" path="res://world/entities/items/valuables/models/pearl_necklace.glb" id="2_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_item"]
+size = Vector3(0.33926216460, 0.089909103480, 0.45)
+
+[node name="PearlNecklace" instance=ExtResource("1_base")]
+continuous_cd = true
+value = 275
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(0.0019522807590, 0.0, 0.0, 0.0, 0.0, 0.0019522807590, 0.0, -0.0019522807590, 0.0, 0.00032372184765, 0.0221663970, 0.23658186630)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape_item")
