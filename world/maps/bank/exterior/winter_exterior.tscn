@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://w42pqcv6swqp"]
+
+[ext_resource type="PackedScene" uid="uid://cp3tvluq6ngv7" path="res://world/maps/bank/exterior/models/Birch Tree with Snow by Quaternius - R4NgnzZHcK.glb" id="Birch"]
+[ext_resource type="PackedScene" uid="uid://b4xvqmefiocil" path="res://world/maps/bank/exterior/models/Rock Snow by Quaternius - eZRzCg5BcR.glb" id="Boulder"]
+[ext_resource type="ArrayMesh" uid="uid://djvohlsw86x2m" path="res://world/maps/bank/exterior/snow_ridge.obj" id="ridge"]
+[ext_resource type="PackedScene" uid="uid://boup7ycy7c4xm" path="res://world/maps/bank/exterior/models/Tree - with snow by Jakers_H - 269i7SjGmUt.glb" id="Spruce"]
+[ext_resource type="ArrayMesh" uid="uid://jksx85uf1wxp" path="res://world/maps/bank/exterior/wagon_tracks.obj" id="tracks"]
+
+[sub_resource type="StandardMaterial3D" id="Snow"]
+albedo_color = Color(0.9137255, 0.91764706, 0.9411765, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="PackedSnow"]
+albedo_color = Color(0.71, 0.77, 0.85, 1)
+
+[node name="WinterExterior" type="Node3D" unique_id=636521863]
+
+[node name="Spruce1" parent="." unique_id=1611403113 instance=ExtResource("Spruce")]
+transform = Transform3D(-0.133789, 0, -7.66478, 0, 7.66595, 0, 7.66478, 0, -0.133789, -4.20249, 4.66539, 44.7342)
+
+[node name="Spruce2" parent="." unique_id=1696186986 instance=ExtResource("Spruce")]
+transform = Transform3D(-6.32182, 0, 2.42672, 0, 6.77159, 0, -2.42672, 0, -6.32182, -11.0967, 2.59001, 43.7243)
+
+[node name="Spruce3" parent="." unique_id=655561751 instance=ExtResource("Spruce")]
+transform = Transform3D(-0.41401, 0, 3.93904, 0, 3.96074, 0, -3.93904, 0, -0.41401, 2.09186, 1.47454, 40.5609)
+
+[node name="Spruce4" parent="." unique_id=1789010156 instance=ExtResource("Spruce")]
+transform = Transform3D(2.1482396, 0, -7.491802, 0, 7.7937174, 0, 7.491802, 0, 2.1482396, -21.140327, 2.531733, 44.245132)
+
+[node name="Spruce5" parent="." unique_id=7479403 instance=ExtResource("Spruce")]
+transform = Transform3D(-4.928252, 0, -2.9611926, 0, 5.7494636, 0, 2.9611926, 0, -4.928252, 33.798534, 1.710295, 44.94681)
+
+[node name="Spruce6" parent="." unique_id=1923949510 instance=ExtResource("Spruce")]
+transform = Transform3D(5.679134, 0, -3.6880724, 0, 6.7715907, 0, 3.6880724, 0, 5.679134, 37.047714, 2.121014, 48.24073)
+
+[node name="Spruce7" parent="." unique_id=424567980 instance=ExtResource("Spruce")]
+transform = Transform3D(1.0313311, 0, 7.338302, 0, 7.41042, 0, -7.338302, 0, 1.0313311, -40.78331, 2.3777134, 1.8413441)
+
+[node name="Spruce8" parent="." unique_id=429042503 instance=ExtResource("Spruce")]
+transform = Transform3D(0.16944064, 0, -4.852145, 0, 4.8551025, 0, 4.852145, 0, 0.16944064, -44.12176, 1.3509157, -0.87297934)
+
+[node name="Spruce9" parent="." unique_id=1772276692 instance=ExtResource("Spruce")]
+transform = Transform3D(-7.664784, 0, -0.1337893, 0, 7.6659517, 0, 0.1337893, 0, -7.664784, 54.802826, 2.4803932, -14.195728)
+
+[node name="Spruce10" parent="." unique_id=200723915 instance=ExtResource("Spruce")]
+transform = Transform3D(5.8510876, 0, 1.3508301, 0, 6.0049953, 0, -1.3508301, 0, 5.8510876, 57.182953, 1.8129747, -17.882143)
+
+[node name="Spruce11" parent="." unique_id=756731980 instance=ExtResource("Spruce")]
+transform = Transform3D(3.8884017, 0, 1.2634183, 0, 4.0885077, 0, -1.2634183, 0, 3.8884017, 52.131084, 1.0428764, -18.930918)
+
+[node name="Spruce12" parent="." unique_id=98766383 instance=ExtResource("Spruce")]
+transform = Transform3D(7.0031953, 0, 3.1180234, 0, 7.6659517, 0, -3.1180234, 0, 7.0031953, -6.742024, 2.4803932, -47.896873)
+
+[node name="Spruce13" parent="." unique_id=1748881028 instance=ExtResource("Spruce")]
+transform = Transform3D(3.914973, 0, -3.2850525, 0, 5.1106343, 0, 3.2850525, 0, 3.914973, -9.986401, 1.4535955, -50.815285)
+
+[node name="Birch1" parent="." unique_id=1492647674 instance=ExtResource("Birch")]
+transform = Transform3D(-0.08263989, 0, 0.94457823, 0, 0.9481864, 0, -0.94457823, 0, -0.08263989, 25.239618, -0.53170425, 41.041794)
+
+[node name="Birch2" parent="." unique_id=763099711 instance=ExtResource("Birch")]
+transform = Transform3D(-0.06714491, 0, -0.7674698, 0, 0.7704014, 0, 0.7674698, 0, -0.06714491, 26.414164, -0.5445097, 42.13275)
+
+[node name="Birch3" parent="." unique_id=756485693 instance=ExtResource("Birch")]
+transform = Transform3D(0.11546678, 0, -0.8215889, 0, 0.8296631, 0, 0.8215889, 0, 0.11546678, -24.211292, -0.54024124, 46.974453)
+
+[node name="Birch4" parent="." unique_id=589560053 instance=ExtResource("Birch")]
+transform = Transform3D(0.46800408, 0, -0.7788896, 0, 0.9086786, 0, 0.7788896, 0, 0.46800408, -39.223953, -0.5345499, 7.0646677)
+
+[node name="Birch5" parent="." unique_id=1907800836 instance=ExtResource("Birch")]
+transform = Transform3D(-0.32559714, 0, -0.80588114, 0, 0.86917084, 0, 0.80588114, 0, -0.32559714, 46.821682, -0.5373956, -23.133854)
+
+[node name="Boulder1" parent="." unique_id=130974055 instance=ExtResource("Boulder")]
+transform = Transform3D(-2.64009, 0, 0.857817, 0, 2.77595, 0, -0.857817, 0, -2.64009, 2.13647, 1.05858, 42.1749)
+
+[node name="Boulder2" parent="." unique_id=1520108429 instance=ExtResource("Boulder")]
+transform = Transform3D(1.18377, 0, 1.36178, 0, 1.80437, 0, -1.36178, 0, 1.18377, 4.99179, 0.323375, 42.3029)
+
+[node name="Boulder3" parent="." unique_id=1195972739 instance=ExtResource("Boulder")]
+transform = Transform3D(1.36949, 0, 0.498452, 0, 1.45738, 0, -0.498452, 0, 1.36949, 3.05783, -0.197197, 40.7336)
+
+[node name="Boulder4" parent="." unique_id=548299442 instance=ExtResource("Boulder")]
+transform = Transform3D(0.66929394, 0, 1.3722559, 0, 1.5267746, 0, -1.3722559, 0, 0.66929394, 51.013638, -0.390683, -17.922287)
+
+[node name="SnowRidge" type="CSGMesh3D" parent="." unique_id=820742805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.6, 42)
+use_collision = true
+mesh = ExtResource("ridge")
+material = SubResource("Snow")
+
+[node name="WallDrift" type="CSGMesh3D" parent="." unique_id=1041735983]
+transform = Transform3D(0.29, 0, 0, 0, 0.21, 0, 0, 0, 0.23, 15.5, -0.6, 30.12)
+use_collision = true
+mesh = ExtResource("ridge")
+material = SubResource("Snow")
+
+[node name="WagonTracks" type="MeshInstance3D" parent="." unique_id=472294109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.585, 0)
+material_override = SubResource("PackedSnow")
+cast_shadow = 0
+mesh = ExtResource("tracks")
+
+[node name="BirchHollow" type="Node3D" parent="." unique_id=1566728227]
+transform = Transform3D(0.88294756, 0, -0.46947157, 0, 1, 0, 0.46947157, 0, 0.88294756, 32, -0.6, 38)
+
+[node name="Snow" type="CSGMesh3D" parent="BirchHollow" unique_id=1264446937]
+transform = Transform3D(0.64, 0, 0, 0, 0.48, 0, 0, 0, 0.72, 0, 0, 0)
+use_collision = true
+mesh = ExtResource("ridge")
+material = SubResource("Snow")
+
+[node name="Birch1" parent="BirchHollow" unique_id=803724410 instance=ExtResource("Birch")]
+transform = Transform3D(0.6382172, 0, 0.4986299, 0, 0.8099092, 0, -0.4986299, 0, 0.6382172, -4.398465, 0.5949759, -1.024342)
+
+[node name="Birch2" parent="BirchHollow" unique_id=1826635290 instance=ExtResource("Birch")]
+transform = Transform3D(-1.04122, 0, 0.1094367, 0, 1.046956, 0, -0.1094367, 0, -1.04122, -2.464218, 0.9094099, 0.6101923)
+
+[node name="Boulder3" parent="BirchHollow" unique_id=1705166298 instance=ExtResource("Boulder")]
+transform = Transform3D(0.335782, 0, 1.346748, 0, 1.387977, 0, -1.346748, 0, 0.335782, 3.866814, 0.1501282, -0.8902298)
+
+[node name="WestRockShelf" type="Node3D" parent="." unique_id=1123764946]
+transform = Transform3D(0.37460664, 0, 0.92718387, 0, 1, 0, -0.92718387, 0, 0.37460664, -36, -0.6, 22)
+
+[node name="Snow" type="CSGMesh3D" parent="WestRockShelf" unique_id=2005997249]
+transform = Transform3D(0.93, 0, 0, 0, 0.89, 0, 0, 0, 0.83, 0, 0, 0)
+use_collision = true
+mesh = ExtResource("ridge")
+material = SubResource("Snow")
+
+[node name="Boulder1" parent="WestRockShelf" unique_id=1898652981 instance=ExtResource("Boulder")]
+transform = Transform3D(0.2782314, 0, 3.180199, 0, 3.192347, 0, -3.180199, 0, 0.2782314, 0.08484935, 1.688143, -0.7349976)
+
+[node name="Boulder2" parent="WestRockShelf" unique_id=1291408442 instance=ExtResource("Boulder")]
+transform = Transform3D(2.012695, 0, 0.9385351, 0, 2.220763, 0, -0.9385351, 0, 2.012695, 2.734276, 0.2819611, -1.57955)
+
+[node name="Boulder3" parent="WestRockShelf" unique_id=874010199 instance=ExtResource("Boulder")]
+transform = Transform3D(-1.294778, 0, 0.8090673, 0, 1.526775, 0, -0.8090673, 0, -1.294778, -3.641287, 1.555437, -1.565024)
+
+[node name="Spruce4" parent="WestRockShelf" unique_id=1776840082 instance=ExtResource("Spruce")]
+transform = Transform3D(5.923792, 0, 1.587275, 0, 6.132761, 0, -1.587275, 0, 5.923792, 5.770934, 3.07545, 3.492842)
+
+[node name="BackTreeLine" type="Node3D" parent="." unique_id=375016457]
+transform = Transform3D(0.98162717, 0, 0.190809, 0, 1, 0, -0.190809, 0, 0.98162717, 28, -0.6, -44)
+
+[node name="Snow" type="CSGMesh3D" parent="BackTreeLine" unique_id=1976934129]
+transform = Transform3D(1.12, 0, 0, 0, 0.66, 0, 0, 0, 0.8, 0, 0, 0)
+use_collision = true
+mesh = ExtResource("ridge")
+material = SubResource("Snow")
+
+[node name="Spruce1" parent="BackTreeLine" unique_id=87706486 instance=ExtResource("Spruce")]
+transform = Transform3D(3.964296, 0, 7.151778, 0, 8.177015, 0, -7.151778, 0, 3.964296, -7.554035, 4.106253, 0.6117558)
+
+[node name="Spruce2" parent="BackTreeLine" unique_id=116378318 instance=ExtResource("Spruce")]
+transform = Transform3D(-3.531431, 0, 4.208596, 0, 5.493932, 0, -4.208596, 0, -3.531431, -4.459916, 2.629805, 1.808292)
+
+[node name="Spruce3" parent="BackTreeLine" unique_id=915952828 instance=ExtResource("Spruce")]
+transform = Transform3D(-6.204581, 0, 3.299034, 0, 7.027122, 0, -3.299034, 0, -6.204581, 6.648903, 4.452694, 0.9099885)
+
+[node name="Birch4" parent="BackTreeLine" unique_id=70243325 instance=ExtResource("Birch")]
+transform = Transform3D(0.6500798, 0, 0.3753238, 0, 0.7506475, 0, -0.3753238, 0, 0.6500798, 10.13018, 0.7013175, 1.91394)
+
+[node name="PorchSnowbank" type="Node3D" parent="." unique_id=249857441]
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 4.7, -0.6, 30.25)
+
+[node name="Snow" type="CSGMesh3D" parent="PorchSnowbank" unique_id=2140237625]
+transform = Transform3D(0.16, 0, 0, 0, 0.13, 0, 0, 0, 0.23, 0, 0, 0)
+use_collision = true
+mesh = ExtResource("ridge")
+material = SubResource("Snow")
