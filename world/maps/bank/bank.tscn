@@ -49,13 +49,19 @@ albedo_color = Color(0.9529412, 0.96862745, 0, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_l6v6b"]
 size = Vector3(2.5449219, 1, 1.7860107)
 
-[node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers", "_npc_spawn_markers", "_route_1")]
+[node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers", "_npc_spawn_markers", "_route_1", "_ram_spawn_markers", "_graphics_card_spawn_markers", "_pearl_necklace_spawn_markers", "_gold_bar_spawn_markers", "_gem_spawn_markers", "_crown_spawn_markers")]
 script = ExtResource("1_i5hdh")
 _player_spawn_markers = [NodePath("PlayerSpawnMarker/Marker3D"), NodePath("PlayerSpawnMarker/Marker3D2"), NodePath("PlayerSpawnMarker/Marker3D3"), NodePath("PlayerSpawnMarker/Marker3D4")]
 _fish_spawn_markers = [NodePath("FishSpawn1"), NodePath("FishSpawn2")]
 _money_spawn_markers = [NodePath("MoneySpawn1"), NodePath("MoneySpawn2")]
 _npc_spawn_markers = [NodePath("NPCSpawnMarker/NPCSpawn1")]
 _route_1 = [NodePath("PatrolRoutes/Route1/Security"), NodePath("PatrolRoutes/Route1/Office"), NodePath("PatrolRoutes/Route1/Safe"), NodePath("PatrolRoutes/Route1/Entrance")]
+_ram_spawn_markers = [NodePath("ValuableSpawns/Ram")]
+_graphics_card_spawn_markers = [NodePath("ValuableSpawns/GraphicsCard")]
+_pearl_necklace_spawn_markers = [NodePath("ValuableSpawns/PearlNecklace")]
+_gold_bar_spawn_markers = [NodePath("ValuableSpawns/GoldBar")]
+_gem_spawn_markers = [NodePath("ValuableSpawns/Gem")]
+_crown_spawn_markers = [NodePath("ValuableSpawns/Crown")]
 
 [node name="MapReplicator" type="FusionSharedReplicator" parent="." unique_id=1859141942]
 owner_mode = 3
@@ -131,6 +137,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, 34.5)
 
 [node name="Marker3D4" type="Marker3D" parent="PlayerSpawnMarker" unique_id=850701734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.5, 34.5)
+
+[node name="ValuableSpawns" type="Node3D" parent="."]
+
+[node name="Ram" type="Marker3D" parent="ValuableSpawns"]
+position = Vector3(2.65, 0.65, -15.3)
+
+[node name="GraphicsCard" type="Marker3D" parent="ValuableSpawns"]
+position = Vector3(3.35, 0.68, -15.3)
+
+[node name="PearlNecklace" type="Marker3D" parent="ValuableSpawns"]
+position = Vector3(-20.9, 0.75, 5.8)
+
+[node name="GoldBar" type="Marker3D" parent="ValuableSpawns"]
+position = Vector3(9.5, -0.22, -23.6)
+
+[node name="Gem" type="Marker3D" parent="ValuableSpawns"]
+position = Vector3(9.5, -0.22, -30.6)
+
+[node name="Crown" type="Marker3D" parent="ValuableSpawns"]
+position = Vector3(-20.9, 0.76, 3.65)
 
 [node name="MoneySpawn1" type="Marker3D" parent="." unique_id=1730951922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.418068, 0.118263066, -27.12873)

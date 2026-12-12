@@ -1,6 +1,12 @@
 extends Map
 
 @export var quota : int = 800
+@export var _ram_spawn_markers: Array[Marker3D]
+@export var _graphics_card_spawn_markers: Array[Marker3D]
+@export var _pearl_necklace_spawn_markers: Array[Marker3D]
+@export var _gold_bar_spawn_markers: Array[Marker3D]
+@export var _gem_spawn_markers: Array[Marker3D]
+@export var _crown_spawn_markers: Array[Marker3D]
 
 @onready var _round_timer : Timer = %RoundTimer
 @onready var _replicator : FusionSharedReplicator = %MapReplicator
@@ -30,6 +36,7 @@ func _ready() -> void:
 	super._ready()
 	
 	if Fusion.is_master_client():
+		_spawn_valuables()
 		GlobalEvents.player_names_received.connect(_on_player_names_received)
 	
 	GlobalEvents.request_player_names()
@@ -44,6 +51,14 @@ func _ready() -> void:
 		_round_timer.timeout.connect(_on_round_end)
 		seconds_left = round_time
 		_round_timer.start(round_time)
+
+func _spawn_valuables() -> void:
+	_spawn_entity(Entity.ID.RAM, _ram_spawn_markers)
+	_spawn_entity(Entity.ID.GRAPHICS_CARD, _graphics_card_spawn_markers)
+	_spawn_entity(Entity.ID.PEARL_NECKLACE, _pearl_necklace_spawn_markers)
+	_spawn_entity(Entity.ID.GOLD_BAR, _gold_bar_spawn_markers)
+	_spawn_entity(Entity.ID.GEM, _gem_spawn_markers)
+	_spawn_entity(Entity.ID.CROWN, _crown_spawn_markers)
 
 func _process(_delta: float) -> void:
 	if Fusion.is_master_client():
