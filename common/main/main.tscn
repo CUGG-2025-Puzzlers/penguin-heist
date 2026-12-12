@@ -11,6 +11,15 @@
 [ext_resource type="PackedScene" uid="uid://nl3qrs3f2xix" path="res://world/entities/items/money/cash.tscn" id="6_wiimp"]
 [ext_resource type="PackedScene" uid="uid://bvo1yrsb2yl2i" path="res://world/npcs/npc.tscn" id="10_06hnu"]
 [ext_resource type="AudioStream" uid="uid://0lq0atpcbt36" path="res://audio/Penguin_heist_theme.wav" id="11_4l7q7"]
+[ext_resource type="PackedScene" uid="uid://uapxe6fbyhq2" path="res://world/cosmetics/scenes/cone.tscn" id="headwear_cone"]
+[ext_resource type="PackedScene" uid="uid://cnokt06vc2lxw" path="res://world/cosmetics/scenes/cowboy_hat.tscn" id="headwear_cowboy_hat"]
+[ext_resource type="PackedScene" uid="uid://byns05puv366c" path="res://world/cosmetics/scenes/pirate_hat.tscn" id="headwear_pirate_hat"]
+[ext_resource type="PackedScene" uid="uid://bwxmwm1h3gbr" path="res://world/cosmetics/scenes/pixel_sunglasses.tscn" id="headwear_pixel_sunglasses"]
+[ext_resource type="PackedScene" uid="uid://c2bj7lcn1p7fj" path="res://world/cosmetics/scenes/propeller_hat.tscn" id="headwear_propeller_hat"]
+[ext_resource type="PackedScene" uid="uid://bik4bxaybyfyi" path="res://world/cosmetics/scenes/santa_hat.tscn" id="headwear_santa_hat"]
+[ext_resource type="PackedScene" uid="uid://i6jhv6mcebkm" path="res://world/cosmetics/scenes/security_hat.tscn" id="headwear_security_hat"]
+[ext_resource type="PackedScene" uid="uid://blmbd54l1w8st" path="res://world/cosmetics/scenes/top_hat.tscn" id="headwear_top_hat"]
+[ext_resource type="PackedScene" uid="uid://p5ngm16sqs4b" path="res://world/cosmetics/scenes/wizard_hat.tscn" id="headwear_wizard_hat"]
 
 [sub_resource type="Environment" id="Environment_4eugw"]
 background_mode = 1
@@ -39,7 +48,7 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="EntitySpawner" type="FusionSpawner" parent="World/EntityRoot" unique_id=1770662900]
-spawnable_scenes = Array[PackedScene]([ExtResource("2_gpk2e"), ExtResource("6_wiimp"), ExtResource("2_es36h"), ExtResource("3_4eugw")])
+spawnable_scenes = Array[PackedScene]([ExtResource("2_gpk2e"), ExtResource("6_wiimp"), ExtResource("2_es36h"), ExtResource("3_4eugw"), ExtResource("headwear_cone"), ExtResource("headwear_cowboy_hat"), ExtResource("headwear_pirate_hat"), ExtResource("headwear_pixel_sunglasses"), ExtResource("headwear_propeller_hat"), ExtResource("headwear_santa_hat"), ExtResource("headwear_security_hat"), ExtResource("headwear_top_hat"), ExtResource("headwear_wizard_hat")])
 unique_name_in_owner = true
 
 [node name="PlayersRoot" type="Node3D" parent="World" unique_id=2091947652]

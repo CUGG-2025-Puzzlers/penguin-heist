@@ -8,6 +8,15 @@ enum ID {
 	FISH,
 	JELLY,
 	SQUID,
+	CONE,
+	COWBOY_HAT,
+	PIRATE_HAT,
+	PIXEL_SUNGLASSES,
+	PROPELLER_HAT,
+	SANTA_HAT,
+	SECURITY_HAT,
+	TOP_HAT,
+	WIZARD_HAT,
 }
 
 @onready var _replicator: FusionSharedReplicator = %Replicator

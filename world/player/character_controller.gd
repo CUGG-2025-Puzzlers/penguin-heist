@@ -55,6 +55,9 @@ var _ragdoll : RigidBody3D
 		if is_node_ready():
 			_switch_visible_body()
 
+@onready var _headwear_socket: Marker3D = %HeadwearSocket
+var equipped_headwear: Headwear
+
 var current_interactable = null
 var held_item = null
 var can_throw : bool = true
@@ -358,23 +361,29 @@ func _on_item_use_timer_timeout() -> void:
 	can_throw = true
 
 func activate() -> void:
+	var hit := _raycast.get_collider()
+
+	if hit is Headwear:
+		_hide_current_prompt()
+		hit.interact(_headwear_socket, self)
+		return
+
 	if held_item:
 		held_item.drop()
 		held_item = null
 		return
 
-	if not _raycast.is_colliding():
-		return
-
-	var hit = _raycast.get_collider()
-	if hit == null:
-		return
-
-	if hit and (hit is InteractableEntity or hit is InteractableObject):
+	if hit is InteractableEntity or hit is InteractableObject:
 		_hide_current_prompt()
 		hit.interact(_hand, self)
 
 func pick_up(item: RigidBody3D) -> void:
+	if item is Headwear:
+		if is_instance_valid(equipped_headwear) and equipped_headwear != item:
+			equipped_headwear.drop()
+		equipped_headwear = item
+		return
+
 	if held_item:
 		held_item.drop()
 	
@@ -421,12 +430,20 @@ func _switch_visible_body():
 	_ragdoll.collision_layer = ragdoll_visible
 	_ragdoll.collision_mask = ragdoll_visible
 	_ragdoll.visible = ragdoll_visible
+
+	if is_instance_valid(equipped_headwear):
+		equipped_headwear.hand = get_headwear_socket()
 	
 	if Fusion.is_connected_to_photon() and _replicator.has_authority():
 		if !ragdoll_visible:
 			_player_camera.make_current()
 		if ragdoll_visible:
 			_ragdoll.camera.make_current()
+
+func get_headwear_socket() -> Marker3D:
+	if ragdoll_visible and is_instance_valid(_ragdoll):
+		return _ragdoll.get_node_or_null("%HeadwearSocket") as Marker3D
+	return _headwear_socket
 
 func recover():
 	state = State.RECOVERING

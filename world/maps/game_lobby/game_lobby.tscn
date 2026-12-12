@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dgjirdpi6fp3n"]
 
 [ext_resource type="Script" uid="uid://daah20efxvuqr" path="res://world/maps/game_lobby/game_lobby.gd" id="1_6ja5x"]
+[ext_resource type="PackedScene" uid="uid://dhhdklc3vtyh" path="res://world/items/snowpile/snowpile.tscn" id="2_snowpile"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_cc37w"]
 size = Vector2(5, 10)
@@ -121,3 +122,10 @@ transform = Transform3D(0.33309853, 0.32072234, 0.88666934, 0, -0.9403721, 0.340
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=14376802]
 transform = Transform3D(-0.22075135, -0.33175611, -0.9171732, 0, -0.9403721, 0.34014747, -0.9753301, 0.075088024, 0.20758843, 0, 0, 0)
+
+[node name="HeadwearSpawn" type="Marker3D" parent="." unique_id=1328109398]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.8, -2.5)
+
+[node name="Snowpile" parent="." unique_id=2089416475 instance=ExtResource("2_snowpile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, 2.6)
