@@ -2,15 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://080l1t08cap3" path="res://world/props/alarm/alarm.tscn" id="1_alarm"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8s5ki"]
-albedo_color = Color(0.5632026, 0.5977858, 0.5520428, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tile1"]
 albedo_color = Color(0.86, 0.83, 0.76, 1)
 roughness = 0.35
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ceil1"]
 albedo_color = Color(0.95, 0.95, 0.95, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8s5ki"]
+albedo_color = Color(0.5632026, 0.5977858, 0.5520428, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4phhg"]
 
@@ -20,23 +20,17 @@ albedo_color = Color(0.4, 0.24, 0.12, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wdtop"]
 albedo_color = Color(0.22, 0.13, 0.07, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sontw"]
-albedo_color = Color(0.2, 0.3, 0.5, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chair"]
-albedo_color = Color(0.12, 0.12, 0.14, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_snow1"]
-albedo_color = Color(0.94, 0.97, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq8a6"]
-albedo_color = Color(0.22, 0.23, 0.26, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_scrn1"]
 albedo_color = Color(0.05, 0.1, 0.15, 1)
 emission_enabled = true
 emission = Color(0.35, 0.65, 1, 1)
 emission_energy_multiplier = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chair"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sontw"]
+albedo_color = Color(0.2, 0.3, 0.5, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mat01"]
 albedo_color = Color(0.45, 0.1, 0.1, 1)
@@ -47,6 +41,9 @@ albedo_color = Color(0.6, 0.32, 0.22, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plant"]
 albedo_color = Color(0.15, 0.5, 0.2, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq8a6"]
+albedo_color = Color(0.22, 0.23, 0.26, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l6v6b"]
 
 [node name="Entrance" type="Node3D" unique_id=510669196]
@@ -55,8 +52,8 @@ albedo_color = Color(0.15, 0.5, 0.2, 1)
 use_collision = true
 
 [node name="Floor" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1823755738]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.113873, -0.9984302, 24.66561)
-size = Vector3(18.07129, 1, 21.53122)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.113873, -0.9984302, 21.95)
+size = Vector3(18.07129, 1, 16.1)
 material = SubResource("StandardMaterial3D_tile1")
 
 [node name="Ceiling" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1340511562]
@@ -174,11 +171,6 @@ material = SubResource("StandardMaterial3D_plant")
 transform = Transform3D(0.7158817, -0.54455817, 0.4370009, 0.58844674, 0.13366601, -0.7974109, 0.37582442, 0.82800394, 0.41613263, -0.054361343, 0.6961419, -0.020263672)
 size = Vector3(0.7, 0.8, 0.7)
 material = SubResource("StandardMaterial3D_plant")
-
-[node name="Snow Pile" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1182219038]
-transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 5.005892, -0.2707517, 32.68432)
-size = Vector3(1.8000001, 0.4584961, 2.0558472)
-material = SubResource("StandardMaterial3D_snow1")
 
 [node name="ATM1" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1359797714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3999996, 0.8000001, 19.8)
