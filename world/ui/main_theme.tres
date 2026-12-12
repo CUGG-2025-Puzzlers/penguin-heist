@@ -1,0 +1,21 @@
+[gd_resource type="Theme" format=3 uid="uid://drlatahs0afl1"]
+
+[ext_resource type="StyleBox" uid="uid://bor70ugxk3stq" path="res://world/ui/flat_icy_normal.tres" id="1_njqto"]
+[ext_resource type="StyleBox" uid="uid://dpet54xw0wdfg" path="res://world/ui/flat_icy_focus.tres" id="2_qpkve"]
+[ext_resource type="StyleBox" uid="uid://c7wapqlgtobyk" path="res://world/ui/flat_icy_background.tres" id="3_cb888"]
+
+[resource]
+Button/colors/font_color = Color(0.14117648, 0.24313726, 0.49019608, 1)
+Button/styles/normal = ExtResource("1_njqto")
+ErrorLabel/base_type = &"Label"
+ErrorLabel/colors/font_color = Color(0.6509804, 0.19607843, 0.19607843, 1)
+Label/colors/font_color = Color(0.14117648, 0.24313726, 0.49019608, 1)
+LineEdit/colors/caret_color = Color(0.14117648, 0.24313726, 0.49019608, 1)
+LineEdit/colors/font_color = Color(0.14117648, 0.24313726, 0.49019608, 1)
+LineEdit/styles/focus = ExtResource("2_qpkve")
+LineEdit/styles/normal = ExtResource("1_njqto")
+MarginContainer/constants/margin_bottom = 10
+MarginContainer/constants/margin_left = 10
+MarginContainer/constants/margin_right = 10
+MarginContainer/constants/margin_top = 10
+Panel/styles/panel = ExtResource("3_cb888")
