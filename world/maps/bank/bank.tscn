@@ -19,6 +19,7 @@
 [ext_resource type="ArrayOccluder3D" uid="uid://dq3urvp01gud" path="res://world/maps/bank/bank.occ" id="18_1iru3"]
 [ext_resource type="PackedScene" uid="uid://w42pqcv6swqp" path="res://world/maps/bank/exterior/winter_exterior.tscn" id="winter_exterior"]
 [ext_resource type="PackedScene" uid="uid://buur3td2lt77f" path="res://world/props/lasers/laser.tscn" id="16_laser"]
+[ext_resource type="PackedScene" path="res://world/props/security_camera/security_camera.tscn" id="17_cam"]
 [ext_resource type="PackedScene" path="res://world/huds/lockdown_hud/lockdown_hud.tscn" id="18_lockdown_hud"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
@@ -361,4 +362,13 @@ transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 10.5, 0.8, -3.6)
 length = 2.55
 blink_on_time = 3.0
 blink_off_time = 1.5
+
+[node name="SafeHallwayCamera" parent="." unique_id=120295879 instance=ExtResource("17_cam")]
+transform = Transform3D(-0.9690779, 0, -0.2468382, 0, 1, 0, 0.2468382, 0, -0.9690779, 7.3, 2.15, -18.8)
+view_range = 12.0
+view_angle = 15.0
+tilt = 12.0
+sweep_angle = 40.0
+sweep_time = 3.0
+
 [node name="LockdownHUD" parent="." unique_id=930284717 instance=ExtResource("18_lockdown_hud")]

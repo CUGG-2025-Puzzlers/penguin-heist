@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://080l1t08cap3" path="res://world/props/alarm/alarm.tscn" id="1_alarm"]
 [ext_resource type="PackedScene" uid="uid://fevqerecs00l" path="res://world/maps/rooms/restricted_area.tscn" id="1_brg26"]
+[ext_resource type="PackedScene" path="res://world/props/security_camera/security_camera.tscn" id="2_cam"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8wopt"]
 size = Vector3(9.1, 4.6, 7.1)
@@ -269,5 +270,14 @@ shape = SubResource("ConcavePolygonShape3D_brg26")
 
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1826819286]
 mesh = SubResource("ArrayMesh_8wopt")
+
+[node name="SecurityCamera" parent="." unique_id=1472518828 instance=ExtResource("2_cam")]
+transform = Transform3D(-0.7861829, 0, 0.6180339, 0, 1, 0, -0.6180339, 0, -0.7861829, 14.7, 2.15, 20.3)
+view_range = 8
+view_angle = 22
+tilt = 25
+sweep_angle = 60
+sweep_time = 4
+sweep_pause = 1
 
 [editable path="RestrictedArea1"]

@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://080l1t08cap3" path="res://world/props/alarm/alarm.tscn" id="1_ifmag"]
 
+[ext_resource type="PackedScene" path="res://world/props/security_camera/security_camera.tscn" id="2_cam"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_carpt"]
 albedo_color = Color(0.2492381, 0.24556175, 0.022545744, 1)
 
@@ -218,15 +220,6 @@ transform = Transform3D(-0.244158, -0.79681176, -0.55270153, 0.63991094, 0.29585
 size = Vector3(0.777, 0.8, 0.4)
 material = SubResource("StandardMaterial3D_plant")
 
-[node name="CCTV" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1264087953]
-transform = Transform3D(0.76604444, -0.4131759, 0.49240384, 0, 0.76604444, 0.6427876, -0.6427876, -0.4924039, 0.5868241, 15.6, 2.2, 25.6)
-size = Vector3(0.3, 0.3, 0.5)
-material = SubResource("StandardMaterial3D_cctv2")
-
-[node name="Lens" type="CSGBox3D" parent="CSGCombiner3D/CCTV" unique_id=527266532]
-transform = Transform3D(1.0000012, 2.0861626e-07, 2.9802322e-08, -5.066395e-07, 1.0000002, -2.9802322e-08, 2.9802322e-08, 0, 1, 0, 0, 0)
-size = Vector3(0.1, 0.1, 0.6)
-
 [node name="RoomLights" type="Node3D" parent="." unique_id=1739520486]
 
 [node name="CeilingFront" type="OmniLight3D" parent="RoomLights" unique_id=953614270]
@@ -255,3 +248,12 @@ shape = SubResource("ConcavePolygonShape3D_ifmag")
 
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=2090610172]
 mesh = SubResource("ArrayMesh_xgbp0")
+
+[node name="SecurityCamera" parent="." unique_id=1013412720 instance=ExtResource("2_cam")]
+transform = Transform3D(0.6160822, 0, 0.7876828, 0, 1, 0, -0.7876828, 0, 0.6160822, 15.6, 2.15, 25.6)
+view_range = 9
+view_angle = 22
+tilt = 25
+sweep_angle = 70
+sweep_time = 4
+sweep_pause = 1

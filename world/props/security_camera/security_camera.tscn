@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/props/security_camera/security_camera.gd" id="1_cam"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.25, 0.26, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lens"]
+albedo_color = Color(0.03, 0.03, 0.04, 1)
+roughness = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_led"]
+albedo_color = Color(0.5, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.1, 0.05, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_mount"]
+material = SubResource("StandardMaterial3D_body")
+size = Vector3(0.08, 0.2, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+material = SubResource("StandardMaterial3D_body")
+size = Vector3(0.22, 0.22, 0.45)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lens"]
+material = SubResource("StandardMaterial3D_lens")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.04
+
+[sub_resource type="SphereMesh" id="SphereMesh_led"]
+material = SubResource("StandardMaterial3D_led")
+radius = 0.025
+height = 0.05
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vision"]
+radius = 10.0
+
+[node name="SecurityCamera" type="Node3D" unique_id=1402938571]
+script = ExtResource("1_cam")
+
+[node name="Mount" type="MeshInstance3D" parent="." unique_id=820394715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_mount")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=1739204856]
+
+[node name="Head" type="Node3D" parent="Pivot" unique_id=503928174]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 0, 0)
+
+[node name="Body" type="MeshInstance3D" parent="Pivot/Head" unique_id=1928374105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_body")
+
+[node name="Lens" type="MeshInstance3D" parent="Pivot/Head" unique_id=674820193]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.39)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_lens")
+
+[node name="LED" type="MeshInstance3D" parent="Pivot/Head" unique_id=1293847560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.08, -0.38)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_led")
+
+[node name="Eye" type="Marker3D" parent="Pivot/Head" unique_id=385920174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
+
+[node name="VisionLight" type="SpotLight3D" parent="Pivot/Head" unique_id=1610293847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.42)
+light_color = Color(1, 0.05, 0.02, 1)
+light_energy = 8.0
+shadow_enabled = true
+spot_range = 10.0
+spot_attenuation = 0.5
+spot_angle = 20.0
+spot_angle_attenuation = 0.5
+
+[node name="VisionArea" type="Area3D" parent="." unique_id=947201836]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisionArea" unique_id=1820394716]
+shape = SubResource("SphereShape3D_vision")

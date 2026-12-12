@@ -1,6 +1,9 @@
 extends Map
 
 @export var quota : int = 800
+## seconds to turn cameras back on before lockdown
+@export var security_off_time : float = 15.0
+
 @export_group("Lockdown")
 ## out of 100
 @export var threat_per_alarm : float = 50.0
@@ -18,6 +21,8 @@ extends Map
 
 var round_time : int
 var player_names: Dictionary
+
+var _security_timer : Timer
 
 # host only, everyone else gets these from _receive_threat
 var _threat : float = 0.0
@@ -57,6 +62,13 @@ func _ready() -> void:
 	GlobalEvents.player_imprisoned.connect(_on_player_imprisoned)
 	
 	cur_cash = 0
+
+	GlobalEvents.security_toggle_requested.connect(_on_security_toggle_requested)
+	_security_timer = Timer.new()
+	_security_timer.one_shot = true
+	_security_timer.timeout.connect(_on_security_timer_timeout)
+	add_child(_security_timer)
+
 	GlobalEvents.alarm_triggered.connect(_on_alarm_triggered)
 	
 	if Fusion.is_master_client():
@@ -108,6 +120,46 @@ func _on_escape_requested(player: PlayerController) -> void:
 			player_id
 		)
 
+#region Security Panel
+
+## send to host
+func _on_security_toggle_requested() -> void:
+	if _replicator.has_authority():
+		_toggle_security()
+	else:
+		Fusion.rpc_to_player(_replicator.get_owner_id(), _request_security_toggle)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_security_toggle() -> void:
+	if not _replicator.has_authority():
+		return
+
+	_toggle_security()
+
+## host only
+func _toggle_security() -> void:
+	if _security_timer.is_stopped():
+		_security_timer.start(security_off_time)
+		Fusion.rpc(_receive_security_off, security_off_time)
+	else:
+		_security_timer.stop()
+		Fusion.rpc(_receive_security_on)
+
+## too slow, lockdown
+func _on_security_timer_timeout() -> void:
+	Fusion.rpc(_receive_security_on)
+	_start_lockdown()
+
+## runs on everyone
+@rpc("authority", "call_local", "reliable")
+func _receive_security_off(duration: float) -> void:
+	GlobalEvents.disable_security(duration)
+
+@rpc("authority", "call_local", "reliable")
+func _receive_security_on() -> void:
+	GlobalEvents.restore_security()
+
+#endregion
 #region Threat & Lockdown
 
 ## send to host, it owns the threat

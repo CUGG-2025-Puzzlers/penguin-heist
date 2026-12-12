@@ -53,7 +53,7 @@ func request_entity_despawn(entity: Entity) -> void:
 
 #endregion
 
-#region Alarm trigger
+#region Security
 
 signal alarm_triggered()
 
@@ -61,6 +61,25 @@ signal alarm_triggered()
 func trigger_alarm() -> void:
 	print("Alarm triggered successfully")
 	alarm_triggered.emit()
+
+signal security_toggle_requested()
+signal security_disabled(duration: float)
+signal security_restored()
+
+## E pressed on the security panel
+func request_security_toggle() -> void:
+	print("Requesting to toggle security")
+	security_toggle_requested.emit()
+
+## cameras off for some seconds
+func disable_security(duration: float) -> void:
+	print("Security disabled for %s seconds" % duration)
+	security_disabled.emit(duration)
+
+## cameras back on
+func restore_security() -> void:
+	print("Security restored")
+	security_restored.emit()
 
 signal threat_updated(threat: float, lockdown: Lockdown.State, seconds_to_lockdown: float)
 
