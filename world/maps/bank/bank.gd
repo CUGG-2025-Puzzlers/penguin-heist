@@ -29,6 +29,10 @@ var imprisoned_players: Dictionary = {}
 func _ready() -> void:
 	super._ready()
 	
+	for child in %NavigationRegion3D.get_children(true):
+		if child is CSGCombiner3D:
+			child.queue_free()
+	
 	if Fusion.is_master_client():
 		GlobalEvents.player_names_received.connect(_on_player_names_received)
 	
