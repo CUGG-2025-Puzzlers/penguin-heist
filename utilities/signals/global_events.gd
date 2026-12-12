@@ -122,6 +122,16 @@ func provide_player_names(players: Dictionary) -> void:
 
 #endregion
 
+#region NPC Events
+
+signal npc_spawn_requested(pos: Vector3, route: Array[Marker3D])
+
+func request_npc_spawn(pos: Vector3, route: Array[Marker3D]) -> void:
+	print("Requesting to spawn npc")
+	npc_spawn_requested.emit(pos, route)
+
+#endregion
+
 #region HUD Show/Hide
 
 signal add_hud_requested(hud_id: HUD.ID)
@@ -177,5 +187,10 @@ signal escape_requested(player: PlayerController)
 
 func request_escape(player: PlayerController) -> void:
 	escape_requested.emit(player)
+
+signal player_imprisoned(player_id: int)
+
+func notify_player_imprisoned(player_id: int) -> void:
+	player_imprisoned.emit(player_id)
 
 #endregion

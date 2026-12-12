@@ -42,6 +42,9 @@ var freeflying : bool = false
 @onready var _replicator : FusionSharedReplicator = %CharacterReplicator
 @onready var _ragdoll_spawner : FusionSpawner = %RagdollSpawner
 
+var _pin_joint : PinJoint3D
+var _drag_marker : Marker3D
+
 var _ragdoll : RigidBody3D
 @export var ragdoll_visible : bool = false:
 	set(is_visible):
@@ -49,11 +52,11 @@ var _ragdoll : RigidBody3D
 		if is_node_ready():
 			_switch_visible_body()
 
-
 var current_interactable = null
 var held_item = null
 var can_throw : bool = true
-var slapping  : bool = false
+var in_restricted_area  : bool = false
+
 var state : int = State.STANDING
 var canThrow = true
 
@@ -68,10 +71,12 @@ var held_fish = null
 enum State {
 	STANDING,
 	KNOCKED,
-	RECOVERING
+	RECOVERING,
+	CAPTURED
 }
 
 var display_name : String
+var is_imprisoned: bool = false
 
 #region Node Overrides
 
@@ -102,7 +107,7 @@ func _physics_process(delta: float) -> void:
 	if Fusion.is_connected_to_photon() and not _replicator.has_authority():
 		return
 	
-	if state == State.RECOVERING or state == State.KNOCKED:
+	if state != State.STANDING:
 		return
 	
 	# If freeflying, handle freefly and nothing else
@@ -211,6 +216,22 @@ func _handle_movement() -> void:
 		velocity.x = move_toward(velocity.x, 0, move_speed)
 		velocity.z = move_toward(velocity.z, 0, move_speed)
 
+@rpc("any_peer", "call_local", "reliable")
+func _attach_to_guard() -> void:
+	_drag_marker = get_tree().get_first_node_in_group("drag_marker") as Marker3D
+	var guard := _drag_marker.get_parent() as NPC
+	_pin_joint = _drag_marker.get_node("PinJoint")
+	
+	_ragdoll.global_basis = guard.global_basis * Basis(Vector3.RIGHT, deg_to_rad(-60))
+	
+	var head := _ragdoll.get_node("%CharacterHead") as Node3D
+	var offset := _drag_marker.global_position - head.global_position
+	
+	_ragdoll.global_position += offset
+	
+	_pin_joint.node_a = _pin_joint.get_path_to(guard)
+	_pin_joint.node_b = _pin_joint.get_path_to(_ragdoll)
+	
 ## Rotate us to look around.
 ## Base of controller rotates around y (left/right). Head rotates around x (up/down).
 ## Modifies look_rotation based on rot_input, then resets basis and rotates by look_rotation.
@@ -312,7 +333,7 @@ func _use_held_item() -> void:
 	# TODO: Refactor item use logic to individual item scripts and just call
 	# held_item.use() or equivalent
 	if held_item is Fish:
-		slap()
+		held_item.slap(_raycast)
 		return
 
 	if held_item is Cash:
@@ -354,34 +375,24 @@ func pick_up(item: RigidBody3D) -> void:
 	
 	held_item = item
 
-func slap() -> void:
-	if slapping:
-		return
-
-	slapping = true
-	var swing = create_tween()
-	swing.tween_property(held_item, "rotation_degrees:y", 180.0 + 65.0, 0.10)
-	swing.tween_property(held_item, "rotation_degrees:y", 180.0, 0.18)
-
-	_raycast.force_raycast_update()
-	var target = _raycast.get_collider()
-
-	if target is RigidBody3D and _raycast.global_position.distance_to(_raycast.get_collision_point()) < 2.5:
-		target.apply_central_impulse(-_raycast.global_basis.z * 8.0)
-
-	await swing.finished
-	slapping = false
-
 #endregion
 
-func snowball_hit(snowball_vel: Vector3):
-	print("Snowball velocity: " + str(snowball_vel))
-	state = State.KNOCKED
-	ragdoll_visible = true
-	_ragdoll.apply_central_impulse(snowball_vel * 0.7)
-	_knocked_timer.start()
+func request_stun(impulse: Vector3, duration: float, attacker_id: int) -> void:
+	if _replicator.has_authority():
+		stun.call_deferred(impulse, duration, attacker_id)
+	else:
+		Fusion.rpc_to_player(
+			_replicator.get_owner_id(),
+			receive_stun,
+			impulse,
+			duration,
+			attacker_id
+		)
 
-
+@rpc("any_peer", "call_remote", "reliable")
+func receive_stun(impulse: Vector3, duration: float, attacker_id: int) -> void:
+	stun(impulse, duration, attacker_id)
+	
 func _switch_visible_body():
 	if not is_instance_valid(_ragdoll):
 		return
@@ -422,11 +433,53 @@ func _on_ragdoll_spawned(node : Node3D) -> void:
 	_ragdoll.face.visible = Fusion.is_connected_to_photon() and not _replicator.has_authority()
 	_switch_visible_body()
 
-@rpc("any_peer", "call_remote", "reliable")
-func receive_snowball_hit(vel: Vector3) -> void:
-	if _replicator.has_authority():
-		snowball_hit(vel)
+func capture() -> void:
+	if state != State.STANDING:
+		return
+	_drag_marker = get_tree().get_first_node_in_group("drag_marker") as Marker3D
+	
+	state = State.CAPTURED
+	
+	if held_item:
+		held_item.drop()
+		held_item = null
+	
+	velocity = Vector3.ZERO
+	_hide_current_prompt()
+	
+	ragdoll_visible = true
+	
+	Fusion.rpc(_attach_to_guard)
+	
+	print("Player captured")
 
+@rpc("any_peer", "call_local", "reliable")
+func _release_player() -> void:
+	_pin_joint.node_a = NodePath()
+	_pin_joint.node_b = NodePath()
+
+func imprison(pos: Vector3) -> void:
+	Fusion.rpc(_release_player)
+	_drag_marker = null
+	
+	ragdoll_visible = false
+	global_position = pos
+	global_rotation = Vector3.ZERO
+	velocity = Vector3.ZERO
+	
+	state = State.STANDING
+
+func rescue() -> void:
+	if not _replicator.has_authority() or state != State.CAPTURED:
+		return
+	
+	Fusion.rpc(_release_player)
+	_drag_marker = null
+	recover()
+
+@rpc("any_peer", "call_remote", "reliable")
+func receive_rescue() -> void:
+	rescue()
 
 func hide_current_prompt():
 	if current_interactable:
@@ -443,3 +496,25 @@ func refill_snowballs() -> void:
 
 func update_snowball_counter() -> void:
 	GlobalEvents.request_update_snowball_count(snowballCount, maxSnowball)
+
+@rpc("any_peer", "call_remote", "reliable")
+func receive_capture() -> void:
+	if _replicator.has_authority():
+		capture()
+
+@rpc("any_peer", "call_remote", "reliable")
+func receive_imprison(pos: Vector3) -> void:
+	if _replicator.has_authority():
+		imprison(pos)
+
+func stun(impulse: Vector3, duration: float, _attacker_id: int) -> void:
+	if not _replicator.has_authority():
+		return
+
+	if state == State.CAPTURED or not is_instance_valid(_ragdoll):
+		return
+
+	state = State.KNOCKED
+	ragdoll_visible = true
+	_ragdoll.apply_central_impulse(impulse)
+	_knocked_timer.start(duration)

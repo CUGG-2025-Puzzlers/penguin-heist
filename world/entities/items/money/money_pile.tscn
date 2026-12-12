@@ -44,3 +44,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7678767, 0)
 visible = false
 billboard = 1
 text = "E to pick up"
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=1627991162]
+radius = 0.7

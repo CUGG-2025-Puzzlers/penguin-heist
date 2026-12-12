@@ -48,7 +48,15 @@ bottom_radius = 0.05
 height = 0.15
 radial_segments = 10
 
-[node name="CharacterController" type="CharacterBody3D" unique_id=1749621568 groups=["player"]]
+[sub_resource type="CylinderMesh" id="CylinderMesh_htm54"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.048461914
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1fwb4"]
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="CharacterController" type="CharacterBody3D" unique_id=1749621568 groups=["player", "players"]]
 script = ExtResource("1_7er00")
 
 [node name="CharacterReplicator" type="FusionSharedReplicator" parent="." unique_id=550040161]
@@ -92,6 +100,16 @@ mesh = SubResource("CylinderMesh_kyxc1")
 [node name="Beak" type="MeshInstance3D" parent="Body/CharacterHead/Face" unique_id=1473328376]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.4728893, -0.47007746)
 mesh = SubResource("CylinderMesh_7er00")
+
+[node name="LeftEye2" type="MeshInstance3D" parent="Body/CharacterHead/Face" unique_id=587280808]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.15, -0.29999995, -0.39182472)
+mesh = SubResource("CylinderMesh_htm54")
+surface_material_override/0 = SubResource("StandardMaterial3D_1fwb4")
+
+[node name="LeftEye3" type="MeshInstance3D" parent="Body/CharacterHead/Face" unique_id=1369217717]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.15172708, -0.30033365, -0.39292198)
+mesh = SubResource("CylinderMesh_htm54")
+surface_material_override/0 = SubResource("StandardMaterial3D_1fwb4")
 
 [node name="PlayerCamera" type="Camera3D" parent="Body/CharacterHead" unique_id=1087492476]
 unique_name_in_owner = true
