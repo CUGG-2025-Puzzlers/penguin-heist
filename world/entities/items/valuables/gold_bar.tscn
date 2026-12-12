@@ -4,14 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://hydwdybn7uvf" path="res://world/entities/items/valuables/models/gold_bar.glb" id="2_model"]
 
 [sub_resource type="BoxShape3D" id="BoxShape_item"]
-size = Vector3(0.25, 0.06193550511, 0.1067144533)
+size = Vector3(0.375, 0.092903257665, 0.16007167995)
 
 [node name="GoldBar" instance=ExtResource("1_base")]
 continuous_cd = true
 value = 450
 
 [node name="Model" parent="." instance=ExtResource("2_model")]
-transform = Transform3D(0.536847033, 0, 0, 0, 0.536847033, 0, 0, 0, 0.536847033, 0.0001648086693, 0.01949586682, 3.382249558e-05)
+transform = Transform3D(0.8052705495, 0.0, 0.0, 0.0, 0.8052705495, 0.0, 0.0, 0.0, 0.8052705495, 0.00024721300395, 0.029243800230, 0.000050733743370)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape_item")

@@ -141,22 +141,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.5, 34.5)
 [node name="ValuableSpawns" type="Node3D" parent="."]
 
 [node name="Ram" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(2.65, 0.65, -15.3)
+position = Vector3(2.65, 0.650600, -15.3)
 
 [node name="GraphicsCard" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(3.35, 0.68, -15.3)
+position = Vector3(3.35, 0.692137, -15.3)
 
 [node name="PearlNecklace" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(-20.9, 0.75, 5.8)
+position = Vector3(-20.9, 0.764985, 5.8)
 
 [node name="GoldBar" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(9.5, -0.22, -23.6)
+position = Vector3(9.5, -0.204516, -23.6)
 
 [node name="Gem" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(9.5, -0.22, -30.6)
+position = Vector3(9.5, -0.189595, -30.6)
 
 [node name="Crown" type="Marker3D" parent="ValuableSpawns"]
-position = Vector3(-20.9, 0.76, 3.65)
+position = Vector3(-20.9, 0.791076, 3.65)
 
 [node name="MoneySpawn1" type="Marker3D" parent="." unique_id=1730951922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.418068, 0.118263066, -27.12873)

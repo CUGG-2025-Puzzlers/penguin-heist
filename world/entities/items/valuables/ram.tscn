@@ -4,14 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://d0vtyq31jegfa" path="res://world/entities/items/valuables/models/ram.glb" id="2_model"]
 
 [sub_resource type="BoxShape3D" id="BoxShape_item"]
-size = Vector3(0.22, 0.002399319732, 0.04821581966)
+size = Vector3(0.330, 0.0035989795980, 0.072323729490)
 
 [node name="Ram" instance=ExtResource("1_base")]
 continuous_cd = true
 value = 125
 
 [node name="Model" parent="." instance=ExtResource("2_model")]
-transform = Transform3D(0.04402042803, 0, 0, 0, 0, 0.04402042803, 0, -0.04402042803, 0, -8.80554655e-05, -5.739610571e-10, -0.001550815226)
+transform = Transform3D(0.066030642045, 0.0, 0.0, 0.0, 0.0, 0.066030642045, 0.0, -0.066030642045, 0.0, -0.00013208319825, -8.6094158565E-10, -0.0023262228390)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape_item")

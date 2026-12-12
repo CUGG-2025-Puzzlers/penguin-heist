@@ -4,14 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://ixgi5gjeetxe" path="res://world/entities/items/valuables/models/crown.glb" id="2_model"]
 
 [sub_resource type="BoxShape3D" id="BoxShape_item"]
-size = Vector3(0.2938235693, 0.1243047481, 0.32)
+size = Vector3(0.44073535395, 0.18645712215, 0.480)
 
 [node name="Crown" instance=ExtResource("1_base")]
 continuous_cd = true
 value = 550
 
 [node name="Model" parent="." instance=ExtResource("2_model")]
-transform = Transform3D(0.1356264391, 0, 0, 0, 0.1356264391, 0, 0, 0, 0.1356264391, -0, -0.03488115206, -0)
+transform = Transform3D(0.20343965865, 0.0, 0.0, 0.0, 0.20343965865, 0.0, 0.0, 0.0, 0.20343965865, -0.0, -0.052321728090, -0.0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape_item")
