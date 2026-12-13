@@ -325,6 +325,8 @@ func _remove_all_hud() -> void:
 ## Spawns the player using the FusionSpawner to allow for networking
 ## Sets the player's position to the position given by [param pos]
 func _spawn_player(pos: Vector3) -> void:
+	_add_hud(HUD.ID.PLAYER)
+	
 	if _player != null:
 		_player.global_position = pos
 		return
@@ -360,6 +362,7 @@ func _spawn_npc(pos: Vector3, route: Array[Marker3D]) -> void:
 func _on_end_round_requested(results: Dictionary) -> void:
 	#TODO: pause movement of all players/npcs, while showing a round end popup and sfx (like mario party i think?) 
 	await _change_menu(Menu.ID.RESULT)
+	_remove_all_hud()
 	
 	if _current_menu is ResultMenu:
 		_current_menu.display_results(results)

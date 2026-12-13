@@ -112,7 +112,6 @@ func _ready() -> void:
 	_face.visible = Fusion.is_connected_to_photon() and not _replicator.has_authority()
 	
 	if not Fusion.is_connected_to_photon() or _replicator.has_authority():
-		GlobalEvents.request_add_hud(HUD.ID.PLAYER)
 		update_snowball_counter()
 
 func _physics_process(delta: float) -> void:
