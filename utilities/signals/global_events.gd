@@ -173,9 +173,10 @@ func request_update_snowball_count(count: int, capacity: int) -> void:
 
 #region Round Events
 
-#endregion
+signal round_started()
 
-#region Round Events
+func complete_round_start() -> void:
+	round_started.emit()
 
 signal end_round_requested(results: Dictionary)
 

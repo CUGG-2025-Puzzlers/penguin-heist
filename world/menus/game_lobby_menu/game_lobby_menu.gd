@@ -66,6 +66,8 @@ func _start_game() -> void:
 	GlobalEvents.request_map_change(selected_map)
 	_start_game_button.visible = false
 	_hide_ui()
+	
+	GlobalEvents.complete_round_start()
 
 func _leave_game() -> void:
 	Fusion.leave_room()
