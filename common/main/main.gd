@@ -142,6 +142,9 @@ func _load_map(map_id: Map.ID) -> void:
 func _deferred_load_map(map_id: Map.ID) -> void:
 	# Remove the current map
 	if _current_map != null:
+		# guards aren't inside the map, so remove them too
+		for npc in get_tree().get_nodes_in_group("npcs"):
+			_npc_spawner.despawn(npc)
 		_map_spawner.despawn(_current_map)
 		_current_map = null
 		await get_tree().process_frame
