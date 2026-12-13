@@ -5,7 +5,6 @@ var _is_active: bool = false
 var _flash_tween: Tween
 
 func _ready() -> void:
-	GlobalEvents.alarm_triggered.connect(_start_flashing)
 	GlobalEvents.threat_updated.connect(_on_threat_updated)
 
 ## host threat level decides whether the alarm should be going

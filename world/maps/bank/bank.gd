@@ -192,18 +192,31 @@ func _receive_gate_open(duration: float) -> void:
 #region Threat & Lockdown
 
 ## send to host, it owns the threat
-func _on_alarm_triggered() -> void:
+func _on_alarm_triggered(pos: Vector3) -> void:
 	if _replicator.has_authority():
-		_add_alarm_threat()
+		_report_alarm(pos)
 	else:
-		Fusion.rpc_to_player(_replicator.get_owner_id(), _report_alarm)
+		Fusion.rpc_to_player(_replicator.get_owner_id(), _report_alarm, pos)
 
 @rpc("any_peer", "call_remote", "reliable")
-func _report_alarm() -> void:
+func _report_alarm(pos: Vector3) -> void:
 	if not _replicator.has_authority():
 		return
 
 	_add_alarm_threat()
+	_send_nearest_guard(pos)
+
+## host only. busy guards (chasing, dragging, knocked out) don't come
+func _send_nearest_guard(pos: Vector3) -> void:
+	var nearest: NPC = null
+	for npc: NPC in get_tree().get_nodes_in_group("npcs"):
+		if npc.state != NPC.State.IDLE and npc.state != NPC.State.PATROL:
+			continue
+		if nearest == null or npc.global_position.distance_to(pos) < nearest.global_position.distance_to(pos):
+			nearest = npc
+
+	if nearest:
+		nearest.investigate(pos)
 
 func _add_alarm_threat() -> void:
 	_threat = minf(_threat + threat_per_alarm, 100.0)

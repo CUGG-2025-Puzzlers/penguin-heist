@@ -97,6 +97,8 @@ func _physics_process(delta: float) -> void:
 			_handle_idle()
 		State.PATROL:
 			_handle_patrol()
+		State.INVESTIGATING:
+			_handle_investigating()
 		State.CHASING:
 			_handle_chasing()
 		State.DRAGGING:
@@ -170,6 +172,22 @@ func _handle_patrol() -> void:
 		return
 	
 	_handle_movement()
+
+## run to where an alarm went off
+func investigate(pos: Vector3) -> void:
+	movement_speed = 5
+	_pause_timer.stop()
+	state = State.INVESTIGATING
+	set_destination(pos)
+
+# got there and saw nothing, back to patrol
+func _handle_investigating() -> void:
+	if not _navigation_agent.is_navigation_finished():
+		_handle_movement()
+		return
+
+	movement_speed = 3
+	resume_patrol()
 
 func _handle_idle() -> void:
 	velocity.x = 0
