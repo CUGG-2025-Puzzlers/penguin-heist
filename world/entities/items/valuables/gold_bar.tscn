@@ -8,7 +8,7 @@ size = Vector3(0.375, 0.092903257665, 0.16007167995)
 
 [node name="GoldBar" instance=ExtResource("1_base")]
 continuous_cd = true
-value = 450
+value = 325
 
 [node name="Model" parent="." instance=ExtResource("2_model")]
 transform = Transform3D(0.8052705495, 0.0, 0.0, 0.0, 0.8052705495, 0.0, 0.0, 0.0, 0.8052705495, 0.00024721300395, 0.029243800230, 0.000050733743370)

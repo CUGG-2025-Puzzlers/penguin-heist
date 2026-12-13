@@ -8,7 +8,7 @@ size = Vector3(0.510, 0.072823953510, 0.23412606720)
 
 [node name="GraphicsCard" instance=ExtResource("1_base")]
 continuous_cd = true
-value = 350
+value = 250
 
 [node name="Model" parent="." instance=ExtResource("2_model")]
 transform = Transform3D(0.095648556945, 0.0, 0.0, 0.0, 0.0, 0.095648556945, 0.0, -0.095648556945, 0.0, 0.0066377658990, 3.7057138680E-8, -0.020275716510)

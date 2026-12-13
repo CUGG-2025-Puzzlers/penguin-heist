@@ -39,4 +39,5 @@ const Entities: Dictionary[Entity.ID, String] = {
 	Entity.ID.GOLD_BAR: "uid://owhk4n45wt7a",
 	Entity.ID.GEM: "uid://bfvivvvclrqce",
 	Entity.ID.CROWN: "uid://jpa6fvr2lkp4",
+	Entity.ID.KEYCARD:     "uid://bkeyc4rd8nq2t",
 }

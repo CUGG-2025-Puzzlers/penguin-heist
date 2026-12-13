@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/props/security_panel/security_panel.gd" id="1_panel"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_panel"]
+size = Vector3(0.9, 0.7, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frame"]
+albedo_color = Color(0.2, 0.21, 0.24, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_screen"]
+albedo_color = Color(0.2, 1, 0.3, 1)
+emission_enabled = true
+emission = Color(0.2, 1, 0.3, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_button"]
+albedo_color = Color(0.8, 0.1, 0.08, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame"]
+material = SubResource("StandardMaterial3D_frame")
+size = Vector3(0.8, 0.6, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_screen"]
+material = SubResource("StandardMaterial3D_screen")
+size = Vector3(0.5, 0.3, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_button"]
+material = SubResource("StandardMaterial3D_button")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.03
+
+[node name="SecurityPanel" type="Area3D" unique_id=1739028461]
+monitoring = false
+script = ExtResource("1_panel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=602938174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+shape = SubResource("BoxShape3D_panel")
+
+[node name="Frame" type="MeshInstance3D" parent="." unique_id=1928301746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04)
+mesh = SubResource("BoxMesh_frame")
+
+[node name="Screen" type="MeshInstance3D" parent="." unique_id=483920175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.085)
+mesh = SubResource("BoxMesh_screen")
+
+[node name="Button" type="MeshInstance3D" parent="." unique_id=1340928571]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.28, -0.2, 0.09)
+mesh = SubResource("CylinderMesh_button")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=750293846]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.2)
+visible = false
+billboard = 1
+text = "E to disable cameras"

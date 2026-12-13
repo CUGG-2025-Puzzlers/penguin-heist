@@ -8,7 +8,7 @@ size = Vector3(0.2549999640, 0.18243244935, 0.255)
 
 [node name="Gem" instance=ExtResource("1_base")]
 continuous_cd = true
-value = 325
+value = 225
 
 [node name="Model" parent="." instance=ExtResource("2_model")]
 transform = Transform3D(0.00000115127596935, 0.0, 0.0, 0.0, 0.00000115127596935, 0.0, 0.0, 0.0, 0.00000115127596935, 0.105055029510, -0.29031709935, 0.52928991675)

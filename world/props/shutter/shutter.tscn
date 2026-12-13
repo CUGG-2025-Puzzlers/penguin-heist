@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/props/shutter/shutter.gd" id="1_shutter"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
+albedo_color = Color(0.55, 0.57, 0.6, 1)
+metallic = 0.5
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.18, 0.19, 0.21, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stripe"]
+albedo_color = Color(0.95, 0.75, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_housing"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(2.9, 0.3, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+material = SubResource("StandardMaterial3D_metal")
+size = Vector3(2.7, 0.01, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bar"]
+material = SubResource("StandardMaterial3D_stripe")
+size = Vector3(2.72, 0.08, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(2.7, 0.01, 0.1)
+
+[node name="Shutter" type="Node3D" unique_id=1830492716]
+script = ExtResource("1_shutter")
+
+[node name="Housing" type="MeshInstance3D" parent="." unique_id=639201847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("BoxMesh_housing")
+
+[node name="Door" type="StaticBody3D" parent="." unique_id=1492837501]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door" unique_id=274910385]
+shape = SubResource("BoxShape3D_door")
+disabled = true
+
+[node name="Mesh" type="MeshInstance3D" parent="Door" unique_id=1938402756]
+visible = false
+mesh = SubResource("BoxMesh_door")
+
+[node name="BottomBar" type="MeshInstance3D" parent="Door" unique_id=810293746]
+visible = false
+mesh = SubResource("BoxMesh_bar")

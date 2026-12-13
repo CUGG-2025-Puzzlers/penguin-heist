@@ -8,7 +8,7 @@ size = Vector3(0.330, 0.0035989795980, 0.072323729490)
 
 [node name="Ram" instance=ExtResource("1_base")]
 continuous_cd = true
-value = 125
+value = 90
 
 [node name="Model" parent="." instance=ExtResource("2_model")]
 transform = Transform3D(0.066030642045, 0.0, 0.0, 0.0, 0.0, 0.066030642045, 0.0, -0.066030642045, 0.0, -0.00013208319825, -8.6094158565E-10, -0.0023262228390)

@@ -23,6 +23,7 @@ enum ID {
 	GOLD_BAR,
 	GEM,
 	CROWN,
+	KEYCARD,
 }
 
 @onready var _replicator: FusionSharedReplicator = %Replicator

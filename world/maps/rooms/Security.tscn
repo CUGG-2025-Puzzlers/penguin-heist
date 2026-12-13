@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://080l1t08cap3" path="res://world/props/alarm/alarm.tscn" id="1_mxi7q"]
 [ext_resource type="PackedScene" uid="uid://fevqerecs00l" path="res://world/maps/rooms/restricted_area.tscn" id="1_p1jv5"]
 [ext_resource type="PackedScene" uid="uid://dtnlmjibxq2ot" path="res://world/maps/rooms/cage.tscn" id="2_cage"]
+[ext_resource type="PackedScene" path="res://world/props/security_panel/security_panel.tscn" id="2_panel"]
+[ext_resource type="PackedScene" path="res://world/props/security_camera/security_camera.tscn" id="3_cam"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1akdi"]
 size = Vector3(10.5, 3, 8.1)
@@ -208,11 +210,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0.5, 24.5)
 size = Vector3(0.8, 2, 0.9)
 material = SubResource("StandardMaterial3D_lockr")
 
-[node name="CCTV" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1093746285]
-transform = Transform3D(0.76604444, -0.4131759, 0.49240384, 0, 0.76604444, 0.6427876, -0.6427876, -0.4924039, 0.5868241, 15.6, 2.2, 25.6)
-size = Vector3(0.3, 0.3, 0.5)
-material = SubResource("StandardMaterial3D_cctv1")
-
 [node name="Cage" parent="." unique_id=1617102261 instance=ExtResource("2_cage")]
 transform = Transform3D(1.3, 0, 0, 0, 1.1, 0, 0, 0, 1.3, 13.179999, -0.5, 21)
 
@@ -259,5 +256,30 @@ shape = SubResource("ConcavePolygonShape3D_p1jv5")
 
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=553894103]
 mesh = SubResource("ArrayMesh_1akdi")
+
+[node name="SecurityPanel" parent="." unique_id=1739028462 instance=ExtResource("2_panel")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 1.1, 21)
+
+[node name="SecurityCamera" parent="." unique_id=1558203917 instance=ExtResource("3_cam")]
+transform = Transform3D(0.6160822, 0, 0.7876828, 0, 1, 0, -0.7876828, 0, 0.6160822, 15.6, 2.15, 25.6)
+view_range = 11.0
+view_angle = 22.0
+tilt = 20.0
+sweep_angle = 70.0
+
+[node name="DoorSign" type="Label3D" parent="." unique_id=1904870008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.4, 27.02)
+pixel_size = 0.004
+font_size = 48
+outline_size = 8
+text = "SECURITY"
+
+[node name="RestrictedSign" type="Label3D" parent="." unique_id=1904870009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.2, 27.02)
+pixel_size = 0.004
+modulate = Color(1, 0.15, 0.1, 1)
+font_size = 28
+outline_size = 6
+text = "RESTRICTED"
 
 [editable path="RestrictedArea1"]

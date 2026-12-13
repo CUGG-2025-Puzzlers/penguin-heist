@@ -53,14 +53,53 @@ func request_entity_despawn(entity: Entity) -> void:
 
 #endregion
 
-#region Alarm trigger
+#region Security
 
-signal alarm_triggered()
+signal alarm_triggered(pos: Vector3)
 
 ## Emits a signal that the security alarm was triggered.
-func trigger_alarm() -> void:
+func trigger_alarm(pos: Vector3) -> void:
 	print("Alarm triggered successfully")
-	alarm_triggered.emit()
+	alarm_triggered.emit(pos)
+
+signal security_toggle_requested()
+signal security_disabled(duration: float)
+signal security_restored()
+
+## E pressed on the security panel
+func request_security_toggle() -> void:
+	print("Requesting to toggle security")
+	security_toggle_requested.emit()
+
+## cameras off for some seconds
+func disable_security(duration: float) -> void:
+	print("Security disabled for %s seconds" % duration)
+	security_disabled.emit(duration)
+
+## cameras back on
+func restore_security() -> void:
+	print("Security restored")
+	security_restored.emit()
+
+signal threat_updated(threat: float, lockdown: Lockdown.State, seconds_to_lockdown: float)
+
+## threat (0 to 100) and lockdown state
+## sent like once a second
+func update_threat(threat: float, lockdown: Lockdown.State, seconds_to_lockdown: float) -> void:
+	threat_updated.emit(threat, lockdown, seconds_to_lockdown)
+
+signal gate_open_requested()
+signal gate_opened(duration: float)
+
+## keycard scanned
+func request_gate_open() -> void:
+	print("Requesting to open the gate")
+	gate_open_requested.emit()
+
+## gate off for some seconds
+func open_gate(duration: float) -> void:
+	print("Gate open for %s seconds" % duration)
+	gate_opened.emit(duration)
 
 #endregion
 

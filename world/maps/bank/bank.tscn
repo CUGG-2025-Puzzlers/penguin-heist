@@ -18,6 +18,10 @@
 [ext_resource type="PackedScene" uid="uid://daevfplksijj2" path="res://world/maps/rooms/MeetingRoom.tscn" id="15_meetingroom"]
 [ext_resource type="ArrayOccluder3D" uid="uid://dq3urvp01gud" path="res://world/maps/bank/bank.occ" id="18_1iru3"]
 [ext_resource type="PackedScene" uid="uid://w42pqcv6swqp" path="res://world/maps/bank/exterior/winter_exterior.tscn" id="winter_exterior"]
+[ext_resource type="PackedScene" uid="uid://buur3td2lt77f" path="res://world/props/lasers/laser.tscn" id="16_laser"]
+[ext_resource type="PackedScene" path="res://world/props/security_camera/security_camera.tscn" id="17_cam"]
+[ext_resource type="PackedScene" path="res://world/huds/lockdown_hud/lockdown_hud.tscn" id="18_lockdown_hud"]
+[ext_resource type="PackedScene" path="res://world/props/keycard_scanner/keycard_scanner.tscn" id="19_scanner"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
 property_count = 2
@@ -77,14 +81,16 @@ size = Vector3(129.3, 26.7, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_1iru3"]
 size = Vector3(0.001, 26.7, 121.4)
 
-[node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers", "_valuable_spawn_markers", "_npc_spawn_markers", "_route_1")]
+[node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers", "_valuable_spawn_markers", "_guarded_valuable_spawn_markers", "_npc_spawn_markers", "_route_1", "_keycard_spawn_markers")]
 script = ExtResource("1_i5hdh")
 _player_spawn_markers = [NodePath("PlayerSpawnMarker/Marker3D"), NodePath("PlayerSpawnMarker/Marker3D2"), NodePath("PlayerSpawnMarker/Marker3D3"), NodePath("PlayerSpawnMarker/Marker3D4")]
 _fish_spawn_markers = [NodePath("FishSpawn1"), NodePath("FishSpawn2")]
-_money_spawn_markers = [NodePath("MoneySpawn1"), NodePath("MoneySpawn2")]
-_valuable_spawn_markers = [NodePath("ValuableSpawns/BreakRoom1"), NodePath("ValuableSpawns/BreakRoom2"), NodePath("ValuableSpawns/Cubicles1"), NodePath("ValuableSpawns/Cubicles2"), NodePath("ValuableSpawns/Entrance1"), NodePath("ValuableSpawns/Entrance2"), NodePath("ValuableSpawns/Hub1"), NodePath("ValuableSpawns/Hub2"), NodePath("ValuableSpawns/MeetingRoom1"), NodePath("ValuableSpawns/MeetingRoom2"), NodePath("ValuableSpawns/Office1"), NodePath("ValuableSpawns/Office2"), NodePath("ValuableSpawns/Safe1"), NodePath("ValuableSpawns/Safe2"), NodePath("ValuableSpawns/Security1"), NodePath("ValuableSpawns/Security2"), NodePath("ValuableSpawns/ServerRoom1"), NodePath("ValuableSpawns/ServerRoom2"), NodePath("ValuableSpawns/Storage1"), NodePath("ValuableSpawns/Storage2"), NodePath("ValuableSpawns/Toilet1"), NodePath("ValuableSpawns/Toilet2")]
+_money_spawn_markers = [NodePath("MoneySpawn1")]
+_valuable_spawn_markers = [NodePath("ValuableSpawns/BreakRoom1"), NodePath("ValuableSpawns/BreakRoom2"), NodePath("ValuableSpawns/Cubicles1"), NodePath("ValuableSpawns/Cubicles2"), NodePath("ValuableSpawns/Entrance1"), NodePath("ValuableSpawns/Entrance2"), NodePath("ValuableSpawns/Hub1"), NodePath("ValuableSpawns/Hub2"), NodePath("ValuableSpawns/MeetingRoom1"), NodePath("ValuableSpawns/MeetingRoom2"), NodePath("ValuableSpawns/Storage1"), NodePath("ValuableSpawns/Storage2"), NodePath("ValuableSpawns/Toilet1"), NodePath("ValuableSpawns/Toilet2")]
+_guarded_valuable_spawn_markers = [NodePath("ValuableSpawns/Office1"), NodePath("ValuableSpawns/Office2"), NodePath("ValuableSpawns/Safe1"), NodePath("ValuableSpawns/Safe2"), NodePath("ValuableSpawns/Security1"), NodePath("ValuableSpawns/Security2"), NodePath("ValuableSpawns/ServerRoom1"), NodePath("ValuableSpawns/ServerRoom2")]
 _npc_spawn_markers = [NodePath("NPCSpawnMarker/NPCSpawn1")]
 _route_1 = [NodePath("PatrolRoutes/Route1/Security"), NodePath("PatrolRoutes/Route1/Office"), NodePath("PatrolRoutes/Route1/Safe"), NodePath("PatrolRoutes/Route1/Entrance")]
+_keycard_spawn_markers = [NodePath("KeycardSpawn")]
 
 [node name="MapReplicator" type="FusionSharedReplicator" parent="." unique_id=1859141942]
 owner_mode = 3
@@ -235,8 +241,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -0.34, -9.1)
 [node name="MoneySpawn1" type="Marker3D" parent="." unique_id=1730951922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.418068, 0.118263066, -27.12873)
 
-[node name="MoneySpawn2" type="Marker3D" parent="." unique_id=956065484]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.863865, -0.3634739, 8.242539)
+[node name="KeycardSpawn" type="Marker3D" parent="." unique_id=956065484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.9, 0.7, 3.7)
 
 [node name="NPCSpawnMarker" type="Node3D" parent="." unique_id=1581707276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6361358, -0.3634739, 9.842539)
@@ -327,3 +333,52 @@ shape = SubResource("BoxShape3D_1iru3")
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="Barrier" unique_id=212085985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.300503, 12.85, -4)
 shape = SubResource("BoxShape3D_1iru3")
+
+[node name="SafeHallwayGate" type="Node3D" parent="." unique_id=1560241127]
+
+[node name="GateLaser1" parent="SafeHallwayGate" unique_id=1183081030 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 8.5, 0.8, -3.6)
+length = 2.55
+opened_by_scanner = true
+
+[node name="GateLaser2" parent="SafeHallwayGate" unique_id=466655869 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 9, 0.8, -3.6)
+length = 2.55
+opened_by_scanner = true
+
+[node name="GateLaser3" parent="SafeHallwayGate" unique_id=748166977 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 9.5, 0.8, -3.6)
+length = 2.55
+opened_by_scanner = true
+
+[node name="GateLaser4" parent="SafeHallwayGate" unique_id=2138240631 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 10, 0.8, -3.6)
+length = 2.55
+opened_by_scanner = true
+
+[node name="GateLaser5" parent="SafeHallwayGate" unique_id=1376898982 instance=ExtResource("16_laser")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 10.5, 0.8, -3.6)
+length = 2.55
+opened_by_scanner = true
+
+[node name="KeycardScanner" parent="SafeHallwayGate" unique_id=1739502846 instance=ExtResource("19_scanner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 1.1, -3.1)
+
+[node name="ExitSensor" parent="SafeHallwayGate" unique_id=1739502847 instance=ExtResource("19_scanner")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11.4, 1.1, -4.1)
+needs_keycard = false
+
+[node name="Label3D" parent="SafeHallwayGate/ExitSensor" index="3" unique_id=301948572]
+text = "EXIT"
+
+[node name="SafeHallwayCamera" parent="." unique_id=120295879 instance=ExtResource("17_cam")]
+transform = Transform3D(-0.9690779, 0, -0.2468382, 0, 1, 0, 0.2468382, 0, -0.9690779, 7.3, 2.15, -18.8)
+view_range = 12.0
+view_angle = 15.0
+tilt = 12.0
+sweep_angle = 40.0
+sweep_time = 3.0
+
+[node name="LockdownHUD" parent="." unique_id=930284717 instance=ExtResource("18_lockdown_hud")]
+
+[editable path="SafeHallwayGate/ExitSensor"]
