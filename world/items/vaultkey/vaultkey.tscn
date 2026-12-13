@@ -4,7 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://cx7m37lswlone" path="res://world/items/vaultkey/CommonKey.obj" id="2_xf3bi"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_v2clv"]
-property_count = 2
+property_count = 3
 properties/0/path = NodePath(".:hand")
 properties/0/max_array_capacity = 0
 properties/0/interface_tag = ""
@@ -17,6 +17,12 @@ properties/1/interface_tag = ""
 properties/1/interpolate = 0
 properties/1/element_type = 0
 properties/1/element_class_name = ""
+properties/2/path = NodePath(".:vault_key_id")
+properties/2/max_array_capacity = 0
+properties/2/interface_tag = ""
+properties/2/interpolate = 0
+properties/2/element_type = 0
+properties/2/element_class_name = ""
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sontw"]
 size = Vector3(0.1, 0.017285157, 0.23574218)

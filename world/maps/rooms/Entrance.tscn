@@ -42,6 +42,9 @@ albedo_color = Color(0.6, 0.32, 0.22, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plant"]
 albedo_color = Color(0.15, 0.5, 0.2, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_snow1"]
+albedo_color = Color(0.94, 0.97, 1, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq8a6"]
 albedo_color = Color(0.22, 0.23, 0.26, 1)
 
@@ -400,3 +403,7 @@ mesh = SubResource("ArrayMesh_4phhg")
 
 [node name="FrontDoorShutter" parent="." unique_id=1830492717 instance=ExtResource("2_shutter")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2.1, 28.9)
+
+[node name="VaultKeySpawn" type="Marker3D" parent="." unique_id=219752463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -0.45, 28.5)
+
