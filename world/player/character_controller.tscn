@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://4v4fgigkhaq" path="res://world/player/ragdoll.tscn" id="2_7er00"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_7er00"]
-property_count = 2
+property_count = 3
 properties/0/path = NodePath(".:ragdoll_visible")
 properties/0/max_array_capacity = 0
 properties/0/interface_tag = ""
@@ -17,6 +17,12 @@ properties/1/interface_tag = ""
 properties/1/interpolate = 0
 properties/1/element_type = 0
 properties/1/element_class_name = ""
+properties/2/path = NodePath(":holding_valuable")
+properties/2/max_array_capacity = 0
+properties/2/interface_tag = ""
+properties/2/interpolate = 0
+properties/2/element_type = 0
+properties/2/element_class_name = ""
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
 radius = 0.4

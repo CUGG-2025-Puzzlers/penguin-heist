@@ -59,7 +59,14 @@ var _ragdoll : RigidBody3D
 var equipped_headwear: Headwear
 
 var current_interactable = null
-var held_item = null
+
+@export var holding_valuable: bool = false
+
+var held_item = null:
+	set(value):
+		held_item = value
+		holding_valuable = value is Valuable
+
 var can_throw : bool = true
 var in_restricted_area  : bool = false
 

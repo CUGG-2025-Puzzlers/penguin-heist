@@ -223,7 +223,7 @@ func _check_crime() -> void:
 		if player.state != PlayerController.State.STANDING:
 			continue
 		
-		if player.in_restricted_area or player.held_item is Valuable:
+		if player.in_restricted_area or player.holding_valuable:
 			_start_chase(player)
 			AudioManager.play_3d(AudioManager.SFX.SEEN_ALERT, global_position)
 			return
