@@ -8,6 +8,9 @@ const OPEN_ANGLE: float = PI / 2.0
 var _is_open: bool = false
 var _swing: Tween
 
+func _ready() -> void:
+	prompt.text = "E to unlock with vault key"
+
 func interact(_hand: Marker3D, player) -> void:
 	if player.held_item is VaultKey:
 		unlock_requested.emit(player.held_item)

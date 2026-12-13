@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dirsil2benw3j"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8s5ki"]
-albedo_color = Color(0.5632026, 0.5977858, 0.5520428, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tile1"]
 albedo_color = Color(0.86, 0.83, 0.76, 1)
 roughness = 0.35
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ceil1"]
 albedo_color = Color(0.95, 0.95, 0.95, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8s5ki"]
+albedo_color = Color(0.5632026, 0.5977858, 0.5520428, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4phhg"]
 
@@ -18,23 +18,17 @@ albedo_color = Color(0.4, 0.24, 0.12, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wdtop"]
 albedo_color = Color(0.22, 0.13, 0.07, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sontw"]
-albedo_color = Color(0.2, 0.3, 0.5, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chair"]
-albedo_color = Color(0.12, 0.12, 0.14, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_snow1"]
-albedo_color = Color(0.94, 0.97, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq8a6"]
-albedo_color = Color(0.22, 0.23, 0.26, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_scrn1"]
 albedo_color = Color(0.05, 0.1, 0.15, 1)
 emission_enabled = true
 emission = Color(0.35, 0.65, 1, 1)
 emission_energy_multiplier = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chair"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sontw"]
+albedo_color = Color(0.2, 0.3, 0.5, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mat01"]
 albedo_color = Color(0.45, 0.1, 0.1, 1)
@@ -44,6 +38,12 @@ albedo_color = Color(0.6, 0.32, 0.22, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plant"]
 albedo_color = Color(0.15, 0.5, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_snow1"]
+albedo_color = Color(0.94, 0.97, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq8a6"]
+albedo_color = Color(0.22, 0.23, 0.26, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l6v6b"]
 
@@ -252,3 +252,6 @@ light_size = 0.1
 shadow_enabled = true
 omni_range = 30.0
 omni_attenuation = 1.6
+
+[node name="VaultKeySpawn" type="Marker3D" parent="." unique_id=219752463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -0.45, 28.5)

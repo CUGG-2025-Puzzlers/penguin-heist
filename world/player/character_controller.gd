@@ -51,7 +51,9 @@ var _ragdoll : RigidBody3D
 
 
 var current_interactable = null
-var held_item = null
+var held_item:
+	get:
+		return held_item if is_instance_valid(held_item) else null
 var can_throw : bool = true
 var slapping  : bool = false
 var state : int = State.STANDING

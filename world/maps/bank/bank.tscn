@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dcw5cfjt2waq4" path="res://world/items/vaultkey/vaultkey.tscn" id="10_n5p7n"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
-property_count = 2
+property_count = 3
 properties/0/path = NodePath(".:seconds_left")
 properties/0/max_array_capacity = 0
 properties/0/interface_tag = ""
@@ -25,7 +25,7 @@ properties/1/interface_tag = ""
 properties/1/interpolate = 0
 properties/1/element_type = 0
 properties/1/element_class_name = ""
-properties/2/path = NodePath(".:vault_unlocked")
+properties/2/path = NodePath(".:vault_open_doors")
 properties/2/max_array_capacity = 0
 properties/2/interface_tag = ""
 properties/2/interpolate = 0
