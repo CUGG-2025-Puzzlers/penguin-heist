@@ -528,4 +528,19 @@ length = 5.8606
 transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, 13.1836, 0.05, 27.4836)
 length = 1.4606
 
+[node name="DoorSign" type="Label3D" parent="." unique_id=1904870010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.4, 30.02)
+pixel_size = 0.004
+font_size = 48
+outline_size = 8
+text = "SAFE"
+
+[node name="RestrictedSign" type="Label3D" parent="." unique_id=1904870011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.2, 30.02)
+pixel_size = 0.004
+modulate = Color(1, 0.15, 0.1, 1)
+font_size = 28
+outline_size = 6
+text = "RESTRICTED"
+
 [editable path="RestrictedArea1"]

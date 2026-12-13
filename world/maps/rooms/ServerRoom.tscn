@@ -280,4 +280,11 @@ sweep_angle = 60
 sweep_time = 4
 sweep_pause = 1
 
+[node name="DoorSign" type="Label3D" parent="." unique_id=1904870002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.35, 27.02)
+pixel_size = 0.004
+font_size = 48
+outline_size = 8
+text = "SERVER ROOM"
+
 [editable path="RestrictedArea1"]
