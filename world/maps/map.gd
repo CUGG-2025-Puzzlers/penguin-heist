@@ -5,8 +5,13 @@ extends Node3D
 const VALUABLE_SPAWN_COUNT: int = 10
 const VALUABLE_IDS: Array[Entity.ID] = [
 	Entity.ID.RAM,
-	Entity.ID.GRAPHICS_CARD,
 	Entity.ID.PEARL_NECKLACE,
+]
+## only stuff over $200 spawns in guarded place
+const GUARDED_VALUABLE_IDS: Array[Entity.ID] = [
+	Entity.ID.RAM,
+	Entity.ID.PEARL_NECKLACE,
+	Entity.ID.GRAPHICS_CARD,
 	Entity.ID.GOLD_BAR,
 	Entity.ID.GEM,
 	Entity.ID.CROWN,
@@ -16,6 +21,8 @@ const VALUABLE_IDS: Array[Entity.ID] = [
 @export var _fish_spawn_markers: Array[Marker3D]
 @export var _money_spawn_markers: Array[Marker3D]
 @export var _valuable_spawn_markers: Array[Marker3D]
+## rooms with cameras or lasers
+@export var _guarded_valuable_spawn_markers: Array[Marker3D]
 @export var _npc_spawn_markers: Array[Marker3D]
 
 @export var _route_1: Array[Marker3D]
@@ -56,10 +63,13 @@ func _spawn_entity(entity_id: Entity.ID, markers: Array[Marker3D]) -> void:
 		GlobalEvents.request_entity_spawn(entity_id, markers[i])
 
 func _spawn_valuables() -> void:
-	var markers := _valuable_spawn_markers.duplicate()
+	var markers := _valuable_spawn_markers + _guarded_valuable_spawn_markers
 	markers.shuffle()
 	for index in range(mini(VALUABLE_SPAWN_COUNT, markers.size())):
-		_spawn_entity(VALUABLE_IDS.pick_random(), [markers[index]])
+		var ids := VALUABLE_IDS
+		if markers[index] in _guarded_valuable_spawn_markers:
+			ids = GUARDED_VALUABLE_IDS
+		_spawn_entity(ids.pick_random(), [markers[index]])
 
 func _spawn_npc() -> void:
 	var i = 1

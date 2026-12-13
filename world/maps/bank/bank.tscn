@@ -81,12 +81,13 @@ size = Vector3(129.3, 26.7, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_1iru3"]
 size = Vector3(0.001, 26.7, 121.4)
 
-[node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers", "_valuable_spawn_markers", "_npc_spawn_markers", "_route_1", "_keycard_spawn_markers")]
+[node name="Bank" type="Node3D" unique_id=801463147 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers", "_valuable_spawn_markers", "_guarded_valuable_spawn_markers", "_npc_spawn_markers", "_route_1", "_keycard_spawn_markers")]
 script = ExtResource("1_i5hdh")
 _player_spawn_markers = [NodePath("PlayerSpawnMarker/Marker3D"), NodePath("PlayerSpawnMarker/Marker3D2"), NodePath("PlayerSpawnMarker/Marker3D3"), NodePath("PlayerSpawnMarker/Marker3D4")]
 _fish_spawn_markers = [NodePath("FishSpawn1"), NodePath("FishSpawn2")]
 _money_spawn_markers = [NodePath("MoneySpawn1")]
-_valuable_spawn_markers = [NodePath("ValuableSpawns/BreakRoom1"), NodePath("ValuableSpawns/BreakRoom2"), NodePath("ValuableSpawns/Cubicles1"), NodePath("ValuableSpawns/Cubicles2"), NodePath("ValuableSpawns/Entrance1"), NodePath("ValuableSpawns/Entrance2"), NodePath("ValuableSpawns/Hub1"), NodePath("ValuableSpawns/Hub2"), NodePath("ValuableSpawns/MeetingRoom1"), NodePath("ValuableSpawns/MeetingRoom2"), NodePath("ValuableSpawns/Office1"), NodePath("ValuableSpawns/Office2"), NodePath("ValuableSpawns/Safe1"), NodePath("ValuableSpawns/Safe2"), NodePath("ValuableSpawns/Security1"), NodePath("ValuableSpawns/Security2"), NodePath("ValuableSpawns/ServerRoom1"), NodePath("ValuableSpawns/ServerRoom2"), NodePath("ValuableSpawns/Storage1"), NodePath("ValuableSpawns/Storage2"), NodePath("ValuableSpawns/Toilet1"), NodePath("ValuableSpawns/Toilet2")]
+_valuable_spawn_markers = [NodePath("ValuableSpawns/BreakRoom1"), NodePath("ValuableSpawns/BreakRoom2"), NodePath("ValuableSpawns/Cubicles1"), NodePath("ValuableSpawns/Cubicles2"), NodePath("ValuableSpawns/Entrance1"), NodePath("ValuableSpawns/Entrance2"), NodePath("ValuableSpawns/Hub1"), NodePath("ValuableSpawns/Hub2"), NodePath("ValuableSpawns/MeetingRoom1"), NodePath("ValuableSpawns/MeetingRoom2"), NodePath("ValuableSpawns/Storage1"), NodePath("ValuableSpawns/Storage2"), NodePath("ValuableSpawns/Toilet1"), NodePath("ValuableSpawns/Toilet2")]
+_guarded_valuable_spawn_markers = [NodePath("ValuableSpawns/Office1"), NodePath("ValuableSpawns/Office2"), NodePath("ValuableSpawns/Safe1"), NodePath("ValuableSpawns/Safe2"), NodePath("ValuableSpawns/Security1"), NodePath("ValuableSpawns/Security2"), NodePath("ValuableSpawns/ServerRoom1"), NodePath("ValuableSpawns/ServerRoom2")]
 _npc_spawn_markers = [NodePath("NPCSpawnMarker/NPCSpawn1")]
 _route_1 = [NodePath("PatrolRoutes/Route1/Security"), NodePath("PatrolRoutes/Route1/Office"), NodePath("PatrolRoutes/Route1/Safe"), NodePath("PatrolRoutes/Route1/Entrance")]
 _keycard_spawn_markers = [NodePath("KeycardSpawn")]
