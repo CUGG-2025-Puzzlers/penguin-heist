@@ -6,9 +6,33 @@ extends HUD
 @onready var snowball_counter: Label = %SnowballCounter
 
 func _ready() -> void:
+	GlobalEvents.round_started.connect(_on_round_started)
 	GlobalEvents.update_countdown_requested.connect(_update_countdown)
 	GlobalEvents.update_quota_requested.connect(_update_quota)
 	GlobalEvents.update_snowball_count_requested.connect(_update_snowball_count)
+	
+	_capture_mouse()
+
+func _unhandled_input(_event: InputEvent) -> void:
+	# Mouse capturing
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		_capture_mouse()
+	elif Input.is_key_pressed(KEY_ESCAPE):
+		_release_mouse()
+
+func _exit_tree() -> void:
+	_release_mouse()
+
+func _on_round_started() -> void:
+	_capture_mouse()
+
+## Sets the mouse to be hidden and locked at the center of the window
+func _capture_mouse() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+## Sets the mouse to be shown and able to move around
+func _release_mouse() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 func _update_countdown(seconds_left : int) -> void:
 	if not countdown_control.visible:

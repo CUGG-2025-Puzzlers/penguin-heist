@@ -160,14 +160,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Fusion.is_connected_to_photon() and not _replicator.has_authority():
 		return
 	
-	# Mouse capturing
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		_capture_mouse()
-	if Input.is_key_pressed(KEY_ESCAPE):
-		_release_mouse()
-	
 	# Look around
-	if mouse_captured and event is InputEventMouseMotion:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_rotate_look(event.relative)
 	
 	# Toggle freefly mode
@@ -275,16 +269,6 @@ func _disable_freefly() -> void:
 #endregion Movement
 
 #region Input
-
-## Sets the mouse to be hidden and locked at the center of the window
-func _capture_mouse() -> void:
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	mouse_captured = true
-
-## Sets the mouse to be shown and able to move around
-func _release_mouse() -> void:
-	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	mouse_captured = false
 
 ## Checks if some Input Actions haven't been created.
 ## Disables functionality accordingly.
