@@ -22,9 +22,12 @@
 [ext_resource type="PackedScene" path="res://world/props/security_camera/security_camera.tscn" id="17_cam"]
 [ext_resource type="PackedScene" path="res://world/huds/lockdown_hud/lockdown_hud.tscn" id="18_lockdown_hud"]
 [ext_resource type="PackedScene" path="res://world/props/keycard_scanner/keycard_scanner.tscn" id="19_scanner"]
+[ext_resource type="PackedScene" uid="uid://dcw5cfjt2waq4" path="res://world/items/vaultkey/vaultkey.tscn" id="10_n5p7n"]
+
+
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
-property_count = 2
+property_count = 4
 properties/0/path = NodePath(".:seconds_left")
 properties/0/max_array_capacity = 0
 properties/0/interface_tag = ""
@@ -37,6 +40,18 @@ properties/1/interface_tag = ""
 properties/1/interpolate = 0
 properties/1/element_type = 0
 properties/1/element_class_name = ""
+properties/2/path = NodePath(".:vault_open_doors")
+properties/2/max_array_capacity = 0
+properties/2/interface_tag = ""
+properties/2/interpolate = 0
+properties/2/element_type = 0
+properties/2/element_class_name = ""
+properties/3/path = NodePath(".:vault_spent_keys")
+properties/3/max_array_capacity = 0
+properties/3/interface_tag = ""
+properties/3/interpolate = 0
+properties/3/element_type = 0
+properties/3/element_class_name = ""
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hou4m"]
 
@@ -382,3 +397,9 @@ sweep_time = 3.0
 [node name="LockdownHUD" parent="." unique_id=930284717 instance=ExtResource("18_lockdown_hud")]
 
 [editable path="SafeHallwayGate/ExitSensor"]
+
+[node name="VaultKeySpawner" type="FusionSpawner" parent="." unique_id=146725714]
+spawn_as_sub_object = true
+spawnable_scenes = Array[PackedScene]([ExtResource("10_n5p7n")])
+unique_name_in_owner = true
+

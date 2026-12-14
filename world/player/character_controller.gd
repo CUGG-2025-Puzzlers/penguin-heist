@@ -63,6 +63,8 @@ var current_interactable = null
 @export var holding_valuable: bool = false
 
 var held_item = null:
+	get:
+		return held_item if is_instance_valid(held_item) else null
 	set(value):
 		held_item = value
 		holding_valuable = value is Valuable
@@ -71,7 +73,6 @@ var can_throw : bool = true
 var in_restricted_area  : bool = false
 
 var state : int = State.STANDING
-var canThrow = true
 
 const maxSnowball = 3
 var snowballCount = 0
@@ -110,9 +111,10 @@ func _ready() -> void:
 	look_rotation.y = rotation.y
 	look_rotation.x = _head.rotation.x
 	_face.visible = Fusion.is_connected_to_photon() and not _replicator.has_authority()
-	
+
 	if not Fusion.is_connected_to_photon() or _replicator.has_authority():
 		update_snowball_counter()
+
 
 func _physics_process(delta: float) -> void:
 	# Prevent other players from controlling this character
@@ -347,15 +349,21 @@ func _use_held_item() -> void:
 	
 	GlobalEvents.request_entity_spawn(Entity.ID.SNOWBALL, _snowball_pos)
 
+
 func _on_item_use_timer_timeout() -> void:
 	can_throw = true
 
 func activate() -> void:
-	var hit := _raycast.get_collider()
+	var hit = _raycast.get_collider() if _raycast.is_colliding() else null
 
 	if hit is Headwear:
 		_hide_current_prompt()
 		hit.interact(_headwear_socket, self)
+		return
+
+	if hit is VaultDoor and held_item is VaultKey:
+		_hide_current_prompt()
+		hit.interact(_hand, self)
 		return
 
 	if held_item:

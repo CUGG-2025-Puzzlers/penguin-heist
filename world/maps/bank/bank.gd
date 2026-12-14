@@ -19,6 +19,31 @@ extends Map
 
 @onready var _round_timer : Timer = %RoundTimer
 @onready var _replicator : FusionSharedReplicator = %MapReplicator
+@onready var _vault_key_spawns: Array[Marker3D] = [
+	$NavigationRegion3D/Office/VaultKeySpawn,
+	$NavigationRegion3D/Entrance/VaultKeySpawn,
+	$NavigationRegion3D/Cubicles/VaultKeySpawn,
+	$NavigationRegion3D/Security/VaultKeySpawn,
+]
+@onready var _vault_key_spawner: FusionSpawner = %VaultKeySpawner
+
+var _vault_keys: Dictionary[int, VaultKey] = {}
+
+const VAULT_UNLOCK_RANGE: float = 5.0
+
+var _vault_doors: Dictionary[int, VaultDoor] = {}
+
+var vault_open_doors: int = 0:
+	set(value):
+		vault_open_doors = value
+		if is_node_ready():
+			_apply_vault_door_states()
+
+var vault_spent_keys: int = 0:
+	set(value):
+		vault_spent_keys = value
+		if is_node_ready():
+			_consume_spent_vault_keys.call_deferred()
 
 @onready var _van: Van = %Van
 
@@ -50,7 +75,7 @@ var imprisoned_players: Dictionary = {}
 
 func _ready() -> void:
 	super._ready()
-	
+
 	for child in %NavigationRegion3D.get_children(true):
 		if child is CSGCombiner3D:
 			child.queue_free()
@@ -61,6 +86,10 @@ func _ready() -> void:
 	GlobalEvents.request_player_names()
 	
 	GlobalEvents.escape_requested.connect(_on_escape_requested)
+	_register_vault_doors()
+	_apply_vault_door_states(false)
+	_vault_key_spawner.spawned.connect(_on_vault_key_spawned)
+
 	GlobalEvents.add_cash_requested.connect(_on_add_cash_requested)
 	GlobalEvents.player_imprisoned.connect(_on_player_imprisoned)
 	
@@ -76,7 +105,17 @@ func _ready() -> void:
 	GlobalEvents.gate_open_requested.connect(_on_gate_open_requested)
 	
 	if Fusion.is_master_client():
+
 		_spawn_entity(Entity.ID.KEYCARD, _keycard_spawn_markers)
+
+		for key_id in range(_vault_key_spawns.size()):
+			var key := _vault_key_spawner.spawn() as VaultKey
+			if key == null:
+				continue
+			
+			key.global_position = _vault_key_spawns[key_id].global_position
+			key.vault_key_id = key_id
+
 		_round_timer.timeout.connect(_on_round_end)
 		seconds_left = round_time
 		_round_timer.start(round_time)
@@ -323,3 +362,87 @@ func _escape(player_id: int) -> void:
 		return
 	
 	_on_round_end(player_id)
+
+func _on_vault_key_spawned(node: Node3D) -> void:
+	var key := node as VaultKey
+	if key == null:
+		return
+
+	key.vault_key_id_changed.connect(_register_vault_key.bind(key))
+	_register_vault_key(key)
+
+func _register_vault_key(key: VaultKey) -> void:
+	if key.vault_key_id < 0:
+		return
+
+	_vault_keys[key.vault_key_id] = key
+
+	_consume_spent_vault_keys.call_deferred()
+
+func _on_vault_unlock_requested(key: VaultKey, door_number: int) -> void:
+	if not key._replicator.has_authority():
+		return
+
+	if _replicator.has_authority():
+		_toggle_vault(door_number, key.vault_key_id)
+	else:
+		Fusion.rpc_to_player(
+			_replicator.get_owner_id(),
+			_toggle_vault,
+			door_number,
+			key.vault_key_id
+		)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _toggle_vault(door_number: int, key_id: int) -> void:
+	if not _replicator.has_authority():
+		return
+
+	var door: VaultDoor = _vault_doors.get(door_number)
+	var key: VaultKey = _vault_keys.get(key_id)
+	if door == null or not is_instance_valid(key) or not key.is_held:
+		return
+
+	var door_bit: int = 1 << (door_number - 4)
+	var key_bit: int = 1 << key_id
+	if (vault_open_doors & door_bit) != 0 or (vault_spent_keys & key_bit) != 0:
+		return
+
+	if key.global_position.distance_to(door.global_position) > VAULT_UNLOCK_RANGE:
+		return
+
+	vault_open_doors |= door_bit
+	vault_spent_keys |= key_bit
+
+@rpc("any_peer", "call_remote", "reliable")
+
+func _register_vault_doors() -> void:
+	for door_number in range(4, 10):
+		var path := "NavigationRegion3D/Safe/VaultDoor%dHinge" % door_number
+		var door := get_node_or_null(path) as VaultDoor
+		if door == null:
+			continue
+
+		_vault_doors[door_number] = door
+		door.unlock_requested.connect(_on_vault_unlock_requested.bind(door_number))
+
+func _apply_vault_door_states(animate: bool = true) -> void:
+	for door_number in _vault_doors:
+		var door := _vault_doors[door_number]
+		var door_bit := 1 << (door_number - 4)
+		if (vault_open_doors & door_bit) != 0:
+			door.open(animate)
+		else:
+			door.close(animate)
+
+func _consume_spent_vault_keys() -> void:
+	for key_id in _vault_keys.keys():
+		if (vault_spent_keys & (1 << key_id)) == 0:
+			continue
+
+		var key: VaultKey = _vault_keys[key_id]
+		if not is_instance_valid(key) or not key._replicator.has_authority():
+			continue
+
+		_vault_keys.erase(key_id)
+		key.consume(_vault_key_spawner)

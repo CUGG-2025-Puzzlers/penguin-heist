@@ -34,6 +34,7 @@ func _capture_mouse() -> void:
 func _release_mouse() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
+
 func _update_countdown(seconds_left : int) -> void:
 	if not countdown_control.visible:
 		countdown_control.visible = true
