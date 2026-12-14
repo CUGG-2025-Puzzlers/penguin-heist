@@ -282,4 +282,7 @@ font_size = 28
 outline_size = 6
 text = "RESTRICTED"
 
+[node name="VaultKeySpawn" type="Marker3D" parent="." unique_id=2064994716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 0.5, 18.7)
+
 [editable path="RestrictedArea1"]

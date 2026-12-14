@@ -19,10 +19,15 @@ extends Map
 
 @onready var _round_timer : Timer = %RoundTimer
 @onready var _replicator : FusionSharedReplicator = %MapReplicator
-@onready var _vault_key_spawn: Marker3D = $Office/VaultKeySpawn
+@onready var _vault_key_spawns: Array[Marker3D] = [
+	$NavigationRegion3D/Office/VaultKeySpawn,
+	$NavigationRegion3D/Entrance/VaultKeySpawn,
+	$NavigationRegion3D/Cubicles/VaultKeySpawn,
+	$NavigationRegion3D/Security/VaultKeySpawn,
+]
 @onready var _vault_key_spawner: FusionSpawner = %VaultKeySpawner
 
-var _vault_key: VaultKey
+var _vault_keys: Dictionary[int, VaultKey] = {}
 
 const VAULT_UNLOCK_RANGE: float = 5.0
 
@@ -33,7 +38,12 @@ var vault_open_doors: int = 0:
 		vault_open_doors = value
 		if is_node_ready():
 			_apply_vault_door_states()
-			_consume_vault_key()
+
+var vault_spent_keys: int = 0:
+	set(value):
+		vault_spent_keys = value
+		if is_node_ready():
+			_consume_spent_vault_keys.call_deferred()
 
 @onready var _van: Van = %Van
 
@@ -76,15 +86,6 @@ func _ready() -> void:
 	GlobalEvents.request_player_names()
 	
 	GlobalEvents.escape_requested.connect(_on_escape_requested)
-	_vault_door.unlock_requested.connect(_on_vault_unlock_requested)
-	_vault_key_spawner.spawned.connect(_on_vault_key_spawned)
-	
-	if vault_unlocked:
-		_vault_door.open(false)
-	
-	_vault_key = _vault_key_spawner.spawn() as VaultKey
-	if _vault_key:
-		_vault_key.global_position = _vault_key_spawn.global_position
 	_register_vault_doors()
 	_apply_vault_door_states(false)
 	_vault_key_spawner.spawned.connect(_on_vault_key_spawned)
@@ -104,11 +105,16 @@ func _ready() -> void:
 	GlobalEvents.gate_open_requested.connect(_on_gate_open_requested)
 	
 	if Fusion.is_master_client():
+
 		_spawn_entity(Entity.ID.KEYCARD, _keycard_spawn_markers)
 
-		_vault_key = _vault_key_spawner.spawn() as VaultKey
-		if _vault_key:
-			_vault_key.global_position = _vault_key_spawn.global_position
+		for key_id in range(_vault_key_spawns.size()):
+			var key := _vault_key_spawner.spawn() as VaultKey
+			if key == null:
+				continue
+			
+			key.global_position = _vault_key_spawns[key_id].global_position
+			key.vault_key_id = key_id
 
 		_round_timer.timeout.connect(_on_round_end)
 		seconds_left = round_time
@@ -358,42 +364,61 @@ func _escape(player_id: int) -> void:
 	_on_round_end(player_id)
 
 func _on_vault_key_spawned(node: Node3D) -> void:
-	_vault_key = node as VaultKey
-	_consume_vault_key.call_deferred()
+	var key := node as VaultKey
+	if key == null:
+		return
+
+	key.vault_key_id_changed.connect(_register_vault_key.bind(key))
+	_register_vault_key(key)
+
+func _register_vault_key(key: VaultKey) -> void:
+	if key.vault_key_id < 0:
+		return
+
+	_vault_keys[key.vault_key_id] = key
+
+	_consume_spent_vault_keys.call_deferred()
 
 func _on_vault_unlock_requested(key: VaultKey, door_number: int) -> void:
-	if not key.replicator.has_authority():
+	if not key._replicator.has_authority():
 		return
 
 	if _replicator.has_authority():
-		_toggle_vault(door_number)
+		_toggle_vault(door_number, key.vault_key_id)
 	else:
-		Fusion.rpc_to_player(_replicator.get_owner_id(), _toggle_vault, door_number)
+		Fusion.rpc_to_player(
+			_replicator.get_owner_id(),
+			_toggle_vault,
+			door_number,
+			key.vault_key_id
+		)
 
 @rpc("any_peer", "call_remote", "reliable")
-func _toggle_vault(door_number: int) -> void:
+func _toggle_vault(door_number: int, key_id: int) -> void:
 	if not _replicator.has_authority():
-		return
-	
-	if vault_open_doors != 0:
 		return
 
 	var door: VaultDoor = _vault_doors.get(door_number)
-	if door == null:
+	var key: VaultKey = _vault_keys.get(key_id)
+	if door == null or not is_instance_valid(key) or not key.is_held:
 		return
 
-	if not is_instance_valid(_vault_key) or not _vault_key.is_held:
+	var door_bit: int = 1 << (door_number - 4)
+	var key_bit: int = 1 << key_id
+	if (vault_open_doors & door_bit) != 0 or (vault_spent_keys & key_bit) != 0:
 		return
 
-	if _vault_key.global_position.distance_to(door.global_position) > VAULT_UNLOCK_RANGE:
+	if key.global_position.distance_to(door.global_position) > VAULT_UNLOCK_RANGE:
 		return
 
-	var door_bit := 1 << (door_number - 4)
-	vault_open_doors = door_bit
+	vault_open_doors |= door_bit
+	vault_spent_keys |= key_bit
+
+@rpc("any_peer", "call_remote", "reliable")
 
 func _register_vault_doors() -> void:
 	for door_number in range(4, 10):
-		var path := "Safe/VaultDoor%dHinge" % door_number
+		var path := "NavigationRegion3D/Safe/VaultDoor%dHinge" % door_number
 		var door := get_node_or_null(path) as VaultDoor
 		if door == null:
 			continue
@@ -410,13 +435,14 @@ func _apply_vault_door_states(animate: bool = true) -> void:
 		else:
 			door.close(animate)
 
-func _consume_vault_key() -> void:
-	if vault_open_doors == 0 or not is_instance_valid(_vault_key):
-		return
+func _consume_spent_vault_keys() -> void:
+	for key_id in _vault_keys.keys():
+		if (vault_spent_keys & (1 << key_id)) == 0:
+			continue
 
-	if not _vault_key.replicator.has_authority():
-		return
+		var key: VaultKey = _vault_keys[key_id]
+		if not is_instance_valid(key) or not key._replicator.has_authority():
+			continue
 
-	var key := _vault_key
-	_vault_key = null
-	key.consume(_vault_key_spawner)
+		_vault_keys.erase(key_id)
+		key.consume(_vault_key_spawner)

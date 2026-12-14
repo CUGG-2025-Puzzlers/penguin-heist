@@ -27,7 +27,7 @@
 
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
-property_count = 3
+property_count = 4
 properties/0/path = NodePath(".:seconds_left")
 properties/0/max_array_capacity = 0
 properties/0/interface_tag = ""
@@ -46,6 +46,12 @@ properties/2/interface_tag = ""
 properties/2/interpolate = 0
 properties/2/element_type = 0
 properties/2/element_class_name = ""
+properties/3/path = NodePath(".:vault_spent_keys")
+properties/3/max_array_capacity = 0
+properties/3/interface_tag = ""
+properties/3/interpolate = 0
+properties/3/element_type = 0
+properties/3/element_class_name = ""
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hou4m"]
 

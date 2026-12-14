@@ -1,5 +1,5 @@
 class_name VaultDoor
-extends Interactable
+extends InteractableObject
 
 signal unlock_requested(key: VaultKey)
 
