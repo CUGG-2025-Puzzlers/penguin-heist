@@ -12,15 +12,16 @@ extends Node
 @onready var _debug_root     : Control = %DebugRoot
 
 # Network Spawners
-@onready var _player_spawner  : FusionSpawner = %PlayerSpawner
-@onready var _entity_spawner  : FusionSpawner = %EntitySpawner
-@onready var _map_spawner     : FusionSpawner = %MapSpawner
-@onready var _npc_spawner     : FusionSpawner = %NPCSpawner
+@onready var _player_spawner: FusionSpawner = %PlayerSpawner
+@onready var _entity_spawner: FusionSpawner = %EntitySpawner
+@onready var _map_spawner   : FusionSpawner = %MapSpawner
+@onready var _npc_spawner   : FusionSpawner = %NPCSpawner
 
 var _player      : PlayerController
 var _current_map : Map
 var _current_menu: Menu
 var _active_huds : Dictionary[HUD.ID, HUD]
+var _active_entities: Array[Entity]
 
 #region Node Overrides
 
@@ -41,6 +42,7 @@ func _ready() -> void:
 	GlobalEvents.entity_spawn_requested.connect(_on_entity_spawn_requested)
 	GlobalEvents.bound_entity_spawn_requested.connect(_on_bound_entity_spawn_requested)
 	GlobalEvents.entity_despawn_requested.connect(_on_entity_despawn_requested)
+	GlobalEvents.entity_despawn_all_requested.connect(_on_entity_despawn_all_requested)
 	GlobalEvents.npc_spawn_requested.connect(_on_npc_spawn_requested)
 
 	GlobalEvents.end_round_requested.connect(_on_end_round_requested)
@@ -126,6 +128,10 @@ func _on_entity_despawn_requested(entity: Entity) -> void:
 	print("Entity despawn request accepted. Despawning entity `%s`" % entity.name)
 	_despawn_entity(entity)
 
+func _on_entity_despawn_all_requested() -> void:
+	print("Entity despawn all request accepted. Despawning all entities")
+	_despawn_all_entities()
+
 func _on_npc_spawn_requested(pos: Vector3, route: Array[Marker3D]) -> void:
 	print("NPC spawn request accepted. Spawning NPC")
 	_spawn_npc(pos, route)
@@ -198,6 +204,9 @@ func _load_entity(entity_id: Entity.ID) -> Entity:
 		print(error)
 		return null
 	
+	if entity_id != Entity.ID.SNOWBALL:
+		_active_entities.append(entity)
+	
 	return entity
 
 func _spawn_entity(entity_id: Entity.ID, spawn_marker: Marker3D) -> void:
@@ -222,6 +231,15 @@ func _spawn_bound_entity(
 
 func _despawn_entity(entity: Entity) -> void:
 	_entity_spawner.despawn(entity)
+
+func _despawn_all_entities() -> void:
+	for entity: Entity in _active_entities:
+		if entity == null:
+			continue
+		
+		_despawn_entity(entity)
+	
+	_active_entities.clear()
 
 #endregion
 
@@ -366,6 +384,7 @@ func _on_end_round_requested(results: Dictionary) -> void:
 	#TODO: pause movement of all players/npcs, while showing a round end popup and sfx (like mario party i think?) 
 	await _change_menu(Menu.ID.RESULT)
 	_remove_all_hud()
+	_despawn_all_entities()
 	
 	if _current_menu is ResultMenu:
 		_current_menu.display_results(results)

@@ -30,6 +30,7 @@ func complete_map_change() -> void:
 signal entity_spawn_requested(entity_id: Entity.ID, marker: Marker3D)
 signal bound_entity_spawn_requested(entity_id: Entity.ID, marker: Marker3D, target_node: Node3D)
 signal entity_despawn_requested(entity: Entity)
+signal entity_despawn_all_requested()
 
 func request_entity_spawn(entity_id: Entity.ID, marker: Marker3D) -> void:
 	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()
@@ -50,6 +51,10 @@ func request_bound_entity_spawn(
 func request_entity_despawn(entity: Entity) -> void:
 	print("Requesting to despawn entity `%s`" % entity.name)
 	entity_despawn_requested.emit(entity)
+
+func request_entity_despawn_all() -> void:
+	print("Requesting to despawn all entities")
+	entity_despawn_all_requested.emit()
 
 #endregion
 
