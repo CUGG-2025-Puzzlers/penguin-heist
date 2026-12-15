@@ -32,7 +32,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Only check for UI toggle if in game
-	if not Fusion.get_room().custom_properties[KEY_GAME_STARTED]:
+	if Fusion.is_in_room() and not Fusion.get_room().custom_properties[KEY_GAME_STARTED]:
 		return
 	
 	if not event is InputEventKey:
