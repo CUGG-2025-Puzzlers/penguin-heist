@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://ndytlmwu8xmc"]
 
 [ext_resource type="Script" uid="uid://dvfppm0lfnaq1" path="res://common/main/main.gd" id="1_v2ws0"]
-[ext_resource type="PackedScene" uid="uid://c3gtpvl27vr4t" path="res://world/maps/test_map/test_map.tscn" id="2_4eugw"]
 [ext_resource type="PackedScene" uid="uid://rpctaayobx1q" path="res://world/entities/items/snowball/snowball.tscn" id="2_es36h"]
 [ext_resource type="PackedScene" uid="uid://c2vrskj1bu6t7" path="res://world/entities/items/money/money_pile.tscn" id="2_gpk2e"]
 [ext_resource type="PackedScene" uid="uid://c6mor2d4870ba" path="res://world/player/character_controller.tscn" id="2_qfc1f"]
 [ext_resource type="PackedScene" uid="uid://bsmgtg4twoy8j" path="res://world/entities/items/fish/fish.tscn" id="3_4eugw"]
 [ext_resource type="PackedScene" uid="uid://dgjirdpi6fp3n" path="res://world/maps/game_lobby/game_lobby.tscn" id="3_5okgu"]
 [ext_resource type="PackedScene" uid="uid://v8ly8nftjqth" path="res://world/maps/bank/bank.tscn" id="4_5okgu"]
+[ext_resource type="PackedScene" uid="uid://dhhdklc3vtyh" path="res://world/items/snowpile/snowpile.tscn" id="4_wl112"]
 [ext_resource type="PackedScene" uid="uid://nl3qrs3f2xix" path="res://world/entities/items/money/cash.tscn" id="6_wiimp"]
+[ext_resource type="PackedScene" uid="uid://bkeyc4rd8nq2t" path="res://world/entities/items/keycard/keycard.tscn" id="7_keycard"]
 [ext_resource type="PackedScene" uid="uid://bvo1yrsb2yl2i" path="res://world/npcs/npc.tscn" id="10_06hnu"]
 [ext_resource type="AudioStream" uid="uid://cw4k6c2nl7agi" path="res://audio/Penguin_heist_high_pitch.wav" id="20_fmh7f"]
 [ext_resource type="PackedScene" uid="uid://uapxe6fbyhq2" path="res://world/cosmetics/scenes/cone.tscn" id="headwear_cone"]
@@ -26,12 +27,35 @@
 [ext_resource type="PackedScene" uid="uid://b1yjeaq3ximvu" path="res://world/entities/items/valuables/graphics_card.tscn" id="loot_graphics_card"]
 [ext_resource type="PackedScene" uid="uid://cdn5thl76fowj" path="res://world/entities/items/valuables/pearl_necklace.tscn" id="loot_pearl_necklace"]
 [ext_resource type="PackedScene" uid="uid://ykc6kau163i4" path="res://world/entities/items/valuables/ram.tscn" id="loot_ram"]
-[ext_resource type="PackedScene" uid="uid://bkeyc4rd8nq2t" path="res://world/entities/items/keycard/keycard.tscn" id="7_keycard"]
 
 [sub_resource type="Environment" id="Environment_4eugw"]
 background_mode = 1
 background_color = Color(0.49411765, 0.74509805, 0.8784314, 1)
 ambient_light_color = Color(0.21950102, 0.21950102, 0.21950102, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sontw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq8a6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hj6nr"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbqal"]
+
+[sub_resource type="PackedScene" id="PackedScene_ga8iv"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
+"names": PackedStringArray("TestMap", "Node2D", "CSGCombiner3D", "CSGCombiner3D", "transform", "use_collision", "Floor", "CSGBox3D", "size", "material", "Wall", "CSGBox3D", "transform", "size", "material", "Money", "CSGBox3D", "transform", "material", "CSGBox3D", "CSGBox3D", "transform", "size", "material", "CSGCylinder3D", "CSGCylinder3D", "transform", "operation", "radius", "height", "sides", "Fish", "transform", "CharacterController", "transform", "DirectionalLight3D", "DirectionalLight3D", "transform", "Snowpile", "transform"),
+"node_count": 11,
+"node_ids": PackedInt32Array(807114143, 819369266, 384803664, 354345127, 1436597736, 1905798025, 1217157253, 372867731, 1436483759, 450116111, 297806172),
+"node_paths": [NodePath("."), NodePath("./CSGCombiner3D"), NodePath("./CSGCombiner3D"), NodePath("./CSGCombiner3D"), NodePath("./CSGCombiner3D"), NodePath("./CSGCombiner3D/CSGBox3D"), NodePath("./CSGCombiner3D"), NodePath("."), NodePath("."), NodePath(".")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 0, 0, 1073741824, 0, 3, 2, -1, 2, 4, 0, 5, 1, 0, 1073741825, 0, 7, 6, -1, 2, 8, 2, 9, 3, 0, 1073741826, 0, 11, 10, -1, 3, 12, 4, 13, 5, 14, 6, 0, 1073741827, 0, 16, 15, -1, 2, 17, 7, 18, 8, 0, 1073741828, 0, 20, 19, -1, 3, 21, 9, 22, 10, 23, 11, 0, 1073741829, 0, 25, 24, -1, 5, 26, 12, 27, 13, 28, 14, 29, 15, 30, 16, 0, 1073741830, 0, 2147483647, 31, 17, 1, 32, 18, 0, 1073741831, 0, 2147483647, 33, 19, 1, 34, 20, 0, 1073741832, 0, 36, 35, -1, 1, 37, 21, 0, 1073741833, 0, 2147483647, 38, 22, 1, 39, 23, 0),
+"variants": [Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0), true, Vector3(100, 1, 100), SubResource("StandardMaterial3D_sontw"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.5, 0), Vector3(4, 4, 1), SubResource("StandardMaterial3D_pq8a6"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2.8), SubResource("StandardMaterial3D_hj6nr"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5000001, 3.85, -6.2000003), Vector3(7.4, 6.5, 1), SubResource("StandardMaterial3D_cbqal"), Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.30000034, 0.049999718), 2, 2.7, 1.3, 16, ExtResource("3_4eugw"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, -1.6), ExtResource("2_qfc1f"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.5, -3.6000001), Transform3D(0.64278764, 0.49240384, -0.5868241, 0.26200262, 0.57853186, 0.77243483, 0.7198463, -0.650261, 0.24286205, -11, 8.7, 5.7), ExtResource("4_wl112"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.174819, 0.539592, -2.773785)],
+"version": 3
+}
 
 [node name="Main" type="Node" unique_id=122788503]
 process_mode = 3
@@ -48,7 +72,7 @@ unique_name_in_owner = true
 
 [node name="MapSpawner" type="FusionSpawner" parent="World/MapRoot" unique_id=408891577]
 spawn_map_mode = 0
-spawnable_scenes = Array[PackedScene]([ExtResource("2_4eugw"), ExtResource("3_5okgu"), ExtResource("4_5okgu")])
+spawnable_scenes = Array[PackedScene]([SubResource("PackedScene_ga8iv"), ExtResource("3_5okgu"), ExtResource("4_5okgu")])
 unique_name_in_owner = true
 
 [node name="EntityRoot" type="Node3D" parent="World" unique_id=126537745]
