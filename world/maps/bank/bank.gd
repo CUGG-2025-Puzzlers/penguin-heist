@@ -48,7 +48,6 @@ var vault_spent_keys: int = 0:
 @onready var _van: Van = %Van
 
 var _round_ended := false
-var round_time : int
 var player_names: Dictionary
 
 var _security_timer : Timer
@@ -119,8 +118,10 @@ func _ready() -> void:
 			key.vault_key_id = key_id
 
 		_round_timer.timeout.connect(_on_round_end)
-		seconds_left = round_time
-		_round_timer.start(round_time)
+		# Lock in the duration at round start, even if someone disconnects.
+		var extra_players := maxi(0, Fusion.get_room().get_player_count() - 1)
+		seconds_left = maxi(60, int(_round_timer.wait_time) - 60 * extra_players)
+		_round_timer.start(seconds_left)
 
 func _spawn_vault_loot() -> void:
 	var primary_loot: Array[Entity.ID] = [

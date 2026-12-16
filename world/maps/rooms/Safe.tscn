@@ -89,9 +89,14 @@ material = SubResource("StandardMaterial3D_8s5ki")
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1275450907]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 11, 0.75, 29.525002)
 operation = 2
-radius = 1.3000001
+radius = 1.5
 height = 1.25
 sides = 16
+
+[node name="EntranceThreshold" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.8, 29.525)
+size = Vector3(3.1, 0.6, 1.35)
+material = SubResource("StandardMaterial3D_m1pxy")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="CSGCombiner3D" unique_id=1100919708]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 11, 0.85, 29.525002)
@@ -245,37 +250,37 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, 22)
 [node name="VaultLoot" type="Node3D" parent="."]
 
 [node name="Vault4" type="Marker3D" parent="VaultLoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.17, 26.325)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0.17, 26.325)
 
 [node name="Bonus" type="Marker3D" parent="VaultLoot/Vault4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 1.45)
 
 [node name="Vault5" type="Marker3D" parent="VaultLoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.17, 21.725)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0.17, 21.725)
 
 [node name="Bonus" type="Marker3D" parent="VaultLoot/Vault5"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 1.45)
 
 [node name="Vault6" type="Marker3D" parent="VaultLoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.17, 17.525)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0.17, 17.525)
 
 [node name="Bonus" type="Marker3D" parent="VaultLoot/Vault6"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 1.45)
 
 [node name="Vault7" type="Marker3D" parent="VaultLoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6, 0.17, 26.325)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.25, 0.17, 26.325)
 
 [node name="Bonus" type="Marker3D" parent="VaultLoot/Vault7"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 1.45)
 
 [node name="Vault8" type="Marker3D" parent="VaultLoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6, 0.17, 21.725)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.25, 0.17, 21.725)
 
 [node name="Bonus" type="Marker3D" parent="VaultLoot/Vault8"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 1.45)
 
 [node name="Vault9" type="Marker3D" parent="VaultLoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6, 0.17, 17.525)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.25, 0.17, 17.525)
 
 [node name="Bonus" type="Marker3D" parent="VaultLoot/Vault9"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 1.45)

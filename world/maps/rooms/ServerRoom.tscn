@@ -274,11 +274,11 @@ mesh = SubResource("ArrayMesh_8wopt")
 [node name="SecurityCamera" parent="." unique_id=1472518828 instance=ExtResource("2_cam")]
 transform = Transform3D(-0.7861829, 0, 0.6180339, 0, 1, 0, -0.6180339, 0, -0.7861829, 14.7, 2.15, 20.3)
 view_range = 8
-view_angle = 22
+view_angle = 18
 tilt = 25
-sweep_angle = 60
-sweep_time = 4
-sweep_pause = 1
+sweep_angle = 94
+sweep_time = 6
+sweep_pause = 2
 
 [node name="DoorSign" type="Label3D" parent="." unique_id=1904870002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.35, 27.02)

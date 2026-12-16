@@ -3,7 +3,7 @@ extends InteractableObject
 
 signal unlock_requested(key: VaultKey)
 
-const OPEN_ANGLE: float = PI / 2.0
+const OPEN_ANGLE: float = -PI / 2.0
 
 var _is_open: bool = false
 var _swing: Tween

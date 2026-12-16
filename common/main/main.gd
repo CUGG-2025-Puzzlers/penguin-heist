@@ -21,7 +21,6 @@ var _player      : PlayerController
 var _current_map : Map
 var _current_menu: Menu
 var _active_huds : Dictionary[HUD.ID, HUD]
-var _active_entities: Array[Entity]
 
 #region Node Overrides
 
@@ -207,9 +206,6 @@ func _load_entity(entity_id: Entity.ID) -> Entity:
 		print(error)
 		return null
 	
-	if entity_id != Entity.ID.SNOWBALL:
-		_active_entities.append(entity)
-	
 	return entity
 
 func _spawn_entity(entity_id: Entity.ID, spawn_marker: Marker3D) -> void:
@@ -236,13 +232,11 @@ func _despawn_entity(entity: Entity) -> void:
 	_entity_spawner.despawn(entity)
 
 func _despawn_all_entities() -> void:
-	for entity: Entity in _active_entities:
-		if entity == null:
-			continue
-		
-		_despawn_entity(entity)
-	
-	_active_entities.clear()
+	# Picking up an item can transfer authority away from its original spawner.
+	for entity in _entity_root.get_children():
+		# Bank handles vault keys through its dedicated spawner.
+		if entity is Entity and not entity is VaultKey and entity._replicator.has_authority():
+			_despawn_entity(entity)
 
 #endregion
 
@@ -385,9 +379,13 @@ func _spawn_npc(pos: Vector3, route: Array[Marker3D]) -> void:
 
 func _on_end_round_requested(results: Dictionary) -> void:
 	#TODO: pause movement of all players/npcs, while showing a round end popup and sfx (like mario party i think?) 
+	if is_instance_valid(_player):
+		_player.held_item = null
+		_player.equipped_headwear = null
+		_player.hide_current_prompt()
+	_despawn_all_entities()
 	await _change_menu(Menu.ID.RESULT)
 	_remove_all_hud()
-	_despawn_all_entities()
 	
 	if _current_menu is ResultMenu:
 		_current_menu.display_results(results)
