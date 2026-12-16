@@ -66,6 +66,24 @@ theme_override_font_sizes/font_size = 30
 text = "00:00"
 horizontal_alignment = 1
 
+[node name="ThreatLevel" type="Label" parent="CountdownTimer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = 2.0
+offset_right = 180.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"OutlinedLabel"
+theme_override_font_sizes/font_size = 18
+text = "Threat: 0%"
+horizontal_alignment = 1
+
 [node name="Quota" type="Label" parent="." unique_id=284734373]
 unique_name_in_owner = true
 visible = false

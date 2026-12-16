@@ -2,12 +2,14 @@ extends HUD
 
 @onready var countdown_control: Control = %CountdownTimer
 @onready var countdown_label : Label = %Countdown
+@onready var threat_label    : Label = %ThreatLevel
 @onready var quota_label     : Label = %Quota
 @onready var snowball_counter: Label = %SnowballCounter
 
 func _ready() -> void:
 	GlobalEvents.round_started.connect(_on_round_started)
 	GlobalEvents.update_countdown_requested.connect(_update_countdown)
+	GlobalEvents.threat_updated.connect(_update_threat)
 	GlobalEvents.update_quota_requested.connect(_update_quota)
 	GlobalEvents.update_snowball_count_requested.connect(_update_snowball_count)
 	
@@ -44,6 +46,20 @@ func _update_countdown(seconds_left : int) -> void:
 	# print("Minutes left: " + str(timer_min))
 	# print("Seconds left: " + str(timer_sec))
 	countdown_label.text = "%d:%02d" % [timer_min, timer_sec]
+
+func _update_threat(threat: float, state: Lockdown.State, seconds: float) -> void:
+	threat_label.text = "Threat: %d%%" % ceili(threat)
+	match state:
+		Lockdown.State.COUNTDOWN:
+			threat_label.text += "  •  Lockdown in %ds" % ceili(seconds)
+			threat_label.modulate = Color.SALMON
+		Lockdown.State.LOCKED:
+			threat_label.text += "  •  LOCKDOWN"
+			threat_label.modulate = Color.SALMON
+		Lockdown.State.ALERT:
+			threat_label.modulate = Color.GOLD
+		_:
+			threat_label.modulate = Color.WHITE
 
 func _update_quota(cur_cash : int, quota : int) -> void:
 	if not quota_label.visible:
