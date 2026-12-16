@@ -62,6 +62,7 @@ func _on_leave_game_pressed() -> void:
 #endregion
 
 func _start_game() -> void:
+	Fusion.get_room().set_open(false)
 	Fusion.get_room().set_properties({ KEY_GAME_STARTED : true})
 	GlobalEvents.request_map_change(selected_map)
 	_start_game_button.visible = false

@@ -9,10 +9,14 @@ var _is_open: bool = false
 var _swing: Tween
 
 func _ready() -> void:
-	prompt.text = "E to unlock with vault key"
+	prompt.text = "E to open with vault key"
+
+func show_prompt() -> void:
+	if not _is_open:
+		super.show_prompt()
 
 func interact(_hand: Marker3D, player) -> void:
-	if player.held_item is VaultKey:
+	if not _is_open and player.held_item is VaultKey:
 		unlock_requested.emit(player.held_item)
 
 func open(animate: bool = true) -> void:
@@ -27,9 +31,7 @@ func _set_open(value: bool, animate: bool) -> void:
 
 	_is_open = value
 	if _is_open:
-		prompt.text = "E to close and lock with vault key"
-	else:
-		prompt.text = "E to unlock with vault key"
+		hide_prompt()
 
 	if _swing and _swing.is_running():
 		_swing.kill()

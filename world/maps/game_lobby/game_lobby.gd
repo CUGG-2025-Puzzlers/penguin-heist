@@ -19,6 +19,7 @@ const HEADWEAR_SPAWN_INTERVAL: float = 1.0
 func _ready() -> void:
 	super._ready()
 	if Fusion.is_master_client():
+		Fusion.get_room().set_open(true)
 		_spawn_headwear()
 
 

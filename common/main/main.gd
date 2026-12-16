@@ -109,6 +109,9 @@ func _on_remove_all_hud_requested() -> void:
 func _on_player_spawn_requested(pos: Vector3) -> void:
 	print("Player spawn request accepted. Spawning player")
 	_spawn_player(pos)
+	# The replicated lobby map has arrived on this peer.
+	if _current_menu is ResultMenu:
+		_change_menu(Menu.ID.GAME_LOBBY)
 
 func _on_entity_spawn_requested(entity_id: Entity.ID, spawn_marker: Marker3D) -> void:
 	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dvfppm0lfnaq1" path="res://common/main/main.gd" id="1_v2ws0"]
 [ext_resource type="PackedScene" uid="uid://rpctaayobx1q" path="res://world/entities/items/snowball/snowball.tscn" id="2_es36h"]
+[ext_resource type="PackedScene" uid="uid://dcw5cfjt2waq4" path="res://world/items/vaultkey/vaultkey.tscn" id="10_n5p7n"]
 [ext_resource type="PackedScene" uid="uid://c2vrskj1bu6t7" path="res://world/entities/items/money/money_pile.tscn" id="2_gpk2e"]
 [ext_resource type="PackedScene" uid="uid://c6mor2d4870ba" path="res://world/player/character_controller.tscn" id="2_qfc1f"]
 [ext_resource type="PackedScene" uid="uid://bsmgtg4twoy8j" path="res://world/entities/items/fish/fish.tscn" id="3_4eugw"]
@@ -77,6 +78,9 @@ unique_name_in_owner = true
 
 [node name="EntityRoot" type="Node3D" parent="World" unique_id=126537745]
 unique_name_in_owner = true
+
+[node name="VaultKeySpawner" type="FusionSpawner" parent="World/EntityRoot" unique_id=146725714 groups=["vault_key_spawner"]]
+spawnable_scenes = Array[PackedScene]([ExtResource("10_n5p7n")])
 
 [node name="EntitySpawner" type="FusionSpawner" parent="World/EntityRoot" unique_id=1770662900]
 spawnable_scenes = Array[PackedScene]([ExtResource("2_gpk2e"), ExtResource("6_wiimp"), ExtResource("2_es36h"), ExtResource("3_4eugw"), ExtResource("headwear_cone"), ExtResource("headwear_cowboy_hat"), ExtResource("headwear_pirate_hat"), ExtResource("headwear_pixel_sunglasses"), ExtResource("headwear_propeller_hat"), ExtResource("headwear_santa_hat"), ExtResource("headwear_security_hat"), ExtResource("headwear_top_hat"), ExtResource("headwear_wizard_hat"), ExtResource("loot_ram"), ExtResource("loot_graphics_card"), ExtResource("loot_pearl_necklace"), ExtResource("loot_gold_bar"), ExtResource("loot_gem"), ExtResource("loot_crown"), ExtResource("7_keycard")])

@@ -336,7 +336,7 @@ func _use_held_item() -> void:
 		held_item.slap(_raycast)
 		return
 
-	if held_item is Valuable:
+	if held_item is Valuable or held_item is VaultKey:
 		return #Maybe add throw function here?
 
 	if not can_throw or snowballCount <= 0:
