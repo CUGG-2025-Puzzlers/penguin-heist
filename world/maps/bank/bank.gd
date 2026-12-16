@@ -1,6 +1,6 @@
 extends Map
 
-@export var quota : int = 2000
+@export var quota : int = 1800
 ## seconds to turn cameras back on before lockdown
 @export var security_off_time : float = 15.0
 ## seconds the gate stays off after a keycard scan
