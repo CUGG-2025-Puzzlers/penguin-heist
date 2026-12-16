@@ -73,7 +73,7 @@ func _physics_process(_delta: float) -> void:
 		if _can_see(player):
 			# so it doesn't fire every frame
 			_next_spot_time = now + SPOT_COOLDOWN
-			GlobalEvents.trigger_alarm(player.global_position)
+			GlobalEvents.trigger_alarm(player.global_position, self)
 			return
 
 ## local player only, so each player counts once

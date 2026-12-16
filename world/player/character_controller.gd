@@ -545,7 +545,7 @@ func stun(impulse: Vector3, duration: float, _attacker_id: int) -> void:
 
 	state = State.KNOCKED
 	
-	AudioManager.play_3d(AudioManager.SFX.ON_STUNNED, _ragdoll.global_position)
+	AudioManager.play_3d(AudioManager.SFX.ON_STUNNED, global_position)
 	
 	ragdoll_visible = true
 	_ragdoll.apply_central_impulse(impulse)

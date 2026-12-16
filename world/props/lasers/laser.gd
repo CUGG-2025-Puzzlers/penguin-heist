@@ -50,7 +50,7 @@ func _on_body_entered(body: Node3D) -> void:
 	if now - _last_trip_time < TRIP_COOLDOWN:
 		return
 	_last_trip_time = now
-	GlobalEvents.trigger_alarm(body.global_position)
+	GlobalEvents.trigger_alarm(body.global_position, self)
 
 func _is_local_player(player: PlayerController) -> bool:
 	return not Fusion.is_connected_to_photon() or player._replicator.has_authority()

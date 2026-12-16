@@ -60,12 +60,11 @@ func request_entity_despawn_all() -> void:
 
 #region Security
 
-signal alarm_triggered(pos: Vector3)
+signal alarm_triggered(pos: Vector3, source: Node3D)
 
 ## Emits a signal that the security alarm was triggered.
-func trigger_alarm(pos: Vector3) -> void:
-	print("Alarm triggered successfully")
-	alarm_triggered.emit(pos)
+func trigger_alarm(pos: Vector3, source: Node3D) -> void:
+	alarm_triggered.emit(pos, source)
 
 signal security_toggle_requested()
 signal security_disabled(duration: float)
