@@ -64,7 +64,6 @@ signal alarm_triggered(pos: Vector3)
 
 ## Emits a signal that the security alarm was triggered.
 func trigger_alarm(pos: Vector3) -> void:
-	print("Alarm triggered successfully")
 	alarm_triggered.emit(pos)
 
 signal security_toggle_requested()

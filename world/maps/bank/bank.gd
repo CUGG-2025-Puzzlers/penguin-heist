@@ -1,14 +1,13 @@
 extends Map
 
-@export var quota : int = 800
-## seconds to turn cameras back on before lockdown
+@export var quota : int = 1800
+## Seconds before cameras automatically turn back on.
 @export var security_off_time : float = 15.0
 ## seconds the gate stays off after a keycard scan
 @export var gate_open_time : float = 5.0
 @export var _keycard_spawn_markers : Array[Marker3D]
 
 @export_group("Lockdown")
-## out of 100
 @export var threat_per_alarm : float = 50.0
 @export var threat_decay_per_second : float = 2.0
 ## seconds for the shutter to come down
@@ -25,7 +24,7 @@ extends Map
 	$NavigationRegion3D/Cubicles/VaultKeySpawn,
 	$NavigationRegion3D/Security/VaultKeySpawn,
 ]
-@onready var _vault_key_spawner: FusionSpawner = %VaultKeySpawner
+@onready var _vault_key_spawner: FusionSpawner = get_tree().get_first_node_in_group("vault_key_spawner")
 
 var _vault_keys: Dictionary[int, VaultKey] = {}
 
@@ -47,7 +46,7 @@ var vault_spent_keys: int = 0:
 
 @onready var _van: Van = %Van
 
-var round_time : int
+var _round_ended := false
 var player_names: Dictionary
 
 var _security_timer : Timer
@@ -75,6 +74,8 @@ var imprisoned_players: Dictionary = {}
 
 func _ready() -> void:
 	super._ready()
+
+	_configure_shadows(OS.has_feature("web"), OS.has_feature("pc"))
 
 	for child in %NavigationRegion3D.get_children(true):
 		if child is CSGCombiner3D:
@@ -106,6 +107,7 @@ func _ready() -> void:
 	
 	if Fusion.is_master_client():
 
+		_spawn_vault_loot()
 		_spawn_entity(Entity.ID.KEYCARD, _keycard_spawn_markers)
 
 		for key_id in range(_vault_key_spawns.size()):
@@ -117,10 +119,54 @@ func _ready() -> void:
 			key.vault_key_id = key_id
 
 		_round_timer.timeout.connect(_on_round_end)
-		seconds_left = round_time
-		_round_timer.start(round_time)
+		# Lock in the duration at round start, even if someone disconnects.
+		var extra_players := maxi(0, Fusion.get_room().get_player_count() - 1)
+		seconds_left = maxi(60, int(_round_timer.wait_time) - 60 * extra_players)
+		_round_timer.start(seconds_left)
+
+	GlobalEvents.complete_round_start()
+
+func _configure_shadows(web: bool, desktop: bool) -> void:
+	if web:
+		for light: OmniLight3D in find_children("*", "OmniLight3D", true, false):
+			light.shadow_enabled = false
+	elif desktop:
+		for room in %NavigationRegion3D.get_children():
+			if not room.scene_file_path.begins_with("res://world/maps/rooms/"):
+				continue
+
+			# Camera beams need shadows to stop at walls. The hallway camera lives on Bank.
+			var primary: Light3D = null
+			if room == %NavigationRegion3D.get_node("Hallway"):
+				primary = $SafeHallwayCamera/Pivot/Head/VisionLight
+			elif room.has_node("SecurityCamera"):
+				primary = room.get_node("SecurityCamera/Pivot/Head/VisionLight")
+			elif room.name == &"Safe":
+				primary = room.get_node("RoomLights/CentralCorridor")
+			elif room.name == &"Entrance":
+				primary = room.get_node("LightsMiddle/OmniLight3D7")
+
+			for light: Light3D in room.find_children("*", "Light3D", true, false):
+				if not light.shadow_enabled:
+					continue
+				if primary == null:
+					primary = light
+				light.shadow_enabled = light == primary
+
+func _spawn_vault_loot() -> void:
+	var primary_loot: Array[Entity.ID] = [
+		Entity.ID.MONEY_PILE, Entity.ID.MONEY_PILE,
+		Entity.ID.GOLD_BAR, Entity.ID.GEM, Entity.ID.CROWN, Entity.ID.GRAPHICS_CARD,
+	]
+	primary_loot.shuffle()
+	var bonus_loot: Array[Entity.ID] = [Entity.ID.GOLD_BAR, Entity.ID.CROWN]
+	for marker: Marker3D in $NavigationRegion3D/Safe/VaultLoot.get_children():
+		GlobalEvents.request_entity_spawn(primary_loot[marker.get_index()], marker)
+		GlobalEvents.request_entity_spawn(bonus_loot.pick_random(), marker.get_node("Bonus"))
 
 func _process(delta: float) -> void:
+	if _round_ended:
+		return
 	if Fusion.is_master_client():
 		seconds_left = ceili(_round_timer.time_left)
 
@@ -128,7 +174,7 @@ func _process(delta: float) -> void:
 		_update_lockdown(delta)
 
 func _on_round_end(player_id: int = -1) -> void:
-	if not _replicator.has_authority():
+	if _round_ended or not _replicator.has_authority():
 		return
 	
 	var escaped_players = _van.get_escaped_players(player_id)
@@ -140,7 +186,13 @@ func _on_round_end(player_id: int = -1) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _receive_round_results(results: Dictionary) -> void:
+	if _round_ended:
+		return
+	_round_ended = true
 	_round_timer.stop()
+	for key in _vault_keys.values():
+		if is_instance_valid(key) and key._replicator.has_authority():
+			key.consume(_vault_key_spawner)
 	GlobalEvents.request_end_round(results)
 
 func _on_add_cash_requested(amount: int) -> void:
@@ -189,10 +241,8 @@ func _toggle_security() -> void:
 		_security_timer.stop()
 		Fusion.rpc(_receive_security_on)
 
-## too slow, lockdown
 func _on_security_timer_timeout() -> void:
 	Fusion.rpc(_receive_security_on)
-	_start_lockdown()
 
 ## runs on everyone
 @rpc("authority", "call_local", "reliable")
@@ -413,8 +463,6 @@ func _toggle_vault(door_number: int, key_id: int) -> void:
 
 	vault_open_doors |= door_bit
 	vault_spent_keys |= key_bit
-
-@rpc("any_peer", "call_remote", "reliable")
 
 func _register_vault_doors() -> void:
 	for door_number in range(4, 10):

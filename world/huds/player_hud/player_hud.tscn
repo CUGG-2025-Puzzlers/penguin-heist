@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://cnerwgng75n40" path="res://world/huds/crosshair.png" id="1_gvqda"]
 [ext_resource type="Script" uid="uid://dnrsodpjo2sf8" path="res://world/huds/player_hud/player_hud.gd" id="1_peuab"]
 
+[ext_resource type="PackedScene" path="res://world/huds/lockdown_hud/lockdown_hud.tscn" id="3_lockdown"]
+
 [node name="PlayerHUD" type="Control" unique_id=1509901111]
 layout_mode = 3
 anchors_preset = 15
@@ -65,6 +67,11 @@ theme_type_variation = &"OutlinedLabel"
 theme_override_font_sizes/font_size = 30
 text = "00:00"
 horizontal_alignment = 1
+
+[node name="LockdownHUD" parent="." instance=ExtResource("3_lockdown")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
 
 [node name="Quota" type="Label" parent="." unique_id=284734373]
 unique_name_in_owner = true

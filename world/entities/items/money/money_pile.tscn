@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c2vrskj1bu6t7"]
 
 [ext_resource type="Script" uid="uid://ctly4x6dv3j12" path="res://world/entities/items/money/money_pile.gd" id="1_5gfrf"]
-[ext_resource type="PackedScene" uid="uid://br2phfry1cbx3" path="res://world/entities/items/money/money_pile_model.glb" id="2_model"]
+[ext_resource type="ArrayMesh" path="res://world/entities/items/money/pile_merged.res" id="2_model"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_5gfrf"]
 property_count = 1
@@ -23,7 +23,9 @@ script = ExtResource("1_5gfrf")
 owner_mode = 3
 replication_config = SubResource("FusionReplicationConfig_5gfrf")
 root_replication_mode = 1
-root_interpolation_mode = 2
+root_interpolation_mode = 0
+root_forecast_gravity = false
+sync_sleeping = false
 unique_name_in_owner = true
 process_priority = -2147483647
 process_physics_priority = -2147483647
@@ -32,7 +34,8 @@ process_physics_priority = -2147483647
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.5322056, -0.3)
 shape = SubResource("BoxShape3D_5gfrf")
 
-[node name="Model" parent="." unique_id=896130528 instance=ExtResource("2_model")]
+[node name="Model" type="MeshInstance3D" parent="." unique_id=896130528]
+mesh = ExtResource("2_model")
 transform = Transform3D(0.044, 0, 0, 0, 0.044, 0, 0, 0, 0.044, -0.21768016, -0.36332607, 0.33287105)
 
 [node name="Label3D" type="Label3D" parent="." unique_id=2047280137]

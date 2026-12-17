@@ -5,19 +5,21 @@ extends Menu
 @onready var _cash_label		: Label = %CashLabel
 @onready var _quota_bar			: ProgressBar = %QuotaBar
 @onready var _players_container	: BoxContainer = %Players
-@onready var _lobby_button		: Button   = %LobbyButton
+@onready var _countdown: Label = %Countdown
 
-const NO_ERROR: String = ""
-const ERROR_INVALID_DISPLAY_NAME: String = "Display Name is invalid"
-const ERROR_CONNECTION_FAILED   : String = "Failed to connect to server"
+const RETURN_SECONDS := 8.0
+var _remaining := RETURN_SECONDS
 
-func _ready() -> void:
-	_lobby_button.pressed.connect(_on_lobby_button_pressed)
-	_lobby_button.disabled = false
+func _process(delta: float) -> void:
+	_remaining -= delta
+	if _remaining > 0:
+		_countdown.text = "Returning to lobby in %d..." % ceili(_remaining)
+		return
 
-func _on_lobby_button_pressed() -> void:
-	GlobalEvents.request_map_change(Map.ID.GAME_LOBBY)
-	GlobalEvents.request_menu_change(Menu.ID.GAME_LOBBY)
+	_countdown.text = "Returning to lobby..."
+	if Fusion.is_master_client():
+		set_process(false)
+		GlobalEvents.request_map_change(Map.ID.GAME_LOBBY)
 
 func display_results(results: Dictionary) -> void:
 	if results["success"]:

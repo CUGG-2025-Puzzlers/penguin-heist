@@ -52,15 +52,35 @@ const VOLUME_DB = {
 	SFX.WEAR_HAT: -16.0,
 }
 
+func _ready() -> void:
+	Fusion.register_broadcast_receiver(self)
+
+func _exit_tree() -> void:
+	Fusion.unregister_broadcast_receiver(self)
+
 func play_3d(sound: SFX, pos: Vector3) -> void:
-	var player := AudioStreamPlayer3D.new()
+	var source = SOUNDS[sound]
+	var variant_index := randi_range(0, source.size() - 1) if source is Array else 0
+	var pitch := randf_range(0.9, 1.1)
+	_play_local(sound, pos, variant_index, pitch)
+	if Fusion.is_in_room():
+		Fusion.rpc(_play_local, sound, pos, variant_index, pitch)
+
+# Never relay received sounds. The originating peer already played its copy.
+@rpc("any_peer", "call_remote", "unreliable")
+func _play_local(sound: int, pos: Vector3, variant_index: int, pitch: float) -> void:
+	if not SOUNDS.has(sound) or not pos.is_finite() or not (pitch >= 0.89 and pitch <= 1.11):
+		return
 	var source = SOUNDS[sound]
 	if source is Array:
-		source = source.pick_random()
+		if variant_index < 0 or variant_index >= source.size():
+			return
+		source = source[variant_index]
+	var player := AudioStreamPlayer3D.new()
 	player.volume_db = VOLUME_DB.get(sound, 0.0)
 	player.stream = source
 	player.bus = "SFX"
-	player.pitch_scale = randf_range(0.9, 1.1)
+	player.pitch_scale = pitch
 	
 	add_child(player)
 	player.global_position = pos

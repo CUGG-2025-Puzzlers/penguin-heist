@@ -23,6 +23,7 @@ func _ready() -> void:
 	
 	_leave_game_button.pressed.connect(_on_leave_game_pressed)
 	GlobalEvents.became_master_client.connect(_on_became_master_client)
+	GlobalEvents.round_started.connect(_on_round_started)
 	
 	_spawn_local_player_label()
 	_set_room_code_label_text()
@@ -62,12 +63,13 @@ func _on_leave_game_pressed() -> void:
 #endregion
 
 func _start_game() -> void:
+	Fusion.get_room().set_open(false)
 	Fusion.get_room().set_properties({ KEY_GAME_STARTED : true})
 	GlobalEvents.request_map_change(selected_map)
-	_start_game_button.visible = false
+
+func _on_round_started() -> void:
+	_start_game_button.hide()
 	_hide_ui()
-	
-	GlobalEvents.complete_round_start()
 
 func _leave_game() -> void:
 	Fusion.leave_room()

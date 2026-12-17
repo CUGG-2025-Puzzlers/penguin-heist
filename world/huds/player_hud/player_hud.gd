@@ -2,12 +2,14 @@ extends HUD
 
 @onready var countdown_control: Control = %CountdownTimer
 @onready var countdown_label : Label = %Countdown
+@onready var lockdown_hud: Control = %LockdownHUD
 @onready var quota_label     : Label = %Quota
 @onready var snowball_counter: Label = %SnowballCounter
 
 func _ready() -> void:
 	GlobalEvents.round_started.connect(_on_round_started)
 	GlobalEvents.update_countdown_requested.connect(_update_countdown)
+	GlobalEvents.threat_updated.connect(lockdown_hud.update_threat)
 	GlobalEvents.update_quota_requested.connect(_update_quota)
 	GlobalEvents.update_snowball_count_requested.connect(_update_snowball_count)
 	
@@ -38,6 +40,7 @@ func _release_mouse() -> void:
 func _update_countdown(seconds_left : int) -> void:
 	if not countdown_control.visible:
 		countdown_control.visible = true
+		lockdown_hud.show()
 	
 	var timer_min : int = seconds_left / 60
 	var timer_sec : int = seconds_left - (timer_min * 60)

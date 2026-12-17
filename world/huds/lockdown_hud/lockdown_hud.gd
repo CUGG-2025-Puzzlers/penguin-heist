@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends Control
 ## threat meter and lockdown banner
 
 const COLOR_LOW: Color = Color(0.3, 0.9, 0.3)
@@ -13,9 +13,8 @@ var _pulse_tween: Tween
 
 func _ready() -> void:
 	_fill_style = _bar.get_theme_stylebox("fill") as StyleBoxFlat
-	GlobalEvents.threat_updated.connect(_on_threat_updated)
 
-func _on_threat_updated(threat: float, lockdown: Lockdown.State, seconds_to_lockdown: float) -> void:
+func update_threat(threat: float, lockdown: Lockdown.State, seconds_to_lockdown: float) -> void:
 	_set_threat(threat)
 
 	match lockdown:
