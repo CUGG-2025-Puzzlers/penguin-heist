@@ -8,8 +8,6 @@ extends Map
 @export var _keycard_spawn_markers : Array[Marker3D]
 
 @export_group("Lockdown")
-@export var debug_threat := true
-## out of 100
 @export var threat_per_alarm : float = 50.0
 @export var threat_decay_per_second : float = 2.0
 ## seconds for the shutter to come down
@@ -52,7 +50,6 @@ var _round_ended := false
 var player_names: Dictionary
 
 var _security_timer : Timer
-var _security_disabled_by := -1
 
 # host only, everyone else gets these from _receive_threat
 var _threat : float = 0.0
@@ -124,8 +121,6 @@ func _ready() -> void:
 		var extra_players := maxi(0, Fusion.get_room().get_player_count() - 1)
 		seconds_left = maxi(60, int(_round_timer.wait_time) - 60 * extra_players)
 		_round_timer.start(seconds_left)
-		if debug_threat:
-			get_tree().create_timer(110.0).timeout.connect(_log_threat_snapshot)
 
 func _spawn_vault_loot() -> void:
 	var primary_loot: Array[Entity.ID] = [
@@ -195,7 +190,7 @@ func _on_escape_requested(player: PlayerController) -> void:
 ## send to host
 func _on_security_toggle_requested() -> void:
 	if _replicator.has_authority():
-		_toggle_security(Fusion.get_local_player_id())
+		_toggle_security()
 	else:
 		Fusion.rpc_to_player(_replicator.get_owner_id(), _request_security_toggle)
 
@@ -204,24 +199,19 @@ func _request_security_toggle() -> void:
 	if not _replicator.has_authority():
 		return
 
-	_toggle_security(Fusion.get_rpc_sender())
+	_toggle_security()
 
 ## host only
-func _toggle_security(player_id: int) -> void:
+func _toggle_security() -> void:
 	if _security_timer.is_stopped():
-		_security_disabled_by = player_id
 		_security_timer.start(security_off_time)
-		_log_threat("security disabled", _threat, player_id)
 		Fusion.rpc(_receive_security_off, security_off_time)
 	else:
 		_security_timer.stop()
-		_log_threat("security restored manually", _threat, player_id)
 		Fusion.rpc(_receive_security_on)
 
 func _on_security_timer_timeout() -> void:
-	var previous := _threat
 	Fusion.rpc(_receive_security_on)
-	_log_threat("security timeout", previous, _security_disabled_by)
 
 ## runs on everyone
 @rpc("authority", "call_local", "reliable")
@@ -260,39 +250,19 @@ func _receive_gate_open(duration: float) -> void:
 #region Threat & Lockdown
 
 ## send to host, it owns the threat
-func _on_alarm_triggered(pos: Vector3, source: Node3D) -> void:
-	var sensor := str(get_path_to(source))
+func _on_alarm_triggered(pos: Vector3) -> void:
 	if _replicator.has_authority():
-		_handle_alarm(pos, sensor, Fusion.get_local_player_id())
+		_report_alarm(pos)
 	else:
-		Fusion.rpc_to_player(_replicator.get_owner_id(), _report_alarm, pos, sensor)
+		Fusion.rpc_to_player(_replicator.get_owner_id(), _report_alarm, pos)
 
 @rpc("any_peer", "call_remote", "reliable")
-func _report_alarm(pos: Vector3, sensor: String) -> void:
-	if _replicator.has_authority():
-		_handle_alarm(pos, sensor, Fusion.get_rpc_sender())
-
-func _handle_alarm(pos: Vector3, sensor: String, player_id: int) -> void:
-	var previous := _threat
-	_add_alarm_threat()
-	_log_threat("alarm source=%s pos=%s" % [sensor, pos], previous, player_id)
-	_send_nearest_guard(pos)
-
-func _log_threat_snapshot() -> void:
-	if not _round_ended:
-		_log_threat("snapshot", _threat)
-
-func _log_threat(event: String, previous: float, player_id: int = -1) -> void:
-	if not debug_threat:
+func _report_alarm(pos: Vector3) -> void:
+	if not _replicator.has_authority():
 		return
-	var actor := ""
-	if player_id >= 0:
-		actor = " player=%s (#%d)" % [player_names.get(player_id, "unknown"), player_id]
-	var elapsed := _round_timer.wait_time - _round_timer.time_left
-	print("[Threat] t=%.2fs remaining=%.2fs %s%s threat=%.2f->%.2f state=%s security_off_left=%.2fs" % [
-		elapsed, _round_timer.time_left, event, actor, previous, _threat,
-		Lockdown.State.find_key(_lockdown), _security_timer.time_left,
-	])
+
+	_add_alarm_threat()
+	_send_nearest_guard(pos)
 
 ## host only. busy guards (chasing, dragging, knocked out) don't come
 func _send_nearest_guard(pos: Vector3) -> void:
