@@ -122,6 +122,8 @@ func _ready() -> void:
 		seconds_left = maxi(60, int(_round_timer.wait_time) - 60 * extra_players)
 		_round_timer.start(seconds_left)
 
+	GlobalEvents.complete_round_start()
+
 func _spawn_vault_loot() -> void:
 	var primary_loot: Array[Entity.ID] = [
 		Entity.ID.MONEY_PILE, Entity.ID.MONEY_PILE,
