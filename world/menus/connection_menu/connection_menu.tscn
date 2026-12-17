@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://clxo8x302tukc"]
 
 [ext_resource type="Script" uid="uid://bg4ja7if15a4q" path="res://world/menus/connection_menu/connection_menu.gd" id="1_nltye"]
-[ext_resource type="Texture2D" uid="uid://b6y3lehcwd8ym" path="res://world/menus/connection_menu/Title.png" id="2_ypmet"]
+[ext_resource type="Texture2D" uid="uid://c1c4sg203rvrd" path="res://world/menus/connection_menu/menu_title.png" id="2_ypmet"]
 
 [node name="ConnectionMenu" type="Control" unique_id=1734036786]
 layout_mode = 3
@@ -12,18 +12,13 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_nltye")
 
-[node name="Title" type="TextureRect" parent="." unique_id=972197068]
-custom_maximum_size = Vector2(463, 206)
+[node name="TitleBG" type="TextureRect" parent="." unique_id=1994118296]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.1
-anchor_right = 0.9
-anchor_bottom = 0.5
-offset_top = 6.0
-offset_bottom = -112.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
+grow_vertical = 2
 texture = ExtResource("2_ypmet")
 expand_mode = 1
 stretch_mode = 5
