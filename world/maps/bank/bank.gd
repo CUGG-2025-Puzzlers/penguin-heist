@@ -75,6 +75,8 @@ var imprisoned_players: Dictionary = {}
 func _ready() -> void:
 	super._ready()
 
+	_configure_shadows(OS.has_feature("web"), OS.has_feature("pc"))
+
 	for child in %NavigationRegion3D.get_children(true):
 		if child is CSGCombiner3D:
 			child.queue_free()
@@ -123,6 +125,33 @@ func _ready() -> void:
 		_round_timer.start(seconds_left)
 
 	GlobalEvents.complete_round_start()
+
+func _configure_shadows(web: bool, desktop: bool) -> void:
+	if web:
+		for light: OmniLight3D in find_children("*", "OmniLight3D", true, false):
+			light.shadow_enabled = false
+	elif desktop:
+		for room in %NavigationRegion3D.get_children():
+			if not room.scene_file_path.begins_with("res://world/maps/rooms/"):
+				continue
+
+			# Camera beams need shadows to stop at walls. The hallway camera lives on Bank.
+			var primary: Light3D = null
+			if room == %NavigationRegion3D.get_node("Hallway"):
+				primary = $SafeHallwayCamera/Pivot/Head/VisionLight
+			elif room.has_node("SecurityCamera"):
+				primary = room.get_node("SecurityCamera/Pivot/Head/VisionLight")
+			elif room.name == &"Safe":
+				primary = room.get_node("RoomLights/CentralCorridor")
+			elif room.name == &"Entrance":
+				primary = room.get_node("LightsMiddle/OmniLight3D7")
+
+			for light: Light3D in room.find_children("*", "Light3D", true, false):
+				if not light.shadow_enabled:
+					continue
+				if primary == null:
+					primary = light
+				light.shadow_enabled = light == primary
 
 func _spawn_vault_loot() -> void:
 	var primary_loot: Array[Entity.ID] = [
