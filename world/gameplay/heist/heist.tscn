@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://45fxofxhmww6"]
+
+[ext_resource type="Script" uid="uid://b4sgsu5ioyju2" path="res://world/gameplay/heist/heist.gd" id="1_q5xr3"]
+
+[node name="Heist" type="Node" unique_id=1105536230]
+script = ExtResource("1_q5xr3")
+
+[node name="HeistTimer" type="Timer" parent="." unique_id=550248009]
+unique_name_in_owner = true
