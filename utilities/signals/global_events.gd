@@ -157,12 +157,16 @@ func request_player_spawn(pos: Vector3) -> void:
 signal player_names_requested()
 signal player_names_received(players: Dictionary)
 
-
 func request_player_names() -> void:
 	player_names_requested.emit()
 
 func provide_player_names(players: Dictionary) -> void:
 	player_names_received.emit(players)
+
+signal loot_pickup_requested(loot: Loot)
+
+func request_loot_pickup(loot: Loot) -> void:
+	loot_pickup_requested.emit(loot)
 
 #endregion
 
