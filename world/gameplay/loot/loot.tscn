@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bh4pgtro261ko"]
+
+[ext_resource type="Script" uid="uid://be4fatxqn81qg" path="res://world/gameplay/loot/loot.gd" id="1_qe43y"]
+[ext_resource type="PackedScene" uid="uid://djgts0jay875y" path="res://common/interaction_area/interaction_area.tscn" id="2_qoss0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cmobr"]
+size = Vector3(0.75, 0.5, 0.75)
+
+[node name="Loot" type="RigidBody3D" unique_id=13589581]
+script = ExtResource("1_qe43y")
+
+[node name="Replicator" type="FusionSharedReplicator" parent="." unique_id=846983181]
+root_replication_mode = 1
+root_interpolation_mode = 2
+unique_name_in_owner = true
+process_priority = -2147483647
+process_physics_priority = -2147483647
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=882523228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_cmobr")
+
+[node name="InteractionArea" parent="." unique_id=1607201691 instance=ExtResource("2_qoss0")]
+unique_name_in_owner = true
