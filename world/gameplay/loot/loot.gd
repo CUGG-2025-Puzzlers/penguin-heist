@@ -25,13 +25,43 @@ enum ID {
 	CROWN,
 }
 
+@onready var _replicator: FusionSharedReplicator = %Replicator
 @onready var _interaction_area: InteractionArea = %InteractionArea
+
+var _is_held: bool
 
 func _ready() -> void:
 	_interaction_area.interacted_with.connect(_on_interacted_with)
+	_replicator.authority_requested.connect(_on_authority_requested)
+	_replicator.authority_response.connect(_on_authority_response)
+	
+	_is_held = false
 
+## Signal handler for when this loot has been interacted with
 func _on_interacted_with() -> void:
-	_pick_up()
+	# Requests authority over this loot before picking it up
+	_request_authority()
 
+## Signal handler for when authority has been requested over this loot
+func _on_authority_requested(_requester_id: int) -> bool:
+	# Grants authority only if this loot is not already held
+	return not _is_held
+
+## Signal handler for when an authority response has been received
+func _on_authority_response(accepted: bool) -> void:
+	if not accepted:
+		return
+	
+	# Initiates pickup only if the authority request was granted
+	if _replicator.has_authority():
+		_pick_up()
+
+## Requests authority over this loot
+func _request_authority() -> void:
+	_replicator.want_authority(true)
+
+## Sets the held state of this loot to true and requests that it be picked up
 func _pick_up() -> void:
-	pass
+	_is_held = true
+	GlobalEvents.request_loot_pickup(self)
+
