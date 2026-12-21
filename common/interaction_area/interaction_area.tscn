@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://djgts0jay875y"]
+
+[ext_resource type="Script" uid="uid://c74psgbe8q8pw" path="res://common/interaction_area/interaction_area.gd" id="1_arske"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cmobr"]
+size = Vector3(0.75, 0.5, 0.75)
+
+[node name="InteractionArea" type="Area3D" unique_id=1607201691]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("1_arske")
+metadata/_custom_type_script = "uid://c74psgbe8q8pw"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=336142156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_cmobr")
