@@ -60,8 +60,17 @@ func _on_authority_response(accepted: bool) -> void:
 func _request_authority() -> void:
 	_replicator.want_authority(true)
 
+## Releases authority over this loot
+func _release_authority() -> void:
+	_replicator.want_authority(false)
+
 ## Sets the held state of this loot to true and requests that it be picked up
 func _pick_up() -> void:
 	_is_held = true
 	GlobalEvents.request_loot_pickup(self)
 
+## Sets the held state of this loot to false and requests that it be released
+func release() -> void:
+	_is_held = false
+	_release_authority()
+	GlobalEvents.request_loot_release(self)
