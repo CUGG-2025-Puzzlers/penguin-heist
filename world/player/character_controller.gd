@@ -38,6 +38,7 @@ var freeflying : bool = false
 @onready var _snowball_pos   : Marker3D  = %SnowballPos
 @onready var _item_use_timer : Timer     = %ItemUseTimer
 @onready var _knocked_timer  : Timer     = %KnockedTimer
+@onready var _interaction_ray: InteractionRay3D = %InteractionRay
 @onready var _collider   : CollisionShape3D       = %CharacterCollider
 @onready var _replicator : FusionSharedReplicator = %CharacterReplicator
 @onready var _ragdoll_spawner : FusionSpawner = %RagdollSpawner
@@ -95,6 +96,9 @@ var is_imprisoned: bool = false
 #region Node Overrides
 
 func _ready() -> void:
+	_interaction_ray.interaction_area_entered.connect(_on_interaction_area_entered)
+	_interaction_ray.interaction_area_exited.connect(_on_interaction_area_exited)
+	
 	if _replicator.has_authority():
 		display_name = GameSettings.display_name
 	
@@ -299,6 +303,14 @@ func _check_input_mappings() -> void:
 #endregion
 
 #region Items / Interactions
+
+func _on_interaction_area_entered() -> void:
+	# TODO: Emit signal to player hud
+	pass
+
+func _on_interaction_area_exited() -> void:
+	# TODO: Emit signal to player hud
+	pass
 
 func _check_hover_collision() -> void:
 	if not _raycast.is_colliding():

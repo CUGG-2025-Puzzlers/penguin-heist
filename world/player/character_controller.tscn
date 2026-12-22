@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://devttgmosotk1" path="res://world/player/character_controller.gd" id="1_7er00"]
 [ext_resource type="PackedScene" uid="uid://4v4fgigkhaq" path="res://world/player/ragdoll.tscn" id="2_7er00"]
+[ext_resource type="Script" uid="uid://dwg62fof6f726" path="res://common/interactions/interaction_ray/interaction_ray_3d.gd" id="2_htm54"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_7er00"]
 property_count = 3
@@ -129,6 +130,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 unique_name_in_owner = true
 target_position = Vector3(0, 0, -4)
 collide_with_areas = true
+
+[node name="InteractionRay" type="RayCast3D" parent="Body/CharacterHead/PlayerCamera" unique_id=737924565]
+unique_name_in_owner = true
+collision_mask = 2
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("2_htm54")
+metadata/_custom_type_script = "uid://dwg62fof6f726"
 
 [node name="Hand" type="Marker3D" parent="Body/CharacterHead/PlayerCamera" unique_id=1698277592]
 unique_name_in_owner = true
