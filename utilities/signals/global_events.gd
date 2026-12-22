@@ -184,7 +184,7 @@ func request_npc_spawn(pos: Vector3, route: Array[Marker3D]) -> void:
 
 #endregion
 
-#region HUD Show/Hide
+#region HUD Events
 
 signal add_hud_requested(hud_id: HUD.ID)
 signal remove_hud_requested(hud_id: HUD.ID)
@@ -193,6 +193,8 @@ signal update_countdown_requested(seconds_left: int)
 signal add_cash_requested(amount: int)
 signal update_quota_requested(cur_cash: int, quota: int)
 signal update_snowball_count_requested(count: int, capacity: int)
+signal show_interaction_prompt_requested(prompt: String)
+signal hide_interaction_prompt_requested()
 
 func request_add_hud(hud_id: HUD.ID) -> void:
 	var hud_name: String = HUD.ID.find_key(hud_id).capitalize()
@@ -221,6 +223,11 @@ func request_update_quota(cur_cash: int, quota: int) -> void:
 func request_update_snowball_count(count: int, capacity: int) -> void:
 	update_snowball_count_requested.emit(count, capacity)
 
+func request_show_interaction_prompt(prompt: String) -> void:
+	show_interaction_prompt_requested.emit(prompt)
+
+func request_hide_interaction_prompt() -> void:
+	hide_interaction_prompt_requested.emit()
 
 #endregion
 

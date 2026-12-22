@@ -304,13 +304,11 @@ func _check_input_mappings() -> void:
 
 #region Items / Interactions
 
-func _on_interaction_area_entered() -> void:
-	# TODO: Emit signal to player hud
-	pass
+func _on_interaction_area_entered(area: InteractionArea3D) -> void:
+	GlobalEvents.request_show_interaction_prompt(area.prompt)
 
 func _on_interaction_area_exited() -> void:
-	# TODO: Emit signal to player hud
-	pass
+	GlobalEvents.request_hide_interaction_prompt()
 
 func _check_hover_collision() -> void:
 	if not _raycast.is_colliding():
