@@ -346,6 +346,7 @@ func _spawn_player(pos: Vector3) -> void:
 	_add_hud(HUD.ID.PLAYER)
 	
 	if _player != null:
+		_player.reset_state()
 		_player.global_position = pos
 		return
 		
