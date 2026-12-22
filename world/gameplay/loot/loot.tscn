@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bh4pgtro261ko"]
 
 [ext_resource type="Script" uid="uid://be4fatxqn81qg" path="res://world/gameplay/loot/loot.gd" id="1_qe43y"]
-[ext_resource type="PackedScene" uid="uid://djgts0jay875y" path="res://common/interaction_area/interaction_area.tscn" id="2_qoss0"]
+[ext_resource type="PackedScene" uid="uid://djgts0jay875y" path="res://common/interactions/interaction_area/interaction_area_3d.tscn" id="2_qoss0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cmobr"]
 size = Vector3(0.75, 0.5, 0.75)

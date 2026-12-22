@@ -26,7 +26,7 @@ enum ID {
 }
 
 @onready var _replicator: FusionSharedReplicator = %Replicator
-@onready var _interaction_area: InteractionArea = %InteractionArea
+@onready var _interaction_area: InteractionArea3D = %InteractionArea
 
 var _is_held: bool
 
