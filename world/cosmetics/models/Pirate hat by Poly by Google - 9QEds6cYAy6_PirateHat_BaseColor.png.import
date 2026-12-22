@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjgeacl5abqu4"
 path.s3tc="res://.godot/imported/Pirate hat by Poly by Google - 9QEds6cYAy6_PirateHat_BaseColor.png-ffdf48d4d4490b3e08224935932526b9.s3tc.ctex"
+path.etc2="res://.godot/imported/Pirate hat by Poly by Google - 9QEds6cYAy6_PirateHat_BaseColor.png-ffdf48d4d4490b3e08224935932526b9.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://world/cosmetics/models/Pirate hat by Poly by Google - 9QEds6cYAy6_PirateHat_BaseColor.png"
-dest_files=["res://.godot/imported/Pirate hat by Poly by Google - 9QEds6cYAy6_PirateHat_BaseColor.png-ffdf48d4d4490b3e08224935932526b9.s3tc.ctex"]
+dest_files=["res://.godot/imported/Pirate hat by Poly by Google - 9QEds6cYAy6_PirateHat_BaseColor.png-ffdf48d4d4490b3e08224935932526b9.s3tc.ctex", "res://.godot/imported/Pirate hat by Poly by Google - 9QEds6cYAy6_PirateHat_BaseColor.png-ffdf48d4d4490b3e08224935932526b9.etc2.ctex"]
 
 [params]
 

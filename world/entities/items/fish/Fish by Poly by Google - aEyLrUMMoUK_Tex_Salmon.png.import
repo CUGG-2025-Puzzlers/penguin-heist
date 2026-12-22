@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bql7et5jg024a"
 path.s3tc="res://.godot/imported/Fish by Poly by Google - aEyLrUMMoUK_Tex_Salmon.png-151207d346ddfd47f8d022d8d22d0bd6.s3tc.ctex"
+path.etc2="res://.godot/imported/Fish by Poly by Google - aEyLrUMMoUK_Tex_Salmon.png-151207d346ddfd47f8d022d8d22d0bd6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://world/entities/items/fish/Fish by Poly by Google - aEyLrUMMoUK_Tex_Salmon.png"
-dest_files=["res://.godot/imported/Fish by Poly by Google - aEyLrUMMoUK_Tex_Salmon.png-151207d346ddfd47f8d022d8d22d0bd6.s3tc.ctex"]
+dest_files=["res://.godot/imported/Fish by Poly by Google - aEyLrUMMoUK_Tex_Salmon.png-151207d346ddfd47f8d022d8d22d0bd6.s3tc.ctex", "res://.godot/imported/Fish by Poly by Google - aEyLrUMMoUK_Tex_Salmon.png-151207d346ddfd47f8d022d8d22d0bd6.etc2.ctex"]
 
 [params]
 
