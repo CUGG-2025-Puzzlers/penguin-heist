@@ -1,23 +1,26 @@
 class_name InteractionRay3D
 extends RayCast3D
 
-signal interaction_area_entered()
+signal interaction_area_entered(area: InteractionArea3D)
 signal interaction_area_exited()
 
 var within_interaction_area: bool
 
 func _physics_process(_delta: float) -> void:
-	if _is_colliding_with_interaction_area():
-		_enter_interaction_area()
-	else:
+	var interaction_collision: bool = _is_colliding_with_interaction_area()
+	if interaction_collision and not within_interaction_area:
+		var area: InteractionArea3D = get_collider() as InteractionArea3D
+		_enter_interaction_area(area)
+	
+	if not interaction_collision and within_interaction_area:
 		_exit_interaction_area()
 
 func _is_colliding_with_interaction_area() -> bool:
 	return is_colliding() and get_collider() is InteractionArea3D
 
-func _enter_interaction_area() -> void:
+func _enter_interaction_area(area: InteractionArea3D) -> void:
 	within_interaction_area = true
-	interaction_area_entered.emit()
+	interaction_area_entered.emit(area)
 
 func _exit_interaction_area() -> void:
 	within_interaction_area = false
@@ -27,5 +30,5 @@ func interact() -> void:
 	if not _is_colliding_with_interaction_area():
 		return
 	
-	var interaction_area: InteractionArea3D = get_collider() as InteractionArea3D
-	interaction_area.interact_with()
+	var area: InteractionArea3D = get_collider() as InteractionArea3D
+	area.interact_with()
