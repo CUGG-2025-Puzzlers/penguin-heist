@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://djgts0jay875y"]
 
-[ext_resource type="Script" uid="uid://c74psgbe8q8pw" path="res://common/interaction_area/interaction_area.gd" id="1_arske"]
+[ext_resource type="Script" uid="uid://c74psgbe8q8pw" path="res://common/interactions/interaction_area/interaction_area_3d.gd" id="1_arske"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cmobr"]
 size = Vector3(0.75, 0.5, 0.75)
