@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drlca3be4avwb" path="res://world/maps/test_map/test_map.gd" id="1_6h4uy"]
 [ext_resource type="PackedScene" uid="uid://dhhdklc3vtyh" path="res://world/items/snowpile/snowpile.tscn" id="2_6h4uy"]
+[ext_resource type="Script" uid="uid://cti02abugi0js" path="res://world/gameplay/loot_marker/loot_marker.gd" id="2_q1itw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sontw"]
 albedo_color = Color(0.5132329, 0.5132329, 0.5132329, 1)
@@ -12,11 +13,10 @@ albedo_color = Color(0.06149999, 0.21251668, 0.41, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbqal"]
 albedo_color = Color(0.55, 0.22550002, 0.22550002, 1)
 
-[node name="TestMap" type="Node3D" unique_id=1631430446 node_paths=PackedStringArray("_player_spawn_markers", "_fish_spawn_markers", "_money_spawn_markers")]
+[node name="TestMap" type="Node3D" unique_id=1631430446 node_paths=PackedStringArray("_loot_spawn_markers", "_player_spawn_markers")]
 script = ExtResource("1_6h4uy")
+_loot_spawn_markers = [NodePath("LootSpawnMarkers/LootSpawn1")]
 _player_spawn_markers = [NodePath("PlayerSpawnMarkers/Spawn1"), NodePath("PlayerSpawnMarkers/Spawn2"), NodePath("PlayerSpawnMarkers/Spawn3"), NodePath("PlayerSpawnMarkers/Spawn4")]
-_fish_spawn_markers = [NodePath("FishSpawnMarkers/FishSpawn1")]
-_money_spawn_markers = [NodePath("SpawnMoneyPile")]
 
 [node name="FusionSharedReplicator" type="FusionSharedReplicator" parent="." unique_id=1935663798]
 owner_mode = 3
@@ -24,10 +24,12 @@ root_replication_mode = 1
 process_priority = -2147483647
 process_physics_priority = -2147483647
 
-[node name="FishSpawnMarkers" type="Node3D" parent="." unique_id=1420967572]
+[node name="LootSpawnMarkers" type="Node3D" parent="." unique_id=1420967572]
 
-[node name="FishSpawn1" type="Marker3D" parent="FishSpawnMarkers" unique_id=1219265306]
+[node name="LootSpawn1" type="Marker3D" parent="LootSpawnMarkers" unique_id=1913386899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, -1.6)
+script = ExtResource("2_q1itw")
+metadata/_custom_type_script = "uid://cti02abugi0js"
 
 [node name="PlayerSpawnMarkers" type="Node3D" parent="." unique_id=1133219741]
 
@@ -87,4 +89,4 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.211, 1, -5.022)
 
 [node name="Snowpile" parent="." unique_id=297806172 instance=ExtResource("2_6h4uy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.174819, 0.539592, -2.773785)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.174819, -0.5310596, -2.773785)
