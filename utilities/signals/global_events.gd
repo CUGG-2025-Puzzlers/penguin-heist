@@ -27,6 +27,11 @@ func complete_map_change() -> void:
 	print("Map change completed")
 	map_changed.emit()
 
+signal loot_spawn_requested(loot_id: Loot.ID, marker: LootMarker)
+
+func request_loot_spawn(loot_id: Loot.ID, marker: LootMarker) -> void:
+	loot_spawn_requested.emit(loot_id, marker)
+
 signal entity_spawn_requested(entity_id: Entity.ID, marker: Marker3D)
 signal bound_entity_spawn_requested(entity_id: Entity.ID, marker: Marker3D, target_node: Node3D)
 signal entity_despawn_requested(entity: Entity)
@@ -107,7 +112,7 @@ func open_gate(duration: float) -> void:
 
 #endregion
 
-#region Menu Open/Close
+#region Menu Events
 
 signal menu_open_requested(menu_id: Menu.ID)
 signal menu_opened()
