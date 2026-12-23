@@ -17,6 +17,7 @@ const GUARDED_VALUABLE_IDS: Array[Entity.ID] = [
 	Entity.ID.CROWN,
 ]
 
+@export var _loot_spawn_markers: Array[LootMarker]
 @export var _player_spawn_markers: Array[Marker3D]
 @export var _fish_spawn_markers: Array[Marker3D]
 @export var _money_spawn_markers: Array[Marker3D]
@@ -42,6 +43,7 @@ func _ready() -> void:
 		_spawn_entity(Entity.ID.FISH, _fish_spawn_markers)
 		_spawn_entity(Entity.ID.MONEY_PILE, _money_spawn_markers)
 		_spawn_valuables()
+		_spawn_loot()
 		_spawn_npc()
 
 ## Returns the position of a random Marker3D from the given list
@@ -52,6 +54,10 @@ func _get_random_spawn_position(markers: Array[Marker3D]) -> Vector3:
 	
 	var index = randi() % markers.size()
 	return markers[index].global_position
+
+func _spawn_loot() -> void:
+	for marker: LootMarker in _loot_spawn_markers:
+		marker.spawn_loot()
 
 func _spawn_entity(entity_id: Entity.ID, markers: Array[Marker3D]) -> void:
 	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()
