@@ -6,12 +6,20 @@ extends HUD
 @onready var quota_label     : Label = %Quota
 @onready var snowball_counter: Label = %SnowballCounter
 
+@onready var _interaction_control: Control = %InteractionPrompt
+@onready var _interaction_key_label: Label = %KeyLabel
+@onready var _interaction_prompt_label: Label = %ItemPromptLabel
+
+var _interaction_key: Key = Key.KEY_E
+
 func _ready() -> void:
 	GlobalEvents.round_started.connect(_on_round_started)
 	GlobalEvents.update_countdown_requested.connect(_update_countdown)
 	GlobalEvents.threat_updated.connect(lockdown_hud.update_threat)
 	GlobalEvents.update_quota_requested.connect(_update_quota)
 	GlobalEvents.update_snowball_count_requested.connect(_update_snowball_count)
+	GlobalEvents.show_interaction_prompt_requested.connect(_on_show_interaction_prompt_requested)
+	GlobalEvents.hide_interaction_prompt_requested.connect(_on_hide_interaction_prompt_requested)
 	
 	_capture_mouse()
 
@@ -36,6 +44,15 @@ func _capture_mouse() -> void:
 func _release_mouse() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
+func _on_show_interaction_prompt_requested(prompt: String) -> void:
+	var key_string: String = OS.get_keycode_string(_interaction_key)
+	_interaction_key_label.text = "Press [%s] to" % key_string
+	_interaction_prompt_label.text = prompt
+	_interaction_control.show()
+
+func _on_hide_interaction_prompt_requested() -> void:
+	_interaction_prompt_label.text = ""
+	_interaction_control.hide()
 
 func _update_countdown(seconds_left : int) -> void:
 	if not countdown_control.visible:

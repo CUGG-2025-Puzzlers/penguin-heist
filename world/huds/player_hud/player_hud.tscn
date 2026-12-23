@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://cnerwgng75n40" path="res://world/huds/crosshair.png" id="1_gvqda"]
 [ext_resource type="Script" uid="uid://dnrsodpjo2sf8" path="res://world/huds/player_hud/player_hud.gd" id="1_peuab"]
-
 [ext_resource type="PackedScene" path="res://world/huds/lockdown_hud/lockdown_hud.tscn" id="3_lockdown"]
 
 [node name="PlayerHUD" type="Control" unique_id=1509901111]
@@ -68,7 +67,51 @@ theme_override_font_sizes/font_size = 30
 text = "00:00"
 horizontal_alignment = 1
 
-[node name="LockdownHUD" parent="." instance=ExtResource("3_lockdown")]
+[node name="InteractionPrompt" type="Control" parent="." unique_id=755388011]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 26.0
+offset_right = 100.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="KeyLabel" type="Label" parent="InteractionPrompt" unique_id=1550473131]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 25)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_type_variation = &"OutlinedLabel"
+text = "Press [key] to"
+horizontal_alignment = 1
+
+[node name="ItemPromptLabel" type="Label" parent="InteractionPrompt" unique_id=1612764441]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 25)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"OutlinedLabel"
+text = "do action"
+horizontal_alignment = 1
+
+[node name="LockdownHUD" parent="." unique_id=971519770 instance=ExtResource("3_lockdown")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -93,4 +136,3 @@ offset_top = 610.0
 offset_right = 1116.0
 offset_bottom = 633.0
 theme_type_variation = &"OutlinedLabel"
-
