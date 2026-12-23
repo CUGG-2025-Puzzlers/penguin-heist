@@ -133,6 +133,7 @@ collide_with_areas = true
 
 [node name="InteractionRay" type="RayCast3D" parent="Body/CharacterHead/PlayerCamera" unique_id=737924565]
 unique_name_in_owner = true
+target_position = Vector3(0, 0, -2.5)
 collision_mask = 2
 collide_with_areas = true
 collide_with_bodies = false
