@@ -42,8 +42,8 @@ func _process(_delta: float) -> void:
 
 func _on_authority_changed(_has_authority: bool) -> void:
 	# Do nothing if authority has changed to some owner
-	if _replicator.get_owner_id() != -1:
-		return
+	if _replicator.get_owner_id() > 0:
+		return	
 	
 	# Only the master client should claim authority of orphaned objects
 	if not Fusion.is_master_client():
