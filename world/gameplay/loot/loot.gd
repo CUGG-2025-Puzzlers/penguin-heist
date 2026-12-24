@@ -39,6 +39,10 @@ func _ready() -> void:
 
 ## Signal handler for when this loot has been interacted with
 func _on_interacted_with() -> void:
+	if _replicator.has_authority():
+		_pick_up()
+		return
+	
 	# Requests authority over this loot before picking it up
 	_request_authority()
 
