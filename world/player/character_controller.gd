@@ -39,6 +39,7 @@ var freeflying : bool = false
 @onready var _item_use_timer : Timer     = %ItemUseTimer
 @onready var _knocked_timer  : Timer     = %KnockedTimer
 @onready var _interaction_ray: InteractionRay3D = %InteractionRay
+@onready var _remote_hand    : RemoteTransform3D = %RemoteHand
 @onready var _collider   : CollisionShape3D       = %CharacterCollider
 @onready var _replicator : FusionSharedReplicator = %CharacterReplicator
 @onready var _ragdoll_spawner : FusionSpawner = %RagdollSpawner
@@ -98,6 +99,8 @@ var is_imprisoned: bool = false
 func _ready() -> void:
 	_interaction_ray.interaction_area_entered.connect(_on_interaction_area_entered)
 	_interaction_ray.interaction_area_exited.connect(_on_interaction_area_exited)
+	GlobalEvents.loot_pickup_requested.connect(_on_loot_pickup_requested)
+	GlobalEvents.loot_release_requested.connect(_on_loot_release_requested)
 	
 	if _replicator.has_authority():
 		display_name = GameSettings.display_name
@@ -178,6 +181,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	# Interact
 	if event.is_action_pressed("interact"):
+		_interaction_ray.interact()
 		activate()
 
 #endregion
@@ -305,10 +309,28 @@ func _check_input_mappings() -> void:
 #region Items / Interactions
 
 func _on_interaction_area_entered(area: InteractionArea3D) -> void:
+	if not _replicator.has_authority():
+		return
+	
 	GlobalEvents.request_show_interaction_prompt(area.prompt)
 
 func _on_interaction_area_exited() -> void:
+	if not _replicator.has_authority():
+		return
+	
 	GlobalEvents.request_hide_interaction_prompt()
+
+func _on_loot_pickup_requested(loot: Loot) -> void:
+	if not _replicator.has_authority():
+		return
+	
+	_remote_hand.remote_path = loot.get_path()
+
+func _on_loot_release_requested(_loot: Loot) -> void:
+	if not _replicator.has_authority():
+		return
+	
+	_remote_hand.remote_path = NodePath()
 
 func _check_hover_collision() -> void:
 	if not _raycast.is_colliding():
