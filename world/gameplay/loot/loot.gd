@@ -28,6 +28,8 @@ enum ID {
 @onready var _replicator: FusionSharedReplicator = %Replicator
 @onready var _interaction_area: InteractionArea3D = %InteractionArea
 
+const INTERACTION_LAYER: int = 1 << 1
+
 var _is_held: bool
 
 func _ready() -> void:
@@ -71,10 +73,14 @@ func _release_authority() -> void:
 ## Sets the held state of this loot to true and requests that it be picked up
 func _pick_up() -> void:
 	_is_held = true
+	collision_layer = 0
+	
 	GlobalEvents.request_loot_pickup(self)
 
 ## Sets the held state of this loot to false and requests that it be released
 func release() -> void:
 	_is_held = false
+	collision_layer = INTERACTION_LAYER
+	
 	_release_authority()
 	GlobalEvents.request_loot_release(self)
