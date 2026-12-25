@@ -9,7 +9,7 @@ size = Vector3(0.40319824, 0.06, 0.17388916)
 [sub_resource type="BoxShape3D" id="BoxShape3D_m1fcn"]
 size = Vector3(0.75, 0.25, 0.5)
 
-[node name="Cash" unique_id=13589581 instance=ExtResource("1_gvrsg")]
+[node name="Currency" unique_id=13589581 instance=ExtResource("1_gvrsg")]
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030090332, 0.03, 0.0049743652)
