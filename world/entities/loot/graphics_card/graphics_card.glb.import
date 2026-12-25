@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://chpaywl2ta7we"
-path="res://.godot/imported/graphics_card.glb-3a98b554ad2c06e1becacf71e078c3ec.scn"
+path="res://.godot/imported/graphics_card.glb-92843b70f82a1e578c1c7bf1d2f33315.scn"
 
 [deps]
 
-source_file="res://world/entities/items/valuables/models/graphics_card.glb"
-dest_files=["res://.godot/imported/graphics_card.glb-3a98b554ad2c06e1becacf71e078c3ec.scn"]
+source_file="res://world/entities/loot/graphics_card/graphics_card.glb"
+dest_files=["res://.godot/imported/graphics_card.glb-92843b70f82a1e578c1c7bf1d2f33315.scn"]
 
 [params]
 
