@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c6o6m6op7xldi"]
+
+[ext_resource type="PackedScene" uid="uid://bh4pgtro261ko" path="res://world/entities/loot/loot.tscn" id="1_7ddgn"]
+[ext_resource type="PackedScene" uid="uid://ixgi5gjeetxe" path="res://world/entities/loot/crown/crown.glb" id="2_3pidu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ddgn"]
+size = Vector3(0.39990234, 0.1616211, 0.39904785)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3pidu"]
+size = Vector3(0.75, 0.3359375, 0.75)
+
+[node name="Crown" unique_id=13589581 instance=ExtResource("1_7ddgn")]
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00048828125, 0.08081055, -6.1035156e-05)
+shape = SubResource("BoxShape3D_7ddgn")
+
+[node name="CollisionShape3D" parent="InteractionArea" parent_id_path=PackedInt32Array(1607201691) index="0" unique_id=336142156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16796875, 0)
+shape = SubResource("BoxShape3D_3pidu")
+
+[node name="Model" parent="." index="3" unique_id=524405433 instance=ExtResource("2_3pidu")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.039501786, 0)
+
+[editable path="InteractionArea"]

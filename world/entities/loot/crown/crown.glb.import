@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ixgi5gjeetxe"
-path="res://.godot/imported/crown.glb-4ea92234fd2adcbb255f1a2bfb9eca5a.scn"
+path="res://.godot/imported/crown.glb-e83ff3eb8725f1e090cfcff991791195.scn"
 
 [deps]
 
-source_file="res://world/entities/items/valuables/models/crown.glb"
-dest_files=["res://.godot/imported/crown.glb-4ea92234fd2adcbb255f1a2bfb9eca5a.scn"]
+source_file="res://world/entities/loot/crown/crown.glb"
+dest_files=["res://.godot/imported/crown.glb-e83ff3eb8725f1e090cfcff991791195.scn"]
 
 [params]
 
