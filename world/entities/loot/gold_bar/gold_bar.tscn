@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b0wfour11idxk"]
+
+[ext_resource type="PackedScene" uid="uid://bh4pgtro261ko" path="res://world/entities/loot/loot.tscn" id="1_5xmoy"]
+[ext_resource type="PackedScene" uid="uid://hydwdybn7uvf" path="res://world/entities/loot/gold_bar/gold_bar.glb" id="2_e8fee"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2gut4"]
+size = Vector3(0.35144043, 0.09667969, 0.13897705)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8qnbd"]
+size = Vector3(0.65063477, 0.24023438, 0.4477539)
+
+[node name="GoldBar" unique_id=13589581 instance=ExtResource("1_5xmoy")]
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0004272461, 0.048339844, -0.0022277832)
+shape = SubResource("BoxShape3D_2gut4")
+
+[node name="CollisionShape3D" parent="InteractionArea" parent_id_path=PackedInt32Array(1607201691) index="0" unique_id=336142156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0013427734, 0.12011719, -0.0012207031)
+shape = SubResource("BoxShape3D_8qnbd")
+
+[node name="Model" parent="." index="3" unique_id=845812723 instance=ExtResource("2_e8fee")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.07777965, 0)
+
+[editable path="InteractionArea"]

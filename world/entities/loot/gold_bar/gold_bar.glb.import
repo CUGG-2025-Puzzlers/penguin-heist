@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://hydwdybn7uvf"
-path="res://.godot/imported/gold_bar.glb-38a67972c54447d7a92783186e5af8f1.scn"
+path="res://.godot/imported/gold_bar.glb-36ce5adfc2d67689c31176d0cfaf3316.scn"
 
 [deps]
 
-source_file="res://world/entities/items/valuables/models/gold_bar.glb"
-dest_files=["res://.godot/imported/gold_bar.glb-38a67972c54447d7a92783186e5af8f1.scn"]
+source_file="res://world/entities/loot/gold_bar/gold_bar.glb"
+dest_files=["res://.godot/imported/gold_bar.glb-36ce5adfc2d67689c31176d0cfaf3316.scn"]
 
 [params]
 
