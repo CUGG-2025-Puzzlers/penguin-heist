@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ct2l6aalwhdxw"
-path="res://.godot/imported/pearl_necklace.glb-f13cb5fd28dff3f594ede64c1240ddc9.scn"
+path="res://.godot/imported/pearl_necklace.glb-3addd551784560cb14d505ff02556e94.scn"
 
 [deps]
 
-source_file="res://world/entities/items/valuables/models/pearl_necklace.glb"
-dest_files=["res://.godot/imported/pearl_necklace.glb-f13cb5fd28dff3f594ede64c1240ddc9.scn"]
+source_file="res://world/entities/loot/necklace/pearl_necklace.glb"
+dest_files=["res://.godot/imported/pearl_necklace.glb-3addd551784560cb14d505ff02556e94.scn"]
 
 [params]
 

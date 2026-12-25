@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://t5846o1pnd8"]
+
+[ext_resource type="PackedScene" uid="uid://bh4pgtro261ko" path="res://world/entities/loot/loot.tscn" id="1_pitnu"]
+[ext_resource type="PackedScene" uid="uid://ct2l6aalwhdxw" path="res://world/entities/loot/necklace/pearl_necklace.glb" id="2_fvwfg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m01tn"]
+size = Vector3(0.3486023, 0.09133911, 0.45918274)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t67xu"]
+size = Vector3(0.6977539, 0.21240234, 0.75)
+
+[node name="Necklace" unique_id=13589581 instance=ExtResource("1_pitnu")]
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6293945e-05, 0.045669556, 9.685755e-06)
+shape = SubResource("BoxShape3D_m01tn")
+
+[node name="InteractionArea" parent="." index="2" unique_id=1607201691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004743427)
+
+[node name="CollisionShape3D" parent="InteractionArea" index="0" unique_id=336142156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00024414063, 0.10620117, 0)
+shape = SubResource("BoxShape3D_t67xu")
+
+[node name="Model" parent="." index="3" unique_id=1481055044 instance=ExtResource("2_fvwfg")]
+transform = Transform3D(0.002, 0, 0, 0, -8.742278e-11, -0.002, 0, 0.002, -8.742278e-11, 0, 0.022639446, -0.24188805)
+
+[editable path="InteractionArea"]
