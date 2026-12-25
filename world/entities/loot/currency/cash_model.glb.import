@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d03mso4nffxwc"
-path="res://.godot/imported/cash_model.glb-2484ecd197427d49955495198f9ed5b4.scn"
+path="res://.godot/imported/cash_model.glb-bd65ea14b6499ce021535d9fda84e729.scn"
 
 [deps]
 
-source_file="res://world/entities/items/money/cash_model.glb"
-dest_files=["res://.godot/imported/cash_model.glb-2484ecd197427d49955495198f9ed5b4.scn"]
+source_file="res://world/entities/loot/currency/cash_model.glb"
+dest_files=["res://.godot/imported/cash_model.glb-bd65ea14b6499ce021535d9fda84e729.scn"]
 
 [params]
 

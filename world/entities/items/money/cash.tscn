@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://nl3qrs3f2xix"]
 
 [ext_resource type="Script" uid="uid://buns2glo6pnm1" path="res://world/entities/items/money/cash.gd" id="1_risaw"]
-[ext_resource type="PackedScene" uid="uid://d03mso4nffxwc" path="res://world/entities/items/money/cash_model.glb" id="2_model"]
+[ext_resource type="PackedScene" uid="uid://d03mso4nffxwc" path="res://world/entities/loot/currency/cash_model.glb" id="2_model"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_risaw"]
 property_count = 2
