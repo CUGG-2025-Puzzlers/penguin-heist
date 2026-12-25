@@ -93,6 +93,7 @@ enum State {
 
 var display_name : String
 var is_imprisoned: bool = false
+var _held_item: Loot
 
 #region Node Overrides
 
@@ -181,7 +182,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	# Interact
 	if event.is_action_pressed("interact"):
-		_interaction_ray.interact()
+		_on_interact_pressed()
 		activate()
 
 #endregion
@@ -308,6 +309,13 @@ func _check_input_mappings() -> void:
 
 #region Items / Interactions
 
+func _on_interact_pressed() -> void:
+	if _held_item:
+		_held_item.release()
+		return
+	
+	_interaction_ray.interact()
+
 func _on_interaction_area_entered(area: InteractionArea3D) -> void:
 	if not _replicator.has_authority():
 		return
@@ -324,12 +332,14 @@ func _on_loot_pickup_requested(loot: Loot) -> void:
 	if not _replicator.has_authority():
 		return
 	
+	_held_item = loot
 	_remote_hand.remote_path = loot.get_path()
 
 func _on_loot_release_requested(_loot: Loot) -> void:
 	if not _replicator.has_authority():
 		return
 	
+	_held_item = null
 	_remote_hand.remote_path = NodePath()
 
 func _check_hover_collision() -> void:
