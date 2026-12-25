@@ -4,11 +4,21 @@
 [ext_resource type="PackedScene" uid="uid://dhhdklc3vtyh" path="res://world/items/snowpile/snowpile.tscn" id="2_6h4uy"]
 [ext_resource type="Script" uid="uid://cti02abugi0js" path="res://world/gameplay/loot_marker/loot_marker.gd" id="2_q1itw"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sontw"]
-albedo_color = Color(0.5132329, 0.5132329, 0.5132329, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v5mko"]
+albedo_color = Color(0.0627451, 0.21176471, 0.4117647, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq8a6"]
-albedo_color = Color(0.06149999, 0.21251668, 0.41, 1)
+[sub_resource type="BoxMesh" id="BoxMesh_q1itw"]
+material = SubResource("StandardMaterial3D_v5mko")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q1itw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_du2t3"]
+albedo_color = Color(0.5137255, 0.5137255, 0.5137255, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cmobr"]
+material = SubResource("StandardMaterial3D_du2t3")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6gclu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbqal"]
 albedo_color = Color(0.55, 0.22550002, 0.22550002, 1)
@@ -53,21 +63,30 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, -10)
 gizmo_extents = 0.86
 
+[node name="Wall" type="MeshInstance3D" parent="." unique_id=1309560437]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("BoxMesh_q1itw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Wall" unique_id=675099623]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall/StaticBody3D" unique_id=463098021]
+shape = SubResource("BoxShape3D_q1itw")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1626545669]
+transform = Transform3D(60, 0, 0, 0, 1, 0, 0, 0, 60, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_cmobr")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=86539783]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1422803605]
+shape = SubResource("BoxShape3D_6gclu")
+
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=819369266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 use_collision = true
 
-[node name="Floor" type="CSGBox3D" parent="CSGCombiner3D" unique_id=384803664]
-size = Vector3(100, 1, 100)
-material = SubResource("StandardMaterial3D_sontw")
-
-[node name="Wall" type="CSGBox3D" parent="CSGCombiner3D" unique_id=354345127]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.5, 0)
-size = Vector3(4, 4, 1)
-material = SubResource("StandardMaterial3D_pq8a6")
-
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1905798025]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5000001, 3.85, -6.2000003)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, -6)
 size = Vector3(7.4, 6.5, 1)
 material = SubResource("StandardMaterial3D_cbqal")
 
@@ -89,4 +108,4 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.211, 1, -5.022)
 
 [node name="Snowpile" parent="." unique_id=297806172 instance=ExtResource("2_6h4uy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.174819, -0.5310596, -2.773785)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.174819, -0.014742494, -2.773785)
