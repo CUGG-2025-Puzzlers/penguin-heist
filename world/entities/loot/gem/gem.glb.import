@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://yiu2r8pbhcei"
-path="res://.godot/imported/gem.glb-aa7baca812aa122b799dc3107ab0526d.scn"
+path="res://.godot/imported/gem.glb-020af4570a0c76355abe0f45561ab90e.scn"
 
 [deps]
 
-source_file="res://world/entities/items/valuables/models/gem.glb"
-dest_files=["res://.godot/imported/gem.glb-aa7baca812aa122b799dc3107ab0526d.scn"]
+source_file="res://world/entities/loot/gem/gem.glb"
+dest_files=["res://.godot/imported/gem.glb-020af4570a0c76355abe0f45561ab90e.scn"]
 
 [params]
 

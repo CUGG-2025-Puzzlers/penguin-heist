@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dmrcso0glfq7j"]
+
+[ext_resource type="PackedScene" uid="uid://bh4pgtro261ko" path="res://world/entities/loot/loot.tscn" id="1_73tiv"]
+[ext_resource type="PackedScene" uid="uid://yiu2r8pbhcei" path="res://world/entities/loot/gem/gem.glb" id="2_30dbd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1km48"]
+size = Vector3(0.19970703, 0.18652344, 0.19970703)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ju1kv"]
+size = Vector3(0.52685547, 0.35754395, 0.5090332)
+
+[node name="Gem" unique_id=13589581 instance=ExtResource("1_73tiv")]
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.093, 0)
+shape = SubResource("BoxShape3D_1km48")
+
+[node name="CollisionShape3D" parent="InteractionArea" parent_id_path=PackedInt32Array(1607201691) index="0" unique_id=336142156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.179, 0)
+shape = SubResource("BoxShape3D_ju1kv")
+
+[node name="Model" parent="." index="3" unique_id=866492563 instance=ExtResource("2_30dbd")]
+transform = Transform3D(1.151276e-06, 0, 0, 0, 1.151276e-06, 0, 0, 0, 1.151276e-06, 0.105357885, -0.19754608, 0.5311794)
+
+[editable path="InteractionArea"]
