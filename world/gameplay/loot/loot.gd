@@ -28,7 +28,7 @@ enum ID {
 @onready var _replicator: FusionSharedReplicator = %Replicator
 @onready var _interaction_area: InteractionArea3D = %InteractionArea
 
-const COLLISION_LAYER  : int = 1 << 0
+const ENVIRONMENT_LAYER: int = 1 << 0
 const INTERACTION_LAYER: int = 1 << 1
 
 var _is_held: bool:
@@ -112,10 +112,12 @@ func release() -> void:
 
 #endregion
 
+## Removes all layers from collision layer and mask
 func _disable_collisions() -> void:
 	collision_layer = 0
 	collision_mask = 0
 
+## Adds base collision layer(s) and mask(s)
 func _enable_collisions() -> void:
-	collision_layer = COLLISION_LAYER
-	collision_mask = COLLISION_LAYER
+	collision_layer = ENVIRONMENT_LAYER
+	collision_mask = ENVIRONMENT_LAYER
