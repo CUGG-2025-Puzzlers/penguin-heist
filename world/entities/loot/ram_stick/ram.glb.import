@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d0vtyq31jegfa"
-path="res://.godot/imported/ram.glb-33c9c50accca9b2b24fb03ee0c3da4c2.scn"
+path="res://.godot/imported/ram.glb-d17eecf4a50f69eaf979c3febe8a6dd3.scn"
 
 [deps]
 
-source_file="res://world/entities/items/valuables/models/ram.glb"
-dest_files=["res://.godot/imported/ram.glb-33c9c50accca9b2b24fb03ee0c3da4c2.scn"]
+source_file="res://world/entities/loot/ram_stick/ram.glb"
+dest_files=["res://.godot/imported/ram.glb-d17eecf4a50f69eaf979c3febe8a6dd3.scn"]
 
 [params]
 
