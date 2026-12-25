@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cytcknvoj025q"]
 
-[ext_resource type="PackedScene" uid="uid://bh4pgtro261ko" path="res://world/gameplay/loot/loot.tscn" id="1_u7ktx"]
+[ext_resource type="PackedScene" uid="uid://bh4pgtro261ko" path="res://world/entities/loot/loot.tscn" id="1_u7ktx"]
 [ext_resource type="PackedScene" uid="uid://dju1e2uxrvme3" path="res://world/entities/loot/fish/Fish by Poly by Google - aEyLrUMMoUK.glb" id="2_0u0cy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_778yj"]

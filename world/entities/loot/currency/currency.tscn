@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crg3m71vt8jlk"]
 
-[ext_resource type="PackedScene" uid="uid://bh4pgtro261ko" path="res://world/gameplay/loot/loot.tscn" id="1_gvrsg"]
+[ext_resource type="PackedScene" uid="uid://bh4pgtro261ko" path="res://world/entities/loot/loot.tscn" id="1_gvrsg"]
 [ext_resource type="PackedScene" uid="uid://d03mso4nffxwc" path="res://world/entities/loot/currency/cash_model.glb" id="2_u6wj5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8xt66"]
