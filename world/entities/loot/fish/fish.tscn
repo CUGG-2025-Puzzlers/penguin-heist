@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cytcknvoj025q"]
+
+[ext_resource type="PackedScene" uid="uid://bh4pgtro261ko" path="res://world/gameplay/loot/loot.tscn" id="1_u7ktx"]
+[ext_resource type="PackedScene" uid="uid://dju1e2uxrvme3" path="res://world/entities/loot/fish/Fish by Poly by Google - aEyLrUMMoUK.glb" id="2_0u0cy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_778yj"]
+size = Vector3(0.1239624, 0.17939758, 0.7855835)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m6m4i"]
+size = Vector3(0.50341797, 0.3373413, 0.9995117)
+
+[node name="Fish" unique_id=13589581 instance=ExtResource("1_u7ktx")]
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00013816357, 0.094763786, 0.017242432)
+shape = SubResource("BoxShape3D_778yj")
+
+[node name="CollisionShape3D" parent="InteractionArea" parent_id_path=PackedInt32Array(1607201691) index="0" unique_id=336142156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8054924e-05, 0.16867065, 0.0078125)
+shape = SubResource("BoxShape3D_m6m4i")
+
+[node name="Fish by Poly by Google - aEyLrUMMoUK" parent="." index="3" unique_id=1628037821 instance=ExtResource("2_0u0cy")]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -0.013180733, 0.09753761, 0)
+
+[editable path="InteractionArea"]
