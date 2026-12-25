@@ -19,7 +19,7 @@ shape = SubResource("BoxShape3D_778yj")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8054924e-05, 0.16867065, 0.0078125)
 shape = SubResource("BoxShape3D_m6m4i")
 
-[node name="Fish by Poly by Google - aEyLrUMMoUK" parent="." index="3" unique_id=1628037821 instance=ExtResource("2_0u0cy")]
+[node name="Model" parent="." index="3" unique_id=1628037821 instance=ExtResource("2_0u0cy")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -0.013180733, 0.09753761, 0)
 
 [editable path="InteractionArea"]
