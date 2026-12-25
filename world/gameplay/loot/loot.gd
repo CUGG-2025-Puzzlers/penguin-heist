@@ -31,7 +31,14 @@ enum ID {
 const COLLISION_LAYER  : int = 1 << 0
 const INTERACTION_LAYER: int = 1 << 1
 
-var _is_held: bool
+var _is_held: bool:
+	set(value):
+		_is_held = value
+		if value:
+			_replicator.root_interpolation_mode = FusionReplicator.FORECAST
+		else:
+			_replicator.root_interpolation_mode = FusionReplicator.NONE
+
 var _awaiting_authority: bool
 
 func _ready() -> void:
