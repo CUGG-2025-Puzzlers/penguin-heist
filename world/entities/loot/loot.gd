@@ -31,13 +31,7 @@ enum ID {
 const ENVIRONMENT_LAYER: int = 1 << 0
 const INTERACTION_LAYER: int = 1 << 1
 
-var _is_held: bool:
-	set(value):
-		_is_held = value
-		if value:
-			_replicator.root_interpolation_mode = FusionReplicator.FORECAST
-		else:
-			_replicator.root_interpolation_mode = FusionReplicator.NONE
+var _is_held: bool
 
 var _awaiting_authority: bool
 
@@ -66,11 +60,9 @@ func _on_authority_changed(has_authority: bool) -> void:
 ## Updates physics to only be handled by the authoritative client
 func _update_physics_authority() -> void:
 	if not _replicator.has_authority():
-		gravity_scale = 0
 		_disable_collisions()
 		return
 	
-	gravity_scale = 1
 	if not _is_held:
 		_enable_collisions()
 
