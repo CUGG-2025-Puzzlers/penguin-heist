@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d0vtyq31jegfa" path="res://world/entities/loot/ram_stick/ram.glb" id="2_ui05f"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ug4nt"]
-size = Vector3(0.3741455, 0.0043945313, 0.084503174)
+size = Vector3(0.376, 0.042518463, 0.083)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ui05f"]
 size = Vector3(0.65631104, 0.21972656, 0.41436768)
@@ -12,7 +12,7 @@ size = Vector3(0.65631104, 0.21972656, 0.41436768)
 [node name="RAMStick" unique_id=13589581 instance=ExtResource("1_ug4nt")]
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001, 0.021259231, 0)
 shape = SubResource("BoxShape3D_ug4nt")
 
 [node name="InteractionArea" parent="." index="2" unique_id=1607201691]
@@ -23,6 +23,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 shape = SubResource("BoxShape3D_ui05f")
 
 [node name="Model" parent="." index="3" unique_id=501420383 instance=ExtResource("2_ui05f")]
-transform = Transform3D(0.075, 0, 0, 0, -3.2783543e-09, -0.075, 0, 0.075, -3.2783543e-09, 0, 0.002, 0.001991488)
+transform = Transform3D(0.075, 0, 0, 0, -3.2783543e-09, -0.25, 0, 0.075, -1.0927847e-08, 0, 0.028748903, 0.001991488)
 
 [editable path="InteractionArea"]
