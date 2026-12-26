@@ -15,7 +15,10 @@ size = Vector3(0.82421875, 0.23242188, 0.5576172)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0005493164, 0.038269043, -0.0007324219)
 shape = SubResource("BoxShape3D_trm31")
 
-[node name="CollisionShape3D" parent="InteractionArea" parent_id_path=PackedInt32Array(1607201691) index="0" unique_id=336142156]
+[node name="InteractionArea" parent="." index="2" unique_id=1607201691]
+prompt = "Pick up GPU"
+
+[node name="CollisionShape3D" parent="InteractionArea" index="0" unique_id=336142156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.116, 0)
 shape = SubResource("BoxShape3D_t7xx7")
 

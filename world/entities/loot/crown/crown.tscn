@@ -15,7 +15,10 @@ size = Vector3(0.75, 0.3359375, 0.75)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00048828125, 0.08081055, -6.1035156e-05)
 shape = SubResource("BoxShape3D_7ddgn")
 
-[node name="CollisionShape3D" parent="InteractionArea" parent_id_path=PackedInt32Array(1607201691) index="0" unique_id=336142156]
+[node name="InteractionArea" parent="." index="2" unique_id=1607201691]
+prompt = "Pick up crown"
+
+[node name="CollisionShape3D" parent="InteractionArea" index="0" unique_id=336142156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16796875, 0)
 shape = SubResource("BoxShape3D_3pidu")
 

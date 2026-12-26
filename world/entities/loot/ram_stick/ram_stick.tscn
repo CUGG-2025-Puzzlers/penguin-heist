@@ -15,7 +15,10 @@ size = Vector3(0.65631104, 0.21972656, 0.41436768)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 0)
 shape = SubResource("BoxShape3D_ug4nt")
 
-[node name="CollisionShape3D" parent="InteractionArea" parent_id_path=PackedInt32Array(1607201691) index="0" unique_id=336142156]
+[node name="InteractionArea" parent="." index="2" unique_id=1607201691]
+prompt = "Pick up RAM stick"
+
+[node name="CollisionShape3D" parent="InteractionArea" index="0" unique_id=336142156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 shape = SubResource("BoxShape3D_ui05f")
 
