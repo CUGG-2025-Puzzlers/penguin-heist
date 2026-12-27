@@ -168,14 +168,14 @@ func request_player_names() -> void:
 func provide_player_names(players: Dictionary) -> void:
 	player_names_received.emit(players)
 
-signal loot_pickup_requested(loot: Loot)
-signal loot_release_requested(loot: Loot)
+signal item_pickup_requested(item: HoldableItem)
+signal item_release_requested(item: HoldableItem)
 
-func request_loot_pickup(loot: Loot) -> void:
-	loot_pickup_requested.emit(loot)
+func request_item_pickup(item: HoldableItem) -> void:
+	item_pickup_requested.emit(item)
 
-func request_loot_release(loot: Loot) -> void:
-	loot_release_requested.emit(loot)
+func request_item_release(item: HoldableItem) -> void:
+	item_release_requested.emit(item)
 
 #endregion
 

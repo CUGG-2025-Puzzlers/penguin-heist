@@ -93,15 +93,15 @@ enum State {
 
 var display_name : String
 var is_imprisoned: bool = false
-var _held_item: Loot
+var _held_item: HoldableItem
 
 #region Node Overrides
 
 func _ready() -> void:
 	_interaction_ray.interaction_area_entered.connect(_on_interaction_area_entered)
 	_interaction_ray.interaction_area_exited.connect(_on_interaction_area_exited)
-	GlobalEvents.loot_pickup_requested.connect(_on_loot_pickup_requested)
-	GlobalEvents.loot_release_requested.connect(_on_loot_release_requested)
+	GlobalEvents.item_pickup_requested.connect(_on_item_pickup_requested)
+	GlobalEvents.item_release_requested.connect(_on_item_release_requested)
 	
 	if _replicator.has_authority():
 		display_name = GameSettings.display_name
@@ -328,14 +328,14 @@ func _on_interaction_area_exited() -> void:
 	
 	GlobalEvents.request_hide_interaction_prompt()
 
-func _on_loot_pickup_requested(loot: Loot) -> void:
+func _on_item_pickup_requested(item: HoldableItem) -> void:
 	if not _replicator.has_authority():
 		return
 	
-	_held_item = loot
-	_remote_hand.remote_path = loot.get_path()
+	_held_item = item
+	_remote_hand.remote_path = item.get_parent().get_path()
 
-func _on_loot_release_requested(_loot: Loot) -> void:
+func _on_item_release_requested(_item: HoldableItem) -> void:
 	if not _replicator.has_authority():
 		return
 	
