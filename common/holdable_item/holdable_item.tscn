@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://2xdh18jaykfw"]
+
+[ext_resource type="Script" uid="uid://0nwlkiaenb53" path="res://common/holdable_item/holdable_item.gd" id="1_8pucp"]
+[ext_resource type="PackedScene" uid="uid://djgts0jay875y" path="res://common/interactions/interaction_area/interaction_area_3d.tscn" id="2_rrcjc"]
+
+[node name="HoldableItem" type="Node3D" unique_id=453615460]
+script = ExtResource("1_8pucp")
+
+[node name="InteractionArea" parent="." unique_id=1607201691 instance=ExtResource("2_rrcjc")]
+unique_name_in_owner = true

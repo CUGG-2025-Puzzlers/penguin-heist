@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://bh4pgtro261ko"]
 
 [ext_resource type="Script" uid="uid://be4fatxqn81qg" path="res://world/entities/loot/loot.gd" id="1_qe43y"]
-[ext_resource type="PackedScene" uid="uid://djgts0jay875y" path="res://common/interactions/interaction_area/interaction_area_3d.tscn" id="2_qoss0"]
+[ext_resource type="PackedScene" uid="uid://2xdh18jaykfw" path="res://common/holdable_item/holdable_item.tscn" id="3_pxacj"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_qoss0"]
 property_count = 2
-properties/0/path = NodePath(".:_is_held")
+properties/0/path = NodePath("HoldableItem:_is_held")
 properties/0/max_array_capacity = 0
 properties/0/interface_tag = ""
 properties/0/interpolate = 0
 properties/0/element_type = 0
 properties/0/element_class_name = ""
-properties/1/path = NodePath("InteractionArea:collision_layer")
+properties/1/path = NodePath("HoldableItem/InteractionArea:collision_layer")
 properties/1/max_array_capacity = 0
 properties/1/interface_tag = ""
 properties/1/interpolate = 0
@@ -42,5 +42,7 @@ process_physics_priority = -2147483647
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 shape = SubResource("BoxShape3D_cmobr")
 
-[node name="InteractionArea" parent="." unique_id=1607201691 instance=ExtResource("2_qoss0")]
+[node name="HoldableItem" parent="." unique_id=1106005574 node_paths=PackedStringArray("_body", "_replicator") instance=ExtResource("3_pxacj")]
 unique_name_in_owner = true
+_body = NodePath("..")
+_replicator = NodePath("../Replicator")
