@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dckaj84rc13cq"]
+
+[ext_resource type="PackedScene" uid="uid://dgq61rfnvpgrk" path="res://world/entities/weapons/weapon.tscn" id="1_45kbq"]
+[ext_resource type="Script" uid="uid://bwt4inpi7td4l" path="res://world/entities/weapons/fish/fish.gd" id="2_0xjwv"]
+[ext_resource type="PackedScene" uid="uid://dju1e2uxrvme3" path="res://world/entities/weapons/fish/Fish by Poly by Google - aEyLrUMMoUK.glb" id="2_3pbwm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0xjwv"]
+size = Vector3(0.1550293, 0.1977539, 0.81799316)
+
+[node name="Fish" unique_id=1984548713 instance=ExtResource("1_45kbq")]
+script = ExtResource("2_0xjwv")
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=1003573858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0020751953, 0.09887695, 0.0012817383)
+shape = SubResource("BoxShape3D_0xjwv")
+
+[node name="Model" parent="." index="3" unique_id=932586175 instance=ExtResource("2_3pbwm")]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -0.013180733, 0.09753761, 0)
