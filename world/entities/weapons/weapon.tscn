@@ -22,11 +22,15 @@ properties/1/element_class_name = ""
 size = Vector3(0.75, 0.5, 0.75)
 
 [node name="Weapon" type="RigidBody3D" unique_id=1984548713]
+physics_interpolation_mode = 2
 script = ExtResource("1_lfuad")
 
 [node name="Replicator" type="FusionSharedReplicator" parent="." unique_id=1291706660]
+owner_mode = 2
 replication_config = SubResource("FusionReplicationConfig_leujn")
+root_replication_mode = 1
 root_interpolation_mode = 2
+root_forecast_gravity = false
 unique_name_in_owner = true
 process_priority = -2147483647
 process_physics_priority = -2147483647
