@@ -35,4 +35,7 @@ func _exit_interaction_area() -> void:
 ## Interacts with the colliding interaction area. Does nothing if this raycast 
 ## is not colliding with an interaction area. 
 func interact() -> void:
+	if not area:
+		return
+	
 	area.interact_with()
