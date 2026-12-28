@@ -56,7 +56,7 @@ const LootItems: Dictionary[Loot.ID, String] = {
 }
 
 const Weapons: Dictionary[Weapon.ID, String] = {
-	Weapon.ID.FISH:  "",
+	Weapon.ID.FISH:  "uid://dckaj84rc13cq",
 	Weapon.ID.SQUID: "",
 	Weapon.ID.JELLY: "",
 }
