@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c5rnp5nodrbr1"]
+
+[ext_resource type="Script" uid="uid://cti02abugi0js" path="res://world/gameplay/item_marker/loot_marker/loot_marker.gd" id="1_cw1vq"]
+
+[node name="LootMarker" type="Marker3D" unique_id=1585916323]
+script = ExtResource("1_cw1vq")
