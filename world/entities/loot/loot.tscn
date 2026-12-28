@@ -5,13 +5,13 @@
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_qoss0"]
 property_count = 2
-properties/0/path = NodePath("HoldableItem:_is_held")
+properties/0/path = NodePath("HoldableItem/InteractionArea:collision_layer")
 properties/0/max_array_capacity = 0
 properties/0/interface_tag = ""
 properties/0/interpolate = 0
 properties/0/element_type = 0
 properties/0/element_class_name = ""
-properties/1/path = NodePath("HoldableItem/InteractionArea:collision_layer")
+properties/1/path = NodePath("HoldableItem:is_held")
 properties/1/max_array_capacity = 0
 properties/1/interface_tag = ""
 properties/1/interpolate = 0
@@ -42,7 +42,5 @@ process_physics_priority = -2147483647
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 shape = SubResource("BoxShape3D_cmobr")
 
-[node name="HoldableItem" parent="." unique_id=1106005574 node_paths=PackedStringArray("_body", "_replicator") instance=ExtResource("3_pxacj")]
+[node name="HoldableItem" parent="." unique_id=1106005574 instance=ExtResource("3_pxacj")]
 unique_name_in_owner = true
-_body = NodePath("..")
-_replicator = NodePath("../Replicator")
