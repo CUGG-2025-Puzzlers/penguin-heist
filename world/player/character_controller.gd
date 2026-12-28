@@ -156,8 +156,6 @@ func _physics_process(delta: float) -> void:
 	
 	_update_waddle()
 	
-	_check_hover_collision()
-	
 	if Input.is_action_just_pressed("input_throw") and state == State.STANDING:
 		_use_held_item()
 
@@ -342,28 +340,6 @@ func _on_entity_release_requested(_entity: HoldableEntity) -> void:
 	_held_item = null
 	_remote_hand.remote_path = NodePath()
 
-func _check_hover_collision() -> void:
-	if not _raycast.is_colliding():
-		_hide_current_prompt()
-		return
-	
-	var collider: Object = _raycast.get_collider()
-	if not collider:
-		return
-	
-	if not (collider is InteractableEntity or collider is InteractableObject):
-		collider = null
-
-	if collider == current_interactable:
-		return
-	
-	# TODO: Move prompt to player HUD
-	_hide_current_prompt()
-
-	if collider:
-		current_interactable = collider
-		current_interactable.show_prompt()
-
 func _hide_current_prompt() -> void:
 	if not current_interactable:
 		return
@@ -372,25 +348,23 @@ func _hide_current_prompt() -> void:
 	current_interactable = null
 
 func _use_held_item() -> void:
-	# TODO: Refactor item use logic to individual item scripts and just call
-	# held_item.use() or equivalent
-	if held_item is Fish:
-		held_item.slap(_raycast)
-		return
+	if _held_item == null:
+		throw_snowball()
+	
+	var weapon: Weapon = _held_item as Weapon
+	if weapon != null:
+		weapon.use()
 
-	if held_item is Valuable or held_item is VaultKey:
-		return #Maybe add throw function here?
-
+func throw_snowball():
 	if not can_throw or snowballCount <= 0:
 		return
-
+	
 	snowballCount -= 1
 	update_snowball_counter()
 	can_throw = false
 	_item_use_timer.start()
 	
 	GlobalEvents.request_entity_spawn(Entity.ID.SNOWBALL, _snowball_pos)
-
 
 func _on_item_use_timer_timeout() -> void:
 	can_throw = true
