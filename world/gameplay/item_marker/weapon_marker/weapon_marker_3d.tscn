@@ -1,3 +1,6 @@
 [gd_scene format=3 uid="uid://is3kk5cj132e"]
 
+[ext_resource type="Script" uid="uid://crkqrxmek57m4" path="res://world/gameplay/item_marker/weapon_marker/weapon_marker_3d.gd" id="1_ffecw"]
+
 [node name="WeaponMarker3D" type="Marker3D" unique_id=1375625035]
+script = ExtResource("1_ffecw")
