@@ -17,10 +17,8 @@ const GUARDED_VALUABLE_IDS: Array[Entity.ID] = [
 	Entity.ID.CROWN,
 ]
 
-@export var _loot_spawn_markers: Array[LootMarker]
+@export var _item_spawn_markers: Array[ItemMarker3D]
 @export var _player_spawn_markers: Array[Marker3D]
-@export var _fish_spawn_markers: Array[Marker3D]
-@export var _money_spawn_markers: Array[Marker3D]
 @export var _valuable_spawn_markers: Array[Marker3D]
 ## rooms with cameras or lasers
 @export var _guarded_valuable_spawn_markers: Array[Marker3D]
@@ -40,10 +38,7 @@ func _ready() -> void:
 	var player_spawn_pos = _get_random_spawn_position(_player_spawn_markers)
 	GlobalEvents.request_player_spawn(player_spawn_pos)
 	if Fusion.is_master_client():
-		_spawn_entity(Entity.ID.FISH, _fish_spawn_markers)
-		_spawn_entity(Entity.ID.MONEY_PILE, _money_spawn_markers)
-		_spawn_valuables()
-		_spawn_loot()
+		_spawn_items()
 		_spawn_npc()
 
 ## Returns the position of a random Marker3D from the given list
@@ -55,9 +50,10 @@ func _get_random_spawn_position(markers: Array[Marker3D]) -> Vector3:
 	var index = randi() % markers.size()
 	return markers[index].global_position
 
-func _spawn_loot() -> void:
-	for marker: LootMarker in _loot_spawn_markers:
-		marker.spawn_loot()
+func _spawn_items() -> void:
+	print("Looping through %d item spawn markers" % _item_spawn_markers.size())
+	for marker: ItemMarker3D in _item_spawn_markers:
+		marker.spawn_item()
 
 func _spawn_entity(entity_id: Entity.ID, markers: Array[Marker3D]) -> void:
 	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()
