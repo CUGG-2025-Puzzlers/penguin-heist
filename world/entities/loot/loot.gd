@@ -12,9 +12,6 @@ enum Category {
 enum ID {
 	KEY_CARD,
 	VAULT_KEY,
-	FISH,
-	JELLY,
-	SQUID,
 	CURRENCY_PILE,
 	CURRENCY_SINGLE,
 	RAM_STICK,
