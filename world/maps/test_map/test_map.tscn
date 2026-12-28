@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://drlca3be4avwb" path="res://world/maps/test_map/test_map.gd" id="1_6h4uy"]
 [ext_resource type="PackedScene" uid="uid://dhhdklc3vtyh" path="res://world/items/snowpile/snowpile.tscn" id="2_6h4uy"]
-[ext_resource type="Script" uid="uid://cti02abugi0js" path="res://world/gameplay/loot_marker/loot_marker.gd" id="2_q1itw"]
+[ext_resource type="Script" uid="uid://cti02abugi0js" path="res://world/gameplay/item_marker/loot_marker/loot_marker.gd" id="2_q1itw"]
+[ext_resource type="Script" uid="uid://crkqrxmek57m4" path="res://world/gameplay/item_marker/weapon_marker/weapon_marker_3d.gd" id="3_6gclu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v5mko"]
 albedo_color = Color(0.0627451, 0.21176471, 0.4117647, 1)
@@ -23,9 +24,9 @@ material = SubResource("StandardMaterial3D_du2t3")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbqal"]
 albedo_color = Color(0.55, 0.22550002, 0.22550002, 1)
 
-[node name="TestMap" type="Node3D" unique_id=1631430446 node_paths=PackedStringArray("_loot_spawn_markers", "_player_spawn_markers")]
+[node name="TestMap" type="Node3D" unique_id=1631430446 node_paths=PackedStringArray("_item_spawn_markers", "_player_spawn_markers")]
 script = ExtResource("1_6h4uy")
-_loot_spawn_markers = [NodePath("LootSpawnMarkers/LootSpawn1")]
+_item_spawn_markers = [NodePath("LootSpawnMarkers/LootSpawn1"), NodePath("LootSpawnMarkers/LootSpawn2"), NodePath("LootSpawnMarkers/LootSpawn3"), NodePath("LootSpawnMarkers/LootSpawn4"), NodePath("LootSpawnMarkers/LootSpawn5"), NodePath("LootSpawnMarkers/LootSpawn6"), NodePath("LootSpawnMarkers/LootSpawn7"), NodePath("WeaponSpawnMarkers/WeaponMarker1"), NodePath("WeaponSpawnMarkers/WeaponMarker2"), NodePath("WeaponSpawnMarkers/WeaponMarker3")]
 _player_spawn_markers = [NodePath("PlayerSpawnMarkers/Spawn1"), NodePath("PlayerSpawnMarkers/Spawn2"), NodePath("PlayerSpawnMarkers/Spawn3"), NodePath("PlayerSpawnMarkers/Spawn4")]
 
 [node name="FusionSharedReplicator" type="FusionSharedReplicator" parent="." unique_id=1935663798]
@@ -37,9 +38,63 @@ process_physics_priority = -2147483647
 [node name="LootSpawnMarkers" type="Node3D" parent="." unique_id=1420967572]
 
 [node name="LootSpawn1" type="Marker3D" parent="LootSpawnMarkers" unique_id=1913386899]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, -1.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5685596, 0.7640362, 3.5404868)
 script = ExtResource("2_q1itw")
+loot_id = 1
 metadata/_custom_type_script = "uid://cti02abugi0js"
+
+[node name="LootSpawn2" type="Marker3D" parent="LootSpawnMarkers" unique_id=855068084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5685596, 0.7640362, 1.995531)
+script = ExtResource("2_q1itw")
+loot_id = 2
+metadata/_custom_type_script = "uid://cti02abugi0js"
+
+[node name="LootSpawn3" type="Marker3D" parent="LootSpawnMarkers" unique_id=1552465007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5685596, 0.7640362, 0.22585607)
+script = ExtResource("2_q1itw")
+loot_id = 3
+metadata/_custom_type_script = "uid://cti02abugi0js"
+
+[node name="LootSpawn4" type="Marker3D" parent="LootSpawnMarkers" unique_id=93288470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5685596, 0.7640362, -1.6)
+script = ExtResource("2_q1itw")
+loot_id = 4
+metadata/_custom_type_script = "uid://cti02abugi0js"
+
+[node name="LootSpawn5" type="Marker3D" parent="LootSpawnMarkers" unique_id=381955295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5685596, 0.7640362, -3.482036)
+script = ExtResource("2_q1itw")
+loot_id = 5
+metadata/_custom_type_script = "uid://cti02abugi0js"
+
+[node name="LootSpawn6" type="Marker3D" parent="LootSpawnMarkers" unique_id=689695303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5685596, 0.7640362, -5.0831714)
+script = ExtResource("2_q1itw")
+loot_id = 6
+metadata/_custom_type_script = "uid://cti02abugi0js"
+
+[node name="LootSpawn7" type="Marker3D" parent="LootSpawnMarkers" unique_id=1032989980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5685596, 0.7640362, -6.824757)
+script = ExtResource("2_q1itw")
+loot_id = 7
+metadata/_custom_type_script = "uid://cti02abugi0js"
+
+[node name="WeaponSpawnMarkers" type="Node3D" parent="." unique_id=1606737037]
+
+[node name="WeaponMarker1" type="Marker3D" parent="WeaponSpawnMarkers" unique_id=2131443334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6158447, 0.71759033, 2.4216309)
+script = ExtResource("3_6gclu")
+metadata/_custom_type_script = "uid://crkqrxmek57m4"
+
+[node name="WeaponMarker2" type="Marker3D" parent="WeaponSpawnMarkers" unique_id=903216370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6158447, 0.71759033, 0)
+script = ExtResource("3_6gclu")
+metadata/_custom_type_script = "uid://crkqrxmek57m4"
+
+[node name="WeaponMarker3" type="Marker3D" parent="WeaponSpawnMarkers" unique_id=120252483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6158447, 0.71759033, -2.2696838)
+script = ExtResource("3_6gclu")
+metadata/_custom_type_script = "uid://crkqrxmek57m4"
 
 [node name="PlayerSpawnMarkers" type="Node3D" parent="." unique_id=1133219741]
 
