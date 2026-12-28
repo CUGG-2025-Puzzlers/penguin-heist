@@ -13,7 +13,6 @@ extends Node
 
 # Network Spawners
 @onready var _player_spawner: FusionSpawner = %PlayerSpawner
-@onready var _entity_spawner: FusionSpawner = %EntitySpawner
 @onready var _map_spawner   : FusionSpawner = %MapSpawner
 @onready var _npc_spawner   : FusionSpawner = %NPCSpawner
 
@@ -37,12 +36,6 @@ func _ready() -> void:
 	
 	GlobalEvents.player_spawn_requested.connect(_on_player_spawn_requested)
 	GlobalEvents.player_names_requested.connect(_on_player_names_requested)
-	
-	GlobalEvents.loot_spawn_requested.connect(_on_loot_spawn_requested)
-	GlobalEvents.entity_spawn_requested.connect(_on_entity_spawn_requested)
-	GlobalEvents.bound_entity_spawn_requested.connect(_on_bound_entity_spawn_requested)
-	GlobalEvents.entity_despawn_requested.connect(_on_entity_despawn_requested)
-	GlobalEvents.entity_despawn_all_requested.connect(_on_entity_despawn_all_requested)
 	GlobalEvents.npc_spawn_requested.connect(_on_npc_spawn_requested)
 
 	GlobalEvents.end_round_requested.connect(_on_end_round_requested)
@@ -113,31 +106,6 @@ func _on_player_spawn_requested(pos: Vector3) -> void:
 	if _current_menu is ResultMenu:
 		_change_menu(Menu.ID.GAME_LOBBY)
 
-func _on_loot_spawn_requested(loot_id: Loot.ID, spawn_marker: LootMarker) -> void:
-	_spawn_loot(loot_id, spawn_marker)
-
-func _on_entity_spawn_requested(entity_id: Entity.ID, spawn_marker: Marker3D) -> void:
-	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()
-	print("Entity spawn request accepted. Spawning %s at %s" % 
-			[entity_name, spawn_marker.global_position])
-	_spawn_entity(entity_id, spawn_marker)
-
-func _on_bound_entity_spawn_requested(
-		entity_id: Entity.ID, spawn_marker: Marker3D, target: Node3D
-) -> void:
-	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()
-	print("Bound entity spawn request accepted. Spawning %s at %s, bound to %s" % 
-			[entity_name, spawn_marker.global_position, target.name])
-	_spawn_bound_entity(entity_id, spawn_marker, target)
-
-func _on_entity_despawn_requested(entity: Entity) -> void:
-	print("Entity despawn request accepted. Despawning entity `%s`" % entity.name)
-	_despawn_entity(entity)
-
-func _on_entity_despawn_all_requested() -> void:
-	print("Entity despawn all request accepted. Despawning all entities")
-	_despawn_all_entities()
-
 func _on_npc_spawn_requested(pos: Vector3, route: Array[Marker3D]) -> void:
 	print("NPC spawn request accepted. Spawning NPC")
 	_spawn_npc(pos, route)
@@ -188,82 +156,6 @@ func _deferred_load_map(map_id: Map.ID) -> void:
 	# TODO: Start map music
 	
 	GlobalEvents.complete_map_change()
-
-func _load_entity(entity_id: Entity.ID) -> Entity:
-	var entity_name: String = Entity.ID.find_key(entity_id).capitalize()
-	var entity_uid: String = UIDs.Entities[entity_id]
-	
-	# Load the new entity
-	var entity_scene: PackedScene = ResourceLoader.load(entity_uid) as PackedScene
-	if entity_scene == null:
-		var error: String = "Could not load entity `%s` as PackedScene" % entity_name
-		push_error(error)
-		print(error)
-		return null
-	
-	# Instantiate the new entity
-	var entity: Entity = _entity_spawner.spawn(entity_scene) as Entity
-	if entity == null:
-		var error: String =\
-			"Loaded entity `%s` is not of type Entity or does not exist" % entity_name
-		push_error(error)
-		print(error)
-		return null
-	
-	return entity
-
-func _spawn_loot(loot_id: Loot.ID, spawn_marker: LootMarker) -> void:
-	var loot_name: String = Loot.ID.find_key(loot_id).capitalize()
-	var loot_uid: String = UIDs.LootItems[loot_id]
-	
-	# Load the new entity
-	var loot_scene: PackedScene = ResourceLoader.load(loot_uid) as PackedScene
-	if loot_scene == null:
-		var error: String = "Could not load loot `%s` as PackedScene" % loot_name
-		push_error(error)
-		print(error)
-		return
-	
-	# Instantiate the new entity
-	var loot: Loot = _entity_spawner.spawn(loot_scene) as Loot
-	if loot == null:
-		var error: String =\
-			"Loaded entity `%s` is not of type Loot or does not exist" % loot_name
-		push_error(error)
-		print(error)
-	
-	# Positions loot
-	loot.global_position = spawn_marker.global_position
-
-func _spawn_entity(entity_id: Entity.ID, spawn_marker: Marker3D) -> void:
-	var entity = _load_entity(entity_id)
-	if entity == null:
-		return
-	
-	# Perform any immediate spawn actions
-	entity.global_position = spawn_marker.global_position
-	entity.on_spawn(spawn_marker)
-
-func _spawn_bound_entity(
-		entity_id: Entity.ID, spawn_marker: Marker3D, target: Node3D
-) -> void:
-	var entity = _load_entity(entity_id)
-	if entity == null:
-		return
-	
-	# Perform any immediate spawn actions
-	entity.global_position = spawn_marker.global_position
-	entity.on_spawn(spawn_marker, target)
-
-func _despawn_entity(entity: Entity) -> void:
-	_entity_spawner.despawn(entity)
-
-func _despawn_all_entities() -> void:
-	# Picking up an item can transfer authority away from its original spawner.
-	for entity in _entity_root.get_children():
-		# Bank handles vault keys through its dedicated spawner.
-		if entity is Entity and not entity is VaultKey and entity._replicator.has_authority():
-			_despawn_entity(entity)
 
 #endregion
 
@@ -410,7 +302,7 @@ func _on_end_round_requested(results: Dictionary) -> void:
 		_player.held_item = null
 		_player.equipped_headwear = null
 		_player.hide_current_prompt()
-	_despawn_all_entities()
+		# TODO: Despawn entities
 	await _change_menu(Menu.ID.RESULT)
 	_remove_all_hud()
 	

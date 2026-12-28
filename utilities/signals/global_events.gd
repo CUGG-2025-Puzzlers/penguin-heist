@@ -27,11 +27,6 @@ func complete_map_change() -> void:
 	print("Map change completed")
 	map_changed.emit()
 
-signal loot_spawn_requested(loot_id: Loot.ID, marker: LootMarker)
-
-func request_loot_spawn(loot_id: Loot.ID, marker: LootMarker) -> void:
-	loot_spawn_requested.emit(loot_id, marker)
-
 signal entity_spawn_requested(entity_id: Entity.ID, marker: Marker3D)
 signal bound_entity_spawn_requested(entity_id: Entity.ID, marker: Marker3D, target_node: Node3D)
 signal entity_despawn_requested(entity: Entity)
@@ -60,6 +55,24 @@ func request_entity_despawn(entity: Entity) -> void:
 func request_entity_despawn_all() -> void:
 	print("Requesting to despawn all entities")
 	entity_despawn_all_requested.emit()
+
+#endregion
+
+#region Entity Spawn Events
+
+signal loot_spawn_requested(id: Loot.ID, marker: LootMarker, value: int)
+signal weapon_spawn_requested(id: Weapon.ID, marker: WeaponMarker3D)
+
+func request_loot_spawn(id: Loot.ID, marker: LootMarker, value: int) -> void:
+	var loot_name: String = Loot.ID.find_key(id).capitalize()
+	print("Requesting to spawn loot item `%s` with value $%d at %s" %\
+			[loot_name, value, marker.global_position])
+	loot_spawn_requested.emit(id, marker, value)
+
+func request_weapon_spawn(id: Weapon.ID, marker: WeaponMarker3D) -> void:
+	var weapon_name: String = Weapon.ID.find_key(id).capitalize()
+	print("Requesting to spawn weapon item `%s` at %s" % [weapon_name, marker.global_position])
+	weapon_spawn_requested.emit(id, marker)
 
 #endregion
 
