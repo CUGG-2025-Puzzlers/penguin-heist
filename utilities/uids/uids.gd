@@ -45,9 +45,6 @@ const Entities: Dictionary[Entity.ID, String] = {
 const LootItems: Dictionary[Loot.ID, String] = {
 	Loot.ID.KEY_CARD:  "",
 	Loot.ID.VAULT_KEY: "",
-	Loot.ID.FISH:  "uid://cytcknvoj025q",
-	Loot.ID.JELLY: "",
-	Loot.ID.SQUID: "",
 	Loot.ID.CURRENCY_PILE:   "",
 	Loot.ID.CURRENCY_SINGLE: "uid://crg3m71vt8jlk",
 	Loot.ID.RAM_STICK:     "uid://y168jt1dqgp4",
@@ -56,4 +53,10 @@ const LootItems: Dictionary[Loot.ID, String] = {
 	Loot.ID.GOLD_BAR: "uid://b0wfour11idxk",
 	Loot.ID.GEM:      "uid://dmrcso0glfq7j",
 	Loot.ID.CROWN:    "uid://c6o6m6op7xldi",
+}
+
+const Weapons: Dictionary[Weapon.ID, String] = {
+	Weapon.ID.FISH:  "",
+	Weapon.ID.SQUID: "",
+	Weapon.ID.JELLY: "",
 }
