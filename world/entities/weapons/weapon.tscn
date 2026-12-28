@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dgq61rfnvpgrk"]
 
 [ext_resource type="PackedScene" uid="uid://2xdh18jaykfw" path="res://common/holdable_item/holdable_item.tscn" id="1_leujn"]
+[ext_resource type="Script" uid="uid://nie1g871qwjg" path="res://world/entities/weapons/weapon.gd" id="1_lfuad"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_leujn"]
 property_count = 2
@@ -21,6 +22,7 @@ properties/1/element_class_name = ""
 size = Vector3(0.75, 0.5, 0.75)
 
 [node name="Weapon" type="RigidBody3D" unique_id=1984548713]
+script = ExtResource("1_lfuad")
 
 [node name="Replicator" type="FusionSharedReplicator" parent="." unique_id=1291706660]
 replication_config = SubResource("FusionReplicationConfig_leujn")
