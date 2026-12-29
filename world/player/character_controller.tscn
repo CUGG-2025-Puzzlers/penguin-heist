@@ -93,6 +93,10 @@ mesh = SubResource("CapsuleMesh_ucva2")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
+[node name="HeadwearSocket" type="Marker3D" parent="Body/CharacterHead" unique_id=2025122677]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.30000007, 0)
+
 [node name="Face" type="Node3D" parent="Body/CharacterHead" unique_id=750773325]
 unique_name_in_owner = true
 
@@ -120,38 +124,32 @@ mesh = SubResource("CylinderMesh_7er00")
 
 [node name="PlayerCamera" type="Camera3D" parent="Body/CharacterHead" unique_id=1087492476]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29999995, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 
-[node name="HeadwearSocket" type="Marker3D" parent="Body/CharacterHead" unique_id=2025122677]
+[node name="InteractRay" type="RayCast3D" parent="Body/CharacterHead/PlayerCamera" unique_id=1185292218]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.30000007, 0)
-
-[node name="Hand" type="Marker3D" parent="Body/CharacterHead" unique_id=1698277592]
-unique_name_in_owner = true
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.45, -0.6999999, -0.8)
-
-[node name="RemoteHand" type="RemoteTransform3D" parent="Body/CharacterHead/Hand" unique_id=941513862]
-unique_name_in_owner = true
-
-[node name="SnowballPos" type="Marker3D" parent="Body/CharacterHead" unique_id=1043207918]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 0.9733423, -0.22935712, 0, 0.22935712, 0.9733423, 0, -0.29026008, -0.66103363)
-
-[node name="InteractRay" type="RayCast3D" parent="Body/CharacterHead" unique_id=1185292218]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29999995, 0)
 target_position = Vector3(0, 0, -4)
 collide_with_areas = true
 
-[node name="InteractionRay" type="RayCast3D" parent="Body/CharacterHead" unique_id=737924565]
+[node name="InteractionRay" type="RayCast3D" parent="Body/CharacterHead/PlayerCamera" unique_id=737924565]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29999995, 0)
 target_position = Vector3(0, 0, -2.5)
 collision_mask = 2
 collide_with_areas = true
 collide_with_bodies = false
 script = ExtResource("2_htm54")
 metadata/_custom_type_script = "uid://dwg62fof6f726"
+
+[node name="Hand" type="Marker3D" parent="Body/CharacterHead/PlayerCamera" unique_id=1698277592]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.45, -0.4, -0.8)
+
+[node name="RemoteHand" type="RemoteTransform3D" parent="Body/CharacterHead/PlayerCamera/Hand" unique_id=941513862]
+unique_name_in_owner = true
+
+[node name="SnowballPos" type="Marker3D" parent="Body/CharacterHead" unique_id=1043207918]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.9733423, -0.22935712, 0, 0.22935712, 0.9733423, 0, -0.29026008, -0.66103363)
 
 [node name="ItemUseTimer" type="Timer" parent="." unique_id=423784113]
 unique_name_in_owner = true
