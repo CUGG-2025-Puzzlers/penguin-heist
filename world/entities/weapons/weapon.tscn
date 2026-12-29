@@ -23,6 +23,8 @@ size = Vector3(0.75, 0.5, 0.75)
 
 [node name="Weapon" type="RigidBody3D" unique_id=1984548713]
 physics_interpolation_mode = 2
+can_sleep = false
+freeze_mode = 1
 script = ExtResource("1_lfuad")
 
 [node name="Replicator" type="FusionSharedReplicator" parent="." unique_id=1291706660]
