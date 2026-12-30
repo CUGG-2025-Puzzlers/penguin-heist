@@ -21,9 +21,6 @@ const Entities: Dictionary[Entity.ID, String] = {
 	Entity.ID.MONEY_PILE:  "uid://c2vrskj1bu6t7",
 	Entity.ID.MONEY_STACK: "uid://nl3qrs3f2xix",
 	Entity.ID.SNOWBALL:    "uid://rpctaayobx1q",
-	Entity.ID.FISH:        "uid://bsmgtg4twoy8j",
-	Entity.ID.JELLY:       "",
-	Entity.ID.SQUID:       "",
 	Entity.ID.CONE: "uid://uapxe6fbyhq2",
 	Entity.ID.COWBOY_HAT: "uid://cnokt06vc2lxw",
 	Entity.ID.PIRATE_HAT: "uid://byns05puv366c",
@@ -33,13 +30,6 @@ const Entities: Dictionary[Entity.ID, String] = {
 	Entity.ID.SECURITY_HAT: "uid://i6jhv6mcebkm",
 	Entity.ID.TOP_HAT: "uid://blmbd54l1w8st",
 	Entity.ID.WIZARD_HAT: "uid://p5ngm16sqs4b",
-	Entity.ID.RAM: "uid://ykc6kau163i4",
-	Entity.ID.GRAPHICS_CARD: "uid://b1yjeaq3ximvu",
-	Entity.ID.PEARL_NECKLACE: "uid://cdn5thl76fowj",
-	Entity.ID.GOLD_BAR: "uid://owhk4n45wt7a",
-	Entity.ID.GEM: "uid://bfvivvvclrqce",
-	Entity.ID.CROWN: "uid://jpa6fvr2lkp4",
-	Entity.ID.KEYCARD:     "uid://bkeyc4rd8nq2t",
 }
 
 const LootItems: Dictionary[Loot.ID, String] = {

@@ -404,7 +404,7 @@ func pick_up(item: RigidBody3D) -> void:
 	
 	held_item = item
 	
-	if item is Fish:
+	if item is FishWeapon:
 		AudioManager.play_3d(AudioManager.SFX.FISH_PICKUP, item.global_position)
 
 #endregion
