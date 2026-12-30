@@ -4,47 +4,7 @@
 [ext_resource type="Script" uid="uid://cbmp5kfgwfe7b" path="res://world/player/player_animator.gd" id="2_1fwb4"]
 [ext_resource type="PackedScene" uid="uid://4v4fgigkhaq" path="res://world/player/ragdoll.tscn" id="2_7er00"]
 [ext_resource type="Script" uid="uid://dwg62fof6f726" path="res://common/interactions/interaction_ray/interaction_ray_3d.gd" id="2_htm54"]
-
-[sub_resource type="Animation" id="Animation_1fwb4"]
-length = 0.001
-tracks/0/type = "position_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Body/CharacterHead/Hand")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 0.45, -0.6999999, -0.8)
-tracks/1/type = "rotation_3d"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Body/CharacterHead/Hand")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = PackedFloat32Array(0, 1, 0, 1, 0, -4.3711395e-08)
-
-[sub_resource type="Animation" id="Animation_5k2if"]
-resource_name = "slap"
-length = 0.56666666
-tracks/0/type = "position_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Body/CharacterHead/Hand")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 0.45, -0.6999999, -0.8, 0.13333334, 1, 0.99094963, -0.45025754, -0.7571264, 0.23333333, 1, 0.314, -0.65, -1.112, 0.33213058, 1, -0.6026604, -0.74976134, -1.0454267, 0.56666666, 1, 0.45, -0.6999999, -0.8)
-tracks/1/type = "rotation_3d"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Body/CharacterHead/Hand")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = PackedFloat32Array(0, 1, 0, 1, 0, -4.371139e-08, 0.13244471, 1, 0.12115232, 0.7677954, 0.439255, 0.45040807, 0.23333333, 1, -0.022721667, 0.9797363, 0.004273708, 0.19895259, 0.33213058, 1, -0.12042934, 0.9147279, -0.12338162, -0.3654403, 0.56666666, 1, 0, 1, 0, -4.371139e-08)
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_e532c"]
-_data = {
-&"RESET": SubResource("Animation_1fwb4"),
-&"slap": SubResource("Animation_5k2if")
-}
+[ext_resource type="Script" uid="uid://dtnga10fqy45s" path="res://world/entities/weapons/fish/hurt_box/slap_hurt_box.gd" id="3_5k2if"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_7er00"]
 property_count = 3
@@ -66,6 +26,71 @@ properties/2/interface_tag = ""
 properties/2/interpolate = 0
 properties/2/element_type = 0
 properties/2/element_class_name = ""
+
+[sub_resource type="Animation" id="Animation_1fwb4"]
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/CharacterHead/Hand")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.45, -0.6999999, -0.8)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/CharacterHead/Hand")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 1, 0, -4.3711395e-08)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/CharacterHead/Hand/SlapHurtBox/HurtBoxCollider:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_5k2if"]
+resource_name = "slap"
+length = 0.56666666
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/CharacterHead/Hand")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.45, -0.6999999, -0.8, 0.13333334, 1, 0.99094963, -0.45025754, -0.7571264, 0.23333333, 1, 0.314, -0.65, -1.112, 0.33213058, 1, -0.6026604, -0.74976134, -1.0454267, 0.56666666, 1, 0.45, -0.6999999, -0.8)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/CharacterHead/Hand")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 1, 0, -4.371139e-08, 0.13244471, 1, 0.12115232, 0.7677954, 0.439255, 0.45040807, 0.23333333, 1, -0.022721667, 0.9797363, 0.004273708, 0.19895259, 0.33213058, 1, -0.12042934, 0.9147279, -0.12338162, -0.3654403, 0.56666666, 1, 0, 1, 0, -4.371139e-08)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/CharacterHead/Hand/SlapHurtBox/HurtBoxCollider:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e532c"]
+_data = {
+&"RESET": SubResource("Animation_1fwb4"),
+&"slap": SubResource("Animation_5k2if")
+}
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
 radius = 0.4
@@ -105,12 +130,11 @@ bottom_radius = 0.05
 height = 0.15
 radial_segments = 10
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_cmobr"]
+size = Vector3(0.29174805, 0.4300537, 1.0166016)
+
 [node name="CharacterController" type="CharacterBody3D" unique_id=1749621568 groups=["player", "players"]]
 script = ExtResource("1_7er00")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1367722645]
-libraries/ = SubResource("AnimationLibrary_e532c")
-script = ExtResource("2_1fwb4")
 
 [node name="CharacterReplicator" type="FusionSharedReplicator" parent="." unique_id=550040161]
 owner_mode = 1
@@ -120,6 +144,10 @@ root_snap_distance = 10.0
 unique_name_in_owner = true
 process_priority = -2147483647
 process_physics_priority = -2147483647
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1367722645]
+libraries/ = SubResource("AnimationLibrary_e532c")
+script = ExtResource("2_1fwb4")
 
 [node name="CharacterCollider" type="CollisionShape3D" parent="." unique_id=932706275]
 unique_name_in_owner = true
@@ -174,6 +202,14 @@ transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0.45
 
 [node name="RemoteHand" type="RemoteTransform3D" parent="Body/CharacterHead/Hand" unique_id=941513862]
 unique_name_in_owner = true
+
+[node name="SlapHurtBox" type="Area3D" parent="Body/CharacterHead/Hand" unique_id=72740033]
+script = ExtResource("3_5k2if")
+
+[node name="HurtBoxCollider" type="CollisionShape3D" parent="Body/CharacterHead/Hand/SlapHurtBox" unique_id=560782757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005981505, 0.105163574, 0.23486316)
+shape = SubResource("BoxShape3D_cmobr")
+disabled = true
 
 [node name="HeadwearSocket" type="Marker3D" parent="Body/CharacterHead" unique_id=2025122677]
 unique_name_in_owner = true

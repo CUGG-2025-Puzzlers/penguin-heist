@@ -167,13 +167,15 @@ func request_menu_change(menu_id: Menu.ID) -> void:
 #region Player Events
 
 signal player_spawn_requested(pos: Vector3)
+signal player_names_requested()
+signal player_names_received(players: Dictionary)
+signal entity_pickup_requested(entity: HoldableEntity)
+signal entity_release_requested(entity: HoldableEntity)
+signal slap_animation_requested()
 
 func request_player_spawn(pos: Vector3) -> void:
 	print("Requesting to spawn player")
 	player_spawn_requested.emit(pos)
-
-signal player_names_requested()
-signal player_names_received(players: Dictionary)
 
 func request_player_names() -> void:
 	player_names_requested.emit()
@@ -181,14 +183,14 @@ func request_player_names() -> void:
 func provide_player_names(players: Dictionary) -> void:
 	player_names_received.emit(players)
 
-signal entity_pickup_requested(entity: HoldableEntity)
-signal entity_release_requested(entity: HoldableEntity)
-
 func request_entity_pickup(entity: HoldableEntity) -> void:
 	entity_pickup_requested.emit(entity)
 
 func request_entity_release(entity: HoldableEntity) -> void:
 	entity_release_requested.emit(entity)
+
+func request_slap_animation() -> void:
+	slap_animation_requested.emit()
 
 #endregion
 
