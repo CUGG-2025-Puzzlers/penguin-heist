@@ -14,5 +14,10 @@ script = ExtResource("2_0xjwv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0020751953, 0.09887695, 0.0012817383)
 shape = SubResource("BoxShape3D_0xjwv")
 
+[node name="InteractionArea" parent="HoldableItem" parent_id_path=PackedInt32Array(453615460) index="0" unique_id=1607201691]
+prompt = "Pick up fish"
+
 [node name="Model" parent="." index="3" unique_id=932586175 instance=ExtResource("2_3pbwm")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -0.013180733, 0.09753761, 0)
+
+[editable path="HoldableItem"]
