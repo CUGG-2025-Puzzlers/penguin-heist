@@ -10,6 +10,7 @@ size = Vector3(0.3505249, 0.095214844, 0.13726807)
 size = Vector3(0.65063477, 0.24023438, 0.4477539)
 
 [node name="GoldBar" unique_id=13589581 instance=ExtResource("1_5xmoy")]
+id = 5
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015563965, 0.047607422, -0.00064086914)

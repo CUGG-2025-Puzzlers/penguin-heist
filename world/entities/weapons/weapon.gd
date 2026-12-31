@@ -7,5 +7,7 @@ enum ID {
 	JELLY,
 }
 
+@export var id: ID
+
 func use() -> void:
 	pass

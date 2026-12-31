@@ -10,6 +10,7 @@ size = Vector3(0.40454102, 0.061401367, 0.17359924)
 size = Vector3(0.75, 0.15222168, 0.4543457)
 
 [node name="Currency" unique_id=13589581 instance=ExtResource("1_gvrsg")]
+id = 1
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00053783506, 0.030700684, 0.0007095337)

@@ -10,6 +10,7 @@ size = Vector3(0.6977539, 0.10998535, 0.4696045)
 size = Vector3(0.6977539, 0.21240234, 0.75)
 
 [node name="Necklace" unique_id=13589581 instance=ExtResource("1_pitnu")]
+id = 4
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00024414063, 0.054992676, 0.0021362305)

@@ -10,6 +10,7 @@ size = Vector3(0.3777008, 0.057617188, 0.09661198)
 size = Vector3(0.65631104, 0.21972656, 0.41436768)
 
 [node name="RAMStick" unique_id=13589581 instance=ExtResource("1_ug4nt")]
+id = 2
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00011444092, 0.028945312, 0.00080633163)

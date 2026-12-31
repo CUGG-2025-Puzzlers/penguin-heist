@@ -10,6 +10,7 @@ size = Vector3(0.20422363, 0.18386841, 0.20025635)
 size = Vector3(0.52685547, 0.35754395, 0.5090332)
 
 [node name="Gem" unique_id=13589581 instance=ExtResource("1_73tiv")]
+id = 6
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0020141602, 0.09216224, 0.0019226074)

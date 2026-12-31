@@ -20,6 +20,8 @@ enum ID {
 	CROWN,
 }
 
+@export var id: ID
+
 var _value: int = -1
 
 ## Sets this loot's value. Can only be set once
