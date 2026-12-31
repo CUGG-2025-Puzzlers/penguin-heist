@@ -30,6 +30,7 @@ func _on_authority_changed(has_authority: bool) -> void:
 	# Pick up if we were waiting for authority first
 	if _awaiting_authority and has_authority:
 		_pick_up()
+		_awaiting_authority = false
 
 ## Updates physics to only be handled by the authoritative client
 func _update_physics_authority() -> void:
@@ -53,7 +54,7 @@ func _on_pickup_attempted(_character: PlayerController) -> void:
 		return
 	
 	# Requests authority over this item before picking it up
-	if _replicator and not _replicator.has_authority():
+	if not _replicator.has_authority():
 		_replicator.want_authority(true)
 		_awaiting_authority = true
 		return
