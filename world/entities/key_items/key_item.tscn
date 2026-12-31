@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b8dtxloth5qns"]
+
+[ext_resource type="Script" uid="uid://dheexs21mv2x" path="res://world/entities/key_items/key_item.gd" id="1_1of8k"]
+[ext_resource type="PackedScene" uid="uid://2xdh18jaykfw" path="res://common/holdable_item/holdable_item.tscn" id="1_vvhau"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1of8k"]
+size = Vector3(0.75, 0.5, 0.75)
+
+[node name="KeyItem" type="RigidBody3D" unique_id=1050586013]
+physics_interpolation_mode = 2
+can_sleep = false
+freeze_mode = 1
+script = ExtResource("1_1of8k")
+
+[node name="Replicator" type="FusionSharedReplicator" parent="." unique_id=131429823]
+owner_mode = 2
+root_replication_mode = 1
+root_interpolation_mode = 2
+root_forecast_gravity = false
+unique_name_in_owner = true
+process_priority = -2147483647
+process_physics_priority = -2147483647
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=566696157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_1of8k")
+
+[node name="HoldableItem" parent="." unique_id=453615460 instance=ExtResource("1_vvhau")]
+unique_name_in_owner = true
