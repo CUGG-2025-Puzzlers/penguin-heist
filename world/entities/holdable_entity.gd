@@ -32,6 +32,8 @@ func _on_authority_changed(has_authority: bool) -> void:
 		_pick_up()
 		_awaiting_authority = false
 
+	Fusion.load_scene
+
 ## Updates physics to only be handled by the authoritative client
 func _update_physics_authority() -> void:
 	# No collisions if we have no authority over the object
