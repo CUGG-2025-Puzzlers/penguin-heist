@@ -1,7 +1,7 @@
 class_name HoldableItem
 extends Node3D
 
-signal pickup_attempted()
+signal pickup_attempted(character: PlayerController)
 
 @onready var _interaction_area: InteractionArea3D = %InteractionArea
 
@@ -13,9 +13,9 @@ func _ready() -> void:
 #region Interaction
 
 ## Signal handler for when this item has been interacted with
-func _on_interacted_with() -> void:
+func _on_interacted_with(character: PlayerController) -> void:
 	# Signal that this item has been attempted to be picked up
-	pickup_attempted.emit()
+	pickup_attempted.emit(character)
 
 ## Sets the held state of this item to true
 func pick_up() -> void:

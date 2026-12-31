@@ -38,4 +38,4 @@ func interact() -> void:
 	if not area:
 		return
 	
-	area.interact_with()
+	area.interact_with(owner)

@@ -47,7 +47,7 @@ func _update_physics_authority() -> void:
 #region Interaction
 
 ## Signal handler for when this loot has been interacted with
-func _on_pickup_attempted() -> void:
+func _on_pickup_attempted(_character: PlayerController) -> void:
 	# No interaction if this item is already being held
 	if _holdable_item.is_held:
 		return

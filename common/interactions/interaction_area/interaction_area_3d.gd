@@ -3,13 +3,15 @@ extends Area3D
 
 @export var prompt: String
 
-signal interacted_with()
+# TODO: Change the type to generic character controller once NPCs and players
+#		inherit from the same class to allow NPCs to interact with things too
+signal interacted_with(character: PlayerController)
 
 const INTERACTION_LAYER = 1 << 1
 
 ## Emits a signal that this area has been interacted with
-func interact_with() -> void:
-	interacted_with.emit()
+func interact_with(character: PlayerController) -> void:
+	interacted_with.emit(character)
 
 ## Enables interaction with this area
 func enable() -> void:
