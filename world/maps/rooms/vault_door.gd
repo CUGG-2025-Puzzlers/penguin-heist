@@ -1,44 +1,37 @@
 class_name VaultDoor
-extends InteractableObject
+extends Node3D
 
-signal unlock_requested(key: VaultKey)
+@export var id: int
 
-const OPEN_ANGLE: float = -PI / 2.0
+@onready var _interaction_area: InteractionArea3D = %InteractionArea
+@onready var _animation_player: AnimationPlayer = %AnimationPlayer
+@onready var _vault_label: Label3D = %VaultLabel
 
-var _is_open: bool = false
-var _swing: Tween
+const ANIM_SPIN_HANDLE: String = "spin_handle"
+const ANIM_SWING_OPEN: String = "swing_open"
 
 func _ready() -> void:
-	prompt.text = "E to open with vault key"
+	_interaction_area.interacted_with.connect(_on_interacted_with)
+	_vault_label.text = "Vault %d" % id
 
-func show_prompt() -> void:
-	if not _is_open:
-		super.show_prompt()
-
-func interact(_hand: Marker3D, player) -> void:
-	if not _is_open and player.held_item is VaultKey:
-		unlock_requested.emit(player.held_item)
-
-func open(animate: bool = true) -> void:
-	_set_open(true, animate)
-
-func close(animate: bool = true) -> void:
-	_set_open(false, animate)
-
-func _set_open(value: bool, animate: bool) -> void:
-	if _is_open == value:
+func _on_interacted_with(character: PlayerController) -> void:
+	# Check if the interacting character is hold a vault key
+	var vault_key: VaultKey = character.get_held_item() as VaultKey
+	if vault_key == null:
 		return
-
-	_is_open = value
-	if _is_open:
-		hide_prompt()
-
-	if _swing and _swing.is_running():
-		_swing.kill()
-
-	var target_angle: float = OPEN_ANGLE if _is_open else 0.0
-	if animate:
-		_swing = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-		_swing.tween_property(self, "rotation:y", target_angle, 0.65)
-	else:
-		rotation.y = target_angle
+	
+	# Check if this key opens this door
+	if vault_key.door_id != id:
+		return
+	
+	# TODO: Consume Key
+	#		Character needs to know they're no longer holding the key
+	#		Key needs to be despawned
+	
+	# Disable further interaction (unless we want to be able to close)
+	_interaction_area.disable()
+	
+	# Play opening animation
+	_animation_player.play(ANIM_SPIN_HANDLE)
+	await _animation_player.animation_finished
+	_animation_player.play(ANIM_SWING_OPEN)

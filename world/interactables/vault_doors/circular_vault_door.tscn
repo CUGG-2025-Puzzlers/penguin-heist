@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://c43fc5w2mf375"]
+
+[ext_resource type="PackedScene" uid="uid://djgts0jay875y" path="res://common/interactions/interaction_area/interaction_area_3d.tscn" id="1_hxx3a"]
+[ext_resource type="Script" uid="uid://fern8m2nx0ix" path="res://world/maps/rooms/vault_door.gd" id="1_u6tk2"]
+[ext_resource type="Material" uid="uid://bwa4uptfotx" path="res://world/interactables/vault_doors/vault_handle_mat.tres" id="2_u6tk2"]
+
+[sub_resource type="Animation" id="Animation_hxx3a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hinge/Model/Handle:rotation:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3.496911e-07]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hinge:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_u6tk2"]
+resource_name = "spin_handle"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hinge/Model/Handle:rotation:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [3.496911e-07, 9.424778]
+}
+
+[sub_resource type="Animation" id="Animation_k1k4l"]
+resource_name = "swing_open"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hinge:rotation:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -1.3089969]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k1k4l"]
+_data = {
+&"RESET": SubResource("Animation_hxx3a"),
+&"spin_handle": SubResource("Animation_u6tk2"),
+&"swing_open": SubResource("Animation_k1k4l")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o5ssn"]
+size = Vector3(0.75, 0.69711304, 0.34570313)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_du2t3"]
+albedo_color = Color(0.61960787, 0.6392157, 0.6784314, 1)
+metallic = 0.5
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cmobr"]
+material = SubResource("StandardMaterial3D_du2t3")
+top_radius = 1.5
+bottom_radius = 1.5
+height = 0.35
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k1k4l"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o5ssn"]
+material = SubResource("StandardMaterial3D_k1k4l")
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.001
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4mfe6"]
+material = ExtResource("2_u6tk2")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.075
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_du2t3"]
+material = ExtResource("2_u6tk2")
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.25
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cmobr"]
+height = 0.35
+radius = 1.5
+
+[node name="CircularVaultDoor" type="Node3D" unique_id=691457091]
+script = ExtResource("1_u6tk2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=204585199]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_k1k4l")
+
+[node name="Hinge" type="Node3D" parent="." unique_id=2006728796]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 1.25, 1.5, 0)
+
+[node name="InteractionArea" parent="Hinge" unique_id=1607201691 instance=ExtResource("1_hxx3a")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.002139, -0.00045728683, -0.19977845)
+prompt = "To open with key"
+
+[node name="CollisionShape3D" parent="Hinge/InteractionArea" index="0" unique_id=336142156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018195271, -0.097656235)
+shape = SubResource("BoxShape3D_o5ssn")
+
+[node name="VaultLabel" type="Label3D" parent="Hinge" unique_id=1738614913]
+unique_name_in_owner = true
+transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, -1.2436064, 0.636322, -0.17698598)
+modulate = Color(0.5689727, 0.56897277, 0.5689727, 1)
+text = "Vault [#]"
+outline_size = 4
+
+[node name="Model" type="AnimatableBody3D" parent="Hinge" unique_id=519208708]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -1.25, 0, 0)
+
+[node name="Door" type="MeshInstance3D" parent="Hinge/Model" unique_id=1521176916]
+mesh = SubResource("CylinderMesh_cmobr")
+
+[node name="Handle" type="Node3D" parent="Hinge/Model" unique_id=1812714414]
+transform = Transform3D(1, 0, 3.496911e-07, 0, 1, 0, -3.496911e-07, 0, 1, -0.7513857, -0.1771467, 0)
+
+[node name="Keyhole" type="MeshInstance3D" parent="Hinge/Model/Handle" unique_id=1495891085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.061977714, 0)
+mesh = SubResource("CylinderMesh_o5ssn")
+
+[node name="Center" type="MeshInstance3D" parent="Hinge/Model/Handle" unique_id=1185737994]
+transform = Transform3D(0.98061466, 0, 0.19594614, 0, 1, 0, -0.19594614, 0, 0.98061466, 0, -0.022058427, 9.64202e-10)
+mesh = SubResource("CylinderMesh_4mfe6")
+
+[node name="Spoke1" type="MeshInstance3D" parent="Hinge/Model/Handle" unique_id=204331354]
+transform = Transform3D(1, 0, 0, 0, 0.15318248, -0.9881979, 0, 0.9881979, 0.15318248, 0, -0.045285612, -0.20865497)
+mesh = SubResource("CylinderMesh_du2t3")
+
+[node name="Spoke2" type="MeshInstance3D" parent="Hinge/Model/Handle" unique_id=888227151]
+transform = Transform3D(0.30901694, 0.939861, 0.14549817, 0, 0.15298581, -0.9882284, -0.9510565, 0.3053793, 0.047275215, -0.2120126, -0.046951633, -0.06888707)
+mesh = SubResource("CylinderMesh_du2t3")
+
+[node name="Spoke5" type="MeshInstance3D" parent="Hinge/Model/Handle" unique_id=1446364861]
+transform = Transform3D(0.3090171, -0.93986094, -0.14549816, 0, 0.15298581, -0.9882284, 0.9510564, 0.30537945, 0.04727524, 0.212, -0.047, -0.069)
+mesh = SubResource("CylinderMesh_du2t3")
+
+[node name="Spoke3" type="MeshInstance3D" parent="Hinge/Model/Handle" unique_id=708777561]
+transform = Transform3D(-0.809017, 0.5808659, 0.0899228, 0, 0.15298581, -0.9882284, -0.5877851, -0.79949355, -0.12376814, -0.131255, -0.045487985, 0.18065709)
+mesh = SubResource("CylinderMesh_du2t3")
+
+[node name="Spoke4" type="MeshInstance3D" parent="Hinge/Model/Handle" unique_id=175647341]
+transform = Transform3D(-0.8090169, -0.5808661, -0.08992283, 0, 0.15298581, -0.9882284, 0.5877853, -0.7994934, -0.12376813, 0.131, -0.045, 0.181)
+mesh = SubResource("CylinderMesh_du2t3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/Model" unique_id=1675270550]
+shape = SubResource("CylinderShape3D_cmobr")
+
+[editable path="Hinge/InteractionArea"]

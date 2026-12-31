@@ -409,6 +409,9 @@ func pick_up(item: RigidBody3D) -> void:
 
 #endregion
 
+func get_held_item() -> HoldableEntity:
+	return _held_item
+
 func request_stun(impulse: Vector3, duration: float, attacker_id: int) -> void:
 	if _replicator.has_authority():
 		stun.call_deferred(impulse, duration, attacker_id)
