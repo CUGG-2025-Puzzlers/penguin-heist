@@ -18,8 +18,6 @@ const HUDs: Dictionary[HUD.ID, String] = {
 }
 
 const Entities: Dictionary[Entity.ID, String] = {
-	Entity.ID.MONEY_PILE:  "uid://c2vrskj1bu6t7",
-	Entity.ID.MONEY_STACK: "uid://nl3qrs3f2xix",
 	Entity.ID.SNOWBALL:    "uid://rpctaayobx1q",
 	Entity.ID.CONE: "uid://uapxe6fbyhq2",
 	Entity.ID.COWBOY_HAT: "uid://cnokt06vc2lxw",
@@ -33,8 +31,6 @@ const Entities: Dictionary[Entity.ID, String] = {
 }
 
 const LootItems: Dictionary[Loot.ID, String] = {
-	Loot.ID.KEY_CARD:  "",
-	Loot.ID.VAULT_KEY: "",
 	Loot.ID.CURRENCY_PILE:   "",
 	Loot.ID.CURRENCY_SINGLE: "uid://crg3m71vt8jlk",
 	Loot.ID.RAM_STICK:     "uid://y168jt1dqgp4",
