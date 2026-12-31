@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dcw5cfjt2waq4"]
 
-[ext_resource type="Script" uid="uid://ciakxvlw1dcwt" path="res://world/items/vaultkey/vaultkey.gd" id="1_gv4vk"]
-[ext_resource type="ArrayMesh" uid="uid://cx7m37lswlone" path="res://world/items/vaultkey/CommonKey.obj" id="2_xf3bi"]
+[ext_resource type="Script" uid="uid://ciakxvlw1dcwt" path="res://world/entities/key_items/vault_key/vault_key.gd" id="1_gv4vk"]
+[ext_resource type="ArrayMesh" uid="uid://cx7m37lswlone" path="res://world/entities/key_items/vault_key/CommonKey.obj" id="2_xf3bi"]
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_v2clv"]
 property_count = 3
