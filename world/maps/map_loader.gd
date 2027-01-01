@@ -33,7 +33,7 @@ func _on_map_change_requested(id: Map.ID) -> void:
 	if not Fusion.is_master_client():
 		return
 	
-	_unload_current_map()
+	await _unload_current_map()
 	if id == Map.ID.NONE:
 		return
 	
