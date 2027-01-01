@@ -22,33 +22,6 @@
 [ext_resource type="PackedScene" path="res://world/props/keycard_scanner/keycard_scanner.tscn" id="19_scanner"]
 [ext_resource type="PackedScene" uid="uid://w42pqcv6swqp" path="res://world/maps/bank/exterior/winter_exterior.tscn" id="winter_exterior"]
 
-[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_i5hdh"]
-property_count = 4
-properties/0/path = NodePath(".:seconds_left")
-properties/0/max_array_capacity = 0
-properties/0/interface_tag = ""
-properties/0/interpolate = 0
-properties/0/element_type = 0
-properties/0/element_class_name = ""
-properties/1/path = NodePath(".:cur_cash")
-properties/1/max_array_capacity = 0
-properties/1/interface_tag = ""
-properties/1/interpolate = 0
-properties/1/element_type = 0
-properties/1/element_class_name = ""
-properties/2/path = NodePath(".:vault_open_doors")
-properties/2/max_array_capacity = 0
-properties/2/interface_tag = ""
-properties/2/interpolate = 0
-properties/2/element_type = 0
-properties/2/element_class_name = ""
-properties/3/path = NodePath(".:vault_spent_keys")
-properties/3/max_array_capacity = 0
-properties/3/interface_tag = ""
-properties/3/interpolate = 0
-properties/3/element_type = 0
-properties/3/element_class_name = ""
-
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hou4m"]
 
 [sub_resource type="Sky" id="Sky_nqb62"]
@@ -103,14 +76,6 @@ _valuable_spawn_markers = [NodePath("ValuableSpawns/BreakRoom1"), NodePath("Valu
 _guarded_valuable_spawn_markers = [NodePath("ValuableSpawns/Office1"), NodePath("ValuableSpawns/Office2"), NodePath("ValuableSpawns/Safe1"), NodePath("ValuableSpawns/Safe2"), NodePath("ValuableSpawns/Security1"), NodePath("ValuableSpawns/Security2"), NodePath("ValuableSpawns/ServerRoom1"), NodePath("ValuableSpawns/ServerRoom2")]
 _npc_spawn_markers = [NodePath("NPCSpawnMarker/NPCSpawn1")]
 _route_1 = [NodePath("PatrolRoutes/Route1/Security"), NodePath("PatrolRoutes/Route1/Office"), NodePath("PatrolRoutes/Route1/Safe"), NodePath("PatrolRoutes/Route1/Entrance")]
-
-[node name="MapReplicator" type="FusionSharedReplicator" parent="." unique_id=1859141942]
-owner_mode = 3
-replication_config = SubResource("FusionReplicationConfig_i5hdh")
-root_replication_mode = 1
-unique_name_in_owner = true
-process_priority = -2147483647
-process_physics_priority = -2147483647
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=481248984]
 environment = SubResource("Environment_a7qfo")
