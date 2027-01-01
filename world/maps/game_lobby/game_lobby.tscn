@@ -47,12 +47,6 @@ data = PackedVector3Array(2.5, 0, -5, -2.5, 0, -5, 2.5, 5, -5, -2.5, 0, -5, -2.5
 script = ExtResource("1_6ja5x")
 _player_spawn_markers = [NodePath("PlayerSpawnMarkers/Spawn1"), NodePath("PlayerSpawnMarkers/Spawn2"), NodePath("PlayerSpawnMarkers/Spawn3"), NodePath("PlayerSpawnMarkers/Spawn4")]
 
-[node name="FusionSharedReplicator" type="FusionSharedReplicator" parent="." unique_id=2102889422]
-owner_mode = 3
-root_replication_mode = 1
-process_priority = -2147483647
-process_physics_priority = -2147483647
-
 [node name="PlayerSpawnMarkers" type="Node3D" parent="." unique_id=328635395]
 
 [node name="Spawn1" type="Marker3D" parent="PlayerSpawnMarkers" unique_id=1000407072]

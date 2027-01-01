@@ -30,12 +30,6 @@ script = ExtResource("1_6h4uy")
 _item_spawn_markers = [NodePath("LootSpawnMarkers/LootSpawn1"), NodePath("LootSpawnMarkers/LootSpawn2"), NodePath("LootSpawnMarkers/LootSpawn3"), NodePath("LootSpawnMarkers/LootSpawn4"), NodePath("LootSpawnMarkers/LootSpawn5"), NodePath("LootSpawnMarkers/LootSpawn6"), NodePath("LootSpawnMarkers/LootSpawn7"), NodePath("WeaponSpawnMarkers/WeaponMarker1"), NodePath("WeaponSpawnMarkers/WeaponMarker2"), NodePath("WeaponSpawnMarkers/WeaponMarker3")]
 _player_spawn_markers = [NodePath("PlayerSpawnMarkers/Spawn1"), NodePath("PlayerSpawnMarkers/Spawn2"), NodePath("PlayerSpawnMarkers/Spawn3"), NodePath("PlayerSpawnMarkers/Spawn4")]
 
-[node name="FusionSharedReplicator" type="FusionSharedReplicator" parent="." unique_id=1935663798]
-owner_mode = 3
-root_replication_mode = 1
-process_priority = -2147483647
-process_physics_priority = -2147483647
-
 [node name="LootSpawnMarkers" type="Node3D" parent="." unique_id=1420967572]
 
 [node name="LootSpawn1" type="Marker3D" parent="LootSpawnMarkers" unique_id=1913386899]

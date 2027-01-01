@@ -17,7 +17,6 @@ extends Map
 @export_group("")
 
 @onready var _round_timer : Timer = %RoundTimer
-@onready var _replicator : FusionSharedReplicator = %MapReplicator
 @onready var _vault_key_spawns: Array[Marker3D] = [
 	$NavigationRegion3D/Office/VaultKeySpawn,
 	$NavigationRegion3D/Entrance/VaultKeySpawn,
@@ -56,6 +55,7 @@ var _threat : float = 0.0
 var _lockdown : Lockdown.State = Lockdown.State.CALM
 var _lockdown_countdown : float = 0.0
 
+# TODO: Needs to be replicated somehow
 var cur_cash : int = -1:
 	set(value):
 		if value == cur_cash:
@@ -63,6 +63,7 @@ var cur_cash : int = -1:
 		cur_cash = value
 		GlobalEvents.request_update_quota(cur_cash, quota)
 
+# TODO: Needs to be replicated somehow
 var seconds_left : int:
 	set(value):
 		if value == seconds_left:
@@ -167,14 +168,13 @@ func _spawn_vault_loot() -> void:
 func _process(delta: float) -> void:
 	if _round_ended:
 		return
+	
 	if Fusion.is_master_client():
 		seconds_left = ceili(_round_timer.time_left)
-
-	if _replicator.has_authority():
 		_update_lockdown(delta)
 
 func _on_round_end(player_id: int = -1) -> void:
-	if _round_ended or not _replicator.has_authority():
+	if _round_ended or not Fusion.is_master_client():
 		return
 	
 	var escaped_players = _van.get_escaped_players(player_id)
@@ -196,22 +196,22 @@ func _receive_round_results(results: Dictionary) -> void:
 	GlobalEvents.request_end_round(results)
 
 func _on_add_cash_requested(amount: int) -> void:
-	if _replicator.has_authority():
+	if Fusion.is_master_client():
 		_add_cash(amount)
 	else:
-		Fusion.rpc_to_player(
-			_replicator.get_owner_id(), 
+		Fusion.rpc_to(
+			Fusion.TARGET_MASTER, 
 			_add_cash, amount # amount is arg for _add_cash func
 		)
 
 func _on_escape_requested(player: PlayerController) -> void:
 	var player_id = player._replicator.get_owner_id()
 	
-	if _replicator.has_authority():
+	if Fusion.is_master_client():
 		_escape(player_id)
 	else:
-		Fusion.rpc_to_player(
-			_replicator.get_owner_id(),
+		Fusion.rpc_to(
+			Fusion.TARGET_MASTER,
 			_escape,
 			player_id
 		)
@@ -220,14 +220,14 @@ func _on_escape_requested(player: PlayerController) -> void:
 
 ## send to host
 func _on_security_toggle_requested() -> void:
-	if _replicator.has_authority():
+	if Fusion.is_master_client():
 		_toggle_security()
 	else:
-		Fusion.rpc_to_player(_replicator.get_owner_id(), _request_security_toggle)
+		Fusion.rpc_to(Fusion.TARGET_MASTER, _request_security_toggle)
 
 @rpc("any_peer", "call_remote", "reliable")
 func _request_security_toggle() -> void:
-	if not _replicator.has_authority():
+	if not Fusion.is_master_client():
 		return
 
 	_toggle_security()
@@ -259,14 +259,14 @@ func _receive_security_on() -> void:
 
 ## send to host
 func _on_gate_open_requested() -> void:
-	if _replicator.has_authority():
+	if Fusion.is_master_client():
 		_request_gate_open()
 	else:
-		Fusion.rpc_to_player(_replicator.get_owner_id(), _request_gate_open)
+		Fusion.rpc_to(Fusion.TARGET_MASTER, _request_gate_open)
 
 @rpc("any_peer", "call_remote", "reliable")
 func _request_gate_open() -> void:
-	if not _replicator.has_authority():
+	if not Fusion.is_master_client():
 		return
 
 	Fusion.rpc(_receive_gate_open, gate_open_time)
@@ -282,14 +282,14 @@ func _receive_gate_open(duration: float) -> void:
 
 ## send to host, it owns the threat
 func _on_alarm_triggered(pos: Vector3) -> void:
-	if _replicator.has_authority():
+	if Fusion.is_master_client():
 		_report_alarm(pos)
 	else:
-		Fusion.rpc_to_player(_replicator.get_owner_id(), _report_alarm, pos)
+		Fusion.rpc_to(Fusion.TARGET_MASTER, _report_alarm, pos)
 
 @rpc("any_peer", "call_remote", "reliable")
 func _report_alarm(pos: Vector3) -> void:
-	if not _replicator.has_authority():
+	if not Fusion.is_master_client():
 		return
 
 	_add_alarm_threat()
@@ -390,7 +390,7 @@ func _on_player_imprisoned(player_id: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func _add_cash(amount: int) -> void:
-	if not _replicator.has_authority():
+	if not Fusion.is_master_client():
 		return
 
 	cur_cash += amount
@@ -403,7 +403,7 @@ func _add_cash(amount: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func _escape(player_id: int) -> void:
-	if not _replicator.has_authority():
+	if not Fusion.is_master_client():
 		return
 	
 	if cur_cash < quota:
