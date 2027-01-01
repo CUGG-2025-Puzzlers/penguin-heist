@@ -1,7 +1,6 @@
 class_name HeistMap
 extends Map
 
-@onready var _replicator: FusionSharedReplicator = %MapReplicator
 @onready var _heist: Heist = %Heist
 # TODO: add heist map id
 
