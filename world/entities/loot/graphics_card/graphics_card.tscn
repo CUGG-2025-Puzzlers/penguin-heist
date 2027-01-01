@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://chpaywl2ta7we" path="res://world/entities/loot/graphics_card/graphics_card.glb" id="2_woxxi"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t7xx7"]
-size = Vector3(0.521, 0, 0.202)
+size = Vector3(0.5172119, 0.0770874, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ylbia"]
 size = Vector3(0.82421875, 0.27270508, 0.5576172)
@@ -13,7 +13,7 @@ size = Vector3(0.82421875, 0.27270508, 0.5576172)
 id = 3
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00012207031, 0.03885156, 0.00032043457)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0006713867, -0.000579834, 0)
 shape = SubResource("BoxShape3D_t7xx7")
 
 [node name="InteractionArea" parent="HoldableItem" parent_id_path=PackedInt32Array(1106005574) index="0" unique_id=1607201691]
