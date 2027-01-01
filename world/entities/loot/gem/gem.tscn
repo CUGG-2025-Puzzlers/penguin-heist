@@ -7,24 +7,24 @@
 size = Vector3(0.20422363, 0.18386841, 0.20025635)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_73tiv"]
-size = Vector3(0.52685547, 0.35754395, 0.5090332)
+size = Vector3(0.6, 0.5, 0.6)
 
 [node name="Gem" unique_id=13589581 instance=ExtResource("1_73tiv")]
 id = 6
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0020141602, 0.09216224, 0.0019226074)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.010606527, 0)
 shape = SubResource("BoxShape3D_ju1kv")
 
 [node name="InteractionArea" parent="HoldableItem" parent_id_path=PackedInt32Array(1106005574) index="0" unique_id=1607201691]
 prompt = "To pick up gem"
 
 [node name="CollisionShape3D" parent="HoldableItem/InteractionArea" index="0" unique_id=336142156]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17864707, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_73tiv")
 
 [node name="Model" parent="." index="3" unique_id=866492563 instance=ExtResource("2_30dbd")]
-transform = Transform3D(1.151276e-06, 0, 0, 0, 1.151276e-06, 0, 0, 0, 1.151276e-06, 0.105357885, -0.19754608, 0.5311794)
+transform = Transform3D(1.151276e-06, 0, 0, 0, 1.151276e-06, 0, 0, 0, 1.151276e-06, 0.105, -0.3, 0.531)
 
 [editable path="HoldableItem"]
 [editable path="HoldableItem/InteractionArea"]

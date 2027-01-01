@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://chpaywl2ta7we" path="res://world/entities/loot/graphics_card/graphics_card.glb" id="2_woxxi"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t7xx7"]
-size = Vector3(0.52124023, 0.078125, 0.20223999)
+size = Vector3(0.521, 0, 0.202)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ylbia"]
-size = Vector3(0.82421875, 0.23242188, 0.5576172)
+size = Vector3(0.82421875, 0.27270508, 0.5576172)
 
 [node name="GraphicsCard" unique_id=13589581 instance=ExtResource("1_ylbia")]
 id = 3
@@ -20,11 +20,11 @@ shape = SubResource("BoxShape3D_t7xx7")
 prompt = "To pick up GPU"
 
 [node name="CollisionShape3D" parent="HoldableItem/InteractionArea" index="0" unique_id=336142156]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.116, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_ylbia")
 
 [node name="Model" parent="." index="3" unique_id=73103330 instance=ExtResource("2_woxxi")]
-transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, -0.1, 0, 0.1, -4.371139e-09, 0, 0.039475128, 0)
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, -0.1, 0, 0.1, -4.371139e-09, 0, 0, 0)
 
 [editable path="HoldableItem"]
 [editable path="HoldableItem/InteractionArea"]

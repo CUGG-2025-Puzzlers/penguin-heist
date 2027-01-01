@@ -7,24 +7,24 @@
 size = Vector3(0.40454102, 0.061401367, 0.17359924)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v5htj"]
-size = Vector3(0.75, 0.15222168, 0.4543457)
+size = Vector3(0.75, 0.19381714, 0.4543457)
 
 [node name="Currency" unique_id=13589581 instance=ExtResource("1_gvrsg")]
 id = 1
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00053783506, 0.030700684, 0.0007095337)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_m1fcn")
 
 [node name="InteractionArea" parent="HoldableItem" parent_id_path=PackedInt32Array(1106005574) index="0" unique_id=1607201691]
 prompt = "To pick up cash"
 
 [node name="CollisionShape3D" parent="HoldableItem/InteractionArea" index="0" unique_id=336142156]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07696533, -0.0020751953)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.002)
 shape = SubResource("BoxShape3D_v5htj")
 
 [node name="Model" parent="." index="3" unique_id=72044546 instance=ExtResource("2_u6wj5")]
-transform = Transform3D(-2.8849516e-09, 0, 0.066, 0, 0.066, 0, -0.066, 0, -2.8849516e-09, 2.868, 0.08, 5.229)
+transform = Transform3D(-2.8849516e-09, 0, 0.066, 0, 0.066, 0, -0.066, 0, -2.8849516e-09, 2.868, 0.05, 5.229)
 
 [editable path="HoldableItem"]
 [editable path="HoldableItem/InteractionArea"]

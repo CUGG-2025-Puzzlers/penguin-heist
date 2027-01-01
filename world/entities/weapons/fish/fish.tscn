@@ -7,17 +7,25 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_0xjwv"]
 size = Vector3(0.1550293, 0.1977539, 0.81799316)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_bt4fh"]
+size = Vector3(0.5411377, 0.5, 1.0410156)
+
 [node name="Fish" unique_id=1984548713 instance=ExtResource("1_45kbq")]
 script = ExtResource("2_0xjwv")
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=1003573858]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0020751953, 0.09887695, 0.0012817383)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0020751953, -0.0038184226, 0.0012817383)
 shape = SubResource("BoxShape3D_0xjwv")
 
 [node name="InteractionArea" parent="HoldableItem" parent_id_path=PackedInt32Array(453615460) index="0" unique_id=1607201691]
 prompt = "Pick up fish"
 
+[node name="CollisionShape3D" parent="HoldableItem/InteractionArea" index="0" unique_id=336142156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_bt4fh")
+
 [node name="Model" parent="." index="3" unique_id=932586175 instance=ExtResource("2_3pbwm")]
-transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -0.013180733, 0.09753761, 0)
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -0.013180733, -0.0007342249, 0)
 
 [editable path="HoldableItem"]
+[editable path="HoldableItem/InteractionArea"]

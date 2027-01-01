@@ -4,27 +4,27 @@
 [ext_resource type="PackedScene" uid="uid://ct2l6aalwhdxw" path="res://world/entities/loot/necklace/pearl_necklace.glb" id="2_fvwfg"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t67xu"]
-size = Vector3(0.6977539, 0.10998535, 0.4696045)
+size = Vector3(0.6977539, 0.10353851, 0.4696045)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pitnu"]
-size = Vector3(0.6977539, 0.21240234, 0.75)
+size = Vector3(0.6977539, 0.3215332, 0.75)
 
 [node name="Necklace" unique_id=13589581 instance=ExtResource("1_pitnu")]
 id = 4
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=882523228]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00024414063, 0.054992676, 0.0021362305)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009288788, 0)
 shape = SubResource("BoxShape3D_t67xu")
 
 [node name="InteractionArea" parent="HoldableItem" parent_id_path=PackedInt32Array(1106005574) index="0" unique_id=1607201691]
 prompt = "To pick up necklace"
 
 [node name="CollisionShape3D" parent="HoldableItem/InteractionArea" index="0" unique_id=336142156]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00024414063, 0.10620117, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_pitnu")
 
 [node name="Model" parent="." index="3" unique_id=1481055044 instance=ExtResource("2_fvwfg")]
-transform = Transform3D(0.002, 0, 0, 0, -8.742278e-11, -0.002, 0, 0.002, -8.742278e-11, 0, 0.03287352, -0.24188805)
+transform = Transform3D(0.002, 0, 0, 0, -8.742278e-11, -0.002, 0, 0.002, -8.742278e-11, 0, -0.013548218, -0.24188805)
 
 [editable path="HoldableItem"]
 [editable path="HoldableItem/InteractionArea"]
