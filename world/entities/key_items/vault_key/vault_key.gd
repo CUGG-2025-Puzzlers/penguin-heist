@@ -3,5 +3,10 @@ extends KeyItem
 
 @export var door_id: int
 
+func _ready() -> void:
+	super._ready()
+	
+	_holdable_item.change_prompt("Pickup vault key #%d" % door_id)
+
 func consume() -> void:
-	pass
+	queue_free()

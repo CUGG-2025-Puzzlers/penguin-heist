@@ -1,57 +1,32 @@
-[gd_scene format=3 uid="uid://dcw5cfjt2waq4"]
+[gd_scene format=3 uid="uid://omwys20kwfkc"]
 
 [ext_resource type="Script" uid="uid://ciakxvlw1dcwt" path="res://world/entities/key_items/vault_key/vault_key.gd" id="1_gv4vk"]
+[ext_resource type="PackedScene" uid="uid://b8dtxloth5qns" path="res://world/entities/key_items/key_item.tscn" id="1_ns23a"]
 [ext_resource type="ArrayMesh" uid="uid://cx7m37lswlone" path="res://world/entities/key_items/vault_key/CommonKey.obj" id="2_xf3bi"]
 
-[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_v2clv"]
-property_count = 3
-properties/0/path = NodePath(".:hand")
-properties/0/max_array_capacity = 0
-properties/0/interface_tag = ""
-properties/0/interpolate = 0
-properties/0/element_type = 0
-properties/0/element_class_name = ""
-properties/1/path = NodePath(".:is_held")
-properties/1/max_array_capacity = 0
-properties/1/interface_tag = ""
-properties/1/interpolate = 0
-properties/1/element_type = 0
-properties/1/element_class_name = ""
-properties/2/path = NodePath(".:vault_key_id")
-properties/2/max_array_capacity = 0
-properties/2/interface_tag = ""
-properties/2/interpolate = 0
-properties/2/element_type = 0
-properties/2/element_class_name = ""
+[sub_resource type="BoxShape3D" id="BoxShape3D_grfk2"]
+size = Vector3(0.13085938, 0.038085938, 0.2590332)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_sontw"]
-size = Vector3(0.1, 0.017285157, 0.23574218)
+[sub_resource type="BoxShape3D" id="BoxShape3D_v7ugu"]
+size = Vector3(0.41186523, 0.23101807, 0.5765991)
 
-[node name="VaultKey" type="RigidBody3D" unique_id=639482560]
-continuous_cd = true
+[node name="VaultKey" unique_id=1050586013 instance=ExtResource("1_ns23a")]
 script = ExtResource("1_gv4vk")
+door_id = 0
 
-[node name="Replicator" type="FusionSharedReplicator" parent="." unique_id=586228258]
-replication_config = SubResource("FusionReplicationConfig_v2clv")
-root_replication_mode = 1
-root_interpolation_mode = 0
-root_forecast_gravity = false
-sync_sleeping = false
-unique_name_in_owner = true
-process_priority = -2147483647
-process_physics_priority = -2147483647
+[node name="CollisionShape3D" parent="." index="1" unique_id=566696157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_grfk2")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=976540684]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0016357452, 0.0027831756, -0.011181667)
-shape = SubResource("BoxShape3D_sontw")
+[node name="CollisionShape3D" parent="HoldableItem/InteractionArea" parent_id_path=PackedInt32Array(453615460, 1607201691) index="0" unique_id=336142156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_v7ugu")
 
-[node name="Label3D" type="Label3D" parent="." unique_id=748256911]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-visible = false
-billboard = 1
-text = "E to pick up vault key"
+[node name="Model" type="Node3D" parent="." index="3" unique_id=706588012]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=98414432]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0.1)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Model" index="0" unique_id=215475407]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.00074629486, 0.1)
 mesh = ExtResource("2_xf3bi")
+
+[editable path="HoldableItem"]
+[editable path="HoldableItem/InteractionArea"]
