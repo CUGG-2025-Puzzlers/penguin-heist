@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ndytlmwu8xmc"]
 
 [ext_resource type="Script" uid="uid://dvfppm0lfnaq1" path="res://common/main/main.gd" id="1_v2ws0"]
+[ext_resource type="Script" uid="uid://u2jje5f8t17x" path="res://world/maps/map_loader.gd" id="2_phcj0"]
 [ext_resource type="PackedScene" uid="uid://c6mor2d4870ba" path="res://world/player/character_controller.tscn" id="2_qfc1f"]
 [ext_resource type="PackedScene" uid="uid://dgjirdpi6fp3n" path="res://world/maps/game_lobby/game_lobby.tscn" id="3_5okgu"]
 [ext_resource type="PackedScene" uid="uid://v8ly8nftjqth" path="res://world/maps/bank/bank.tscn" id="4_5okgu"]
@@ -35,6 +36,7 @@ environment = SubResource("Environment_4eugw")
 
 [node name="MapRoot" type="Node3D" parent="World" unique_id=42696137]
 unique_name_in_owner = true
+script = ExtResource("2_phcj0")
 
 [node name="MapSpawner" type="FusionSpawner" parent="World/MapRoot" unique_id=408891577]
 spawn_map_mode = 0
