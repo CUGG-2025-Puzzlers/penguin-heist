@@ -182,6 +182,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		_on_interact_pressed()
 		activate()
+	
+	if event.is_action_pressed("drop_item"):
+		_on_drop_item_pressed()
 
 #endregion
 
@@ -308,11 +311,10 @@ func _check_input_mappings() -> void:
 #region Items / Interactions
 
 func _on_interact_pressed() -> void:
-	if _held_item:
-		_held_item.release()
-		return
-	
 	_interaction_ray.interact()
+
+func _on_drop_item_pressed() -> void:
+	drop_item()
 
 func _on_interaction_area_entered(area: InteractionArea3D) -> void:
 	if not _replicator.has_authority():
@@ -330,6 +332,9 @@ func _on_entity_pickup_requested(entity: HoldableEntity) -> void:
 	if not _replicator.has_authority():
 		return
 	
+	# Drop the current item before picking up another
+	drop_item()
+	
 	_held_item = entity
 	_remote_hand.remote_path = entity.get_path()
 
@@ -339,6 +344,12 @@ func _on_entity_release_requested(_entity: HoldableEntity) -> void:
 	
 	_held_item = null
 	_remote_hand.remote_path = NodePath()
+
+func drop_item():
+	if not _held_item:
+		return
+	
+	_held_item.release()
 
 func _hide_current_prompt() -> void:
 	if not current_interactable:
