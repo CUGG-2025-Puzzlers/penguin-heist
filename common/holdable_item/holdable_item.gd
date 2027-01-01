@@ -27,4 +27,8 @@ func release() -> void:
 	is_held = false
 	_interaction_area.enable()
 
+## Changes the default interaction prompt of this item
+func change_prompt(new_prompt: String) -> void:
+	_interaction_area.prompt = new_prompt
+
 #endregion
