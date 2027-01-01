@@ -3,14 +3,10 @@
 [ext_resource type="Script" uid="uid://dvfppm0lfnaq1" path="res://common/main/main.gd" id="1_v2ws0"]
 [ext_resource type="Script" uid="uid://u2jje5f8t17x" path="res://world/maps/map_loader.gd" id="2_phcj0"]
 [ext_resource type="PackedScene" uid="uid://c6mor2d4870ba" path="res://world/player/character_controller.tscn" id="2_qfc1f"]
-[ext_resource type="PackedScene" uid="uid://dgjirdpi6fp3n" path="res://world/maps/game_lobby/game_lobby.tscn" id="3_5okgu"]
-[ext_resource type="PackedScene" uid="uid://v8ly8nftjqth" path="res://world/maps/bank/bank.tscn" id="4_5okgu"]
-[ext_resource type="PackedScene" uid="uid://c3gtpvl27vr4t" path="res://world/maps/test_map/test_map.tscn" id="4_ga8iv"]
 [ext_resource type="PackedScene" uid="uid://y168jt1dqgp4" path="res://world/entities/loot/ram_stick/ram_stick.tscn" id="7_wb4r1"]
 [ext_resource type="PackedScene" uid="uid://csxughwgqedfl" path="res://world/entities/loot/graphics_card/graphics_card.tscn" id="8_4usbx"]
 [ext_resource type="PackedScene" uid="uid://t5846o1pnd8" path="res://world/entities/loot/necklace/necklace.tscn" id="9_lgv3s"]
 [ext_resource type="PackedScene" uid="uid://bvo1yrsb2yl2i" path="res://world/npcs/npc.tscn" id="10_06hnu"]
-[ext_resource type="PackedScene" uid="uid://dcw5cfjt2waq4" path="res://world/items/vaultkey/vaultkey.tscn" id="10_n5p7n"]
 [ext_resource type="PackedScene" uid="uid://b0wfour11idxk" path="res://world/entities/loot/gold_bar/gold_bar.tscn" id="10_phcj0"]
 [ext_resource type="PackedScene" uid="uid://dmrcso0glfq7j" path="res://world/entities/loot/gem/gem.tscn" id="11_63p11"]
 [ext_resource type="PackedScene" uid="uid://c6o6m6op7xldi" path="res://world/entities/loot/crown/crown.tscn" id="12_fmh7f"]
@@ -35,18 +31,9 @@ process_mode = 1
 environment = SubResource("Environment_4eugw")
 
 [node name="MapRoot" type="Node3D" parent="World" unique_id=42696137]
-unique_name_in_owner = true
 script = ExtResource("2_phcj0")
 
-[node name="MapSpawner" type="FusionSpawner" parent="World/MapRoot" unique_id=408891577]
-spawn_map_mode = 0
-spawnable_scenes = Array[PackedScene]([ExtResource("3_5okgu"), ExtResource("4_5okgu"), ExtResource("4_ga8iv")])
-unique_name_in_owner = true
-
 [node name="EntityRoot" type="Node3D" parent="World" unique_id=126537745]
-
-[node name="VaultKeySpawner" type="FusionSpawner" parent="World/EntityRoot" unique_id=146725714 groups=["vault_key_spawner"]]
-spawnable_scenes = Array[PackedScene]([ExtResource("10_n5p7n")])
 
 [node name="EntitySpawner" type="FusionSpawner" parent="World/EntityRoot" unique_id=1770662900]
 spawnable_scenes = Array[PackedScene]([ExtResource("26_g0l7l"), ExtResource("7_wb4r1"), ExtResource("8_4usbx"), ExtResource("9_lgv3s"), ExtResource("10_phcj0"), ExtResource("11_63p11"), ExtResource("12_fmh7f"), ExtResource("13_lgv3s")])

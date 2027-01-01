@@ -1,8 +1,6 @@
 extends Node
 
 # World Roots
-@onready var _map_root    : Node3D = %MapRoot
-@onready var _entity_root : Node3D = %EntityRoot
 @onready var _players_root: Node3D = %PlayersRoot
 
 # UI Roots
@@ -13,7 +11,6 @@ extends Node
 
 # Network Spawners
 @onready var _player_spawner: FusionSpawner = %PlayerSpawner
-@onready var _map_spawner   : FusionSpawner = %MapSpawner
 @onready var _npc_spawner   : FusionSpawner = %NPCSpawner
 
 var _player      : PlayerController
@@ -23,9 +20,7 @@ var _active_huds : Dictionary[HUD.ID, HUD]
 
 #region Node Overrides
 
-func _ready() -> void:
-	GlobalEvents.map_change_requested.connect(_on_map_change_requested)
-	
+func _ready() -> void:	
 	GlobalEvents.menu_open_requested.connect(_on_menu_open_requested)
 	GlobalEvents.menu_close_requested.connect(_on_menu_close_requested)
 	GlobalEvents.menu_change_requested.connect(_on_menu_change_requested)
@@ -46,16 +41,6 @@ func _ready() -> void:
 #endregion
 
 #region Event Handlers
-
-## Event Handler for when a map change is requested.[br]
-## Attempts to load the map given by [param map_id]
-func _on_map_change_requested(map_id: Map.ID) -> void:
-	if Fusion.is_connected_to_photon() and not Fusion.is_master_client():
-		return
-	
-	var map_name: String = Map.ID.find_key(map_id).capitalize()
-	print("Map change request accepted. Attempting to load map `%s`" % map_name)
-	_load_map(map_id)
 
 ## Event Handler for when a menu is requested to be opened.[br]
 ## Attempts to open the menu given by [param menu_id]
@@ -109,53 +94,6 @@ func _on_player_spawn_requested(pos: Vector3) -> void:
 func _on_npc_spawn_requested(pos: Vector3, route: Array[Marker3D]) -> void:
 	print("NPC spawn request accepted. Spawning NPC")
 	_spawn_npc(pos, route)
-
-#endregion
-
-#region Map Functions
-
-## Loads a new map in the world
-func _load_map(map_id: Map.ID) -> void:
-	_deferred_load_map.call_deferred(map_id)
-
-## Does the actual map loading during idle time
-func _deferred_load_map(map_id: Map.ID) -> void:
-	# Remove the current map
-	if _current_map != null:
-		# guards aren't inside the map, so remove them too
-		for npc in get_tree().get_nodes_in_group("npcs"):
-			_npc_spawner.despawn(npc)
-		_map_spawner.despawn(_current_map)
-		_current_map = null
-		await get_tree().process_frame
-	
-	if map_id == Map.ID.NONE:
-		return
-	
-	# Load the next map
-	var map_name: String = Map.ID.find_key(map_id).capitalize()
-	var map_uid: String = UIDs.Maps[map_id]
-	var new_map: PackedScene = ResourceLoader.load(map_uid) as PackedScene
-	if new_map == null:
-		var error: String = "Could not load map `%s` as PackedScene" % map_name
-		push_error(error)
-		print(error)
-		return
-	
-	# Instantiate the new scene
-	_current_map = _map_spawner.spawn(new_map) as Map
-	if _current_map == null:
-		var error: String =\
-			"Loaded map `%s` is not of type Map or does not exist" % map_name
-		push_error(error)
-		print(error)
-		return
-	
-	await get_tree().process_frame
-	
-	# TODO: Start map music
-	
-	GlobalEvents.complete_map_change()
 
 #endregion
 
