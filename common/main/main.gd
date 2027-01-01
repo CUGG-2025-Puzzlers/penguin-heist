@@ -14,7 +14,6 @@ extends Node
 @onready var _npc_spawner   : FusionSpawner = %NPCSpawner
 
 var _player      : PlayerController
-var _current_map : Map
 var _current_menu: Menu
 var _active_huds : Dictionary[HUD.ID, HUD]
 
