@@ -23,6 +23,30 @@ material = SubResource("StandardMaterial3D_du2t3")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6gclu"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g3c83"]
+albedo_color = Color(0.34877327, 0.14760001, 0.41, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g3c83"]
+material = SubResource("StandardMaterial3D_g3c83")
+size = Vector3(0.106933594, 0.14099121, 0.5767212)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pvoky"]
+size = Vector3(0.106933594, 0.14099121, 0.5767212)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pvoky"]
+material = SubResource("StandardMaterial3D_g3c83")
+size = Vector3(0.17382813, 0.14099121, 11.780076)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3kpd4"]
+size = Vector3(0.17382813, 0.14099121, 11.780076)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3kpd4"]
+material = SubResource("StandardMaterial3D_g3c83")
+size = Vector3(0.17382813, 0.14099121, 6.3695793)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rpdtp"]
+size = Vector3(0.17382813, 0.14099121, 6.3695793)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbqal"]
 albedo_color = Color(0.55, 0.22550002, 0.22550002, 1)
 
@@ -132,8 +156,35 @@ mesh = SubResource("BoxMesh_cmobr")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1422803605]
 shape = SubResource("BoxShape3D_6gclu")
 
+[node name="KeyPedestal" type="MeshInstance3D" parent="." unique_id=336512924]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 1, 2.0571043, 0.28198242, -4.942194)
+mesh = SubResource("BoxMesh_g3c83")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="KeyPedestal" unique_id=528239094]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyPedestal/StaticBody3D" unique_id=1854939193]
+shape = SubResource("BoxShape3D_pvoky")
+
+[node name="LootPedestal" type="MeshInstance3D" parent="." unique_id=704685496]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 1, 7.5642385, 0.28198242, -1.6184688)
+mesh = SubResource("BoxMesh_pvoky")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="LootPedestal" unique_id=467561922]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LootPedestal/StaticBody3D" unique_id=1760362224]
+shape = SubResource("BoxShape3D_3kpd4")
+
+[node name="WeaponPedestal" type="MeshInstance3D" parent="." unique_id=1360811347]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 1, -7.624485, 0.28198242, 0.050207615)
+mesh = SubResource("BoxMesh_3kpd4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="WeaponPedestal" unique_id=1265447363]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WeaponPedestal/StaticBody3D" unique_id=235921]
+shape = SubResource("BoxShape3D_rpdtp")
+
 [node name="VaultKey" parent="." unique_id=1050586013 instance=ExtResource("4_g3c83")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1380615, 0.11743164, -4.9088135)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0573745, 0.63404155, -4.9088135)
 door_id = 1
 
 [node name="CircularVaultDoor" parent="." unique_id=691457091 instance=ExtResource("4_1xpqy")]
