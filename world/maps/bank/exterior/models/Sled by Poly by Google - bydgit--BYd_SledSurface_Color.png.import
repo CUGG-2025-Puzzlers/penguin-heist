@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnk3ssdm2228f"
 path.s3tc="res://.godot/imported/Sled by Poly by Google - bydgit--BYd_SledSurface_Color.png-2dd55209014cd04ff18db201419f255a.s3tc.ctex"
+path.etc2="res://.godot/imported/Sled by Poly by Google - bydgit--BYd_SledSurface_Color.png-2dd55209014cd04ff18db201419f255a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://world/maps/bank/exterior/models/Sled by Poly by Google - bydgit--BYd_SledSurface_Color.png"
-dest_files=["res://.godot/imported/Sled by Poly by Google - bydgit--BYd_SledSurface_Color.png-2dd55209014cd04ff18db201419f255a.s3tc.ctex"]
+dest_files=["res://.godot/imported/Sled by Poly by Google - bydgit--BYd_SledSurface_Color.png-2dd55209014cd04ff18db201419f255a.s3tc.ctex", "res://.godot/imported/Sled by Poly by Google - bydgit--BYd_SledSurface_Color.png-2dd55209014cd04ff18db201419f255a.etc2.ctex"]
 
 [params]
 

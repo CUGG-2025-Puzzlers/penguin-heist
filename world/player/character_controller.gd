@@ -45,6 +45,7 @@ var freeflying : bool = false
 @export var waddle_step_distance: float = 1.8
 var _waddle_distance: float = 0.0
 
+var _recovery_tween: Tween
 var _pin_joint : PinJoint3D
 var _drag_marker : Marker3D
 
@@ -444,11 +445,36 @@ func get_headwear_socket() -> Marker3D:
 		return _ragdoll.get_node_or_null("%HeadwearSocket") as Marker3D
 	return _headwear_socket
 
-func recover():
+## Reset the existing player before Main applies the new map's spawn position.
+func reset_state() -> void:
+	_knocked_timer.stop()
+	_item_use_timer.stop()
+	if _recovery_tween and _recovery_tween.is_valid():
+		_recovery_tween.kill()
+
+	if is_instance_valid(_pin_joint):
+		_release_player()
+	_pin_joint = null
+	_drag_marker = null
+
+	# Hiding the ragdoll copies its transform back to the player.
+	if ragdoll_visible:
+		ragdoll_visible = false
+	state = State.STANDING
+	velocity = Vector3.ZERO
+	in_restricted_area = false
+	is_imprisoned = false
+	can_throw = true
+	look_rotation = Vector2.ZERO
+	_rotate_look(Vector2.ZERO)
+
+func recover() -> void:
 	state = State.RECOVERING
-	var stand = create_tween()
-	stand.tween_property(_ragdoll, "rotation", Vector3(0,0,0), 1.0)
-	await stand.finished
+	_recovery_tween = create_tween()
+	_recovery_tween.tween_property(_ragdoll, "rotation", Vector3.ZERO, 1.0)
+	_recovery_tween.tween_callback(_finish_recovery)
+
+func _finish_recovery() -> void:
 	ragdoll_visible = false
 	state = State.STANDING
 

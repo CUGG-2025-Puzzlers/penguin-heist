@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://5h206ndgni2u"
 path.s3tc="res://.godot/imported/Boulder by Poly by Google - 3jql0qtape-_PUSHILIN_boulder.png-250d04765e4009bf3b2dc19b7de158f2.s3tc.ctex"
+path.etc2="res://.godot/imported/Boulder by Poly by Google - 3jql0qtape-_PUSHILIN_boulder.png-250d04765e4009bf3b2dc19b7de158f2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://world/maps/oddly_convenient_rock/Boulder by Poly by Google - 3jql0qtape-_PUSHILIN_boulder.png"
-dest_files=["res://.godot/imported/Boulder by Poly by Google - 3jql0qtape-_PUSHILIN_boulder.png-250d04765e4009bf3b2dc19b7de158f2.s3tc.ctex"]
+dest_files=["res://.godot/imported/Boulder by Poly by Google - 3jql0qtape-_PUSHILIN_boulder.png-250d04765e4009bf3b2dc19b7de158f2.s3tc.ctex", "res://.godot/imported/Boulder by Poly by Google - 3jql0qtape-_PUSHILIN_boulder.png-250d04765e4009bf3b2dc19b7de158f2.etc2.ctex"]
 
 [params]
 
