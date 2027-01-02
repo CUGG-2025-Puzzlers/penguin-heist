@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Penguin Heist"
+config/version="0.0.2"
 run/main_scene="uid://ndytlmwu8xmc"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
@@ -31,7 +32,7 @@ window/stretch/aspect="expand"
 [fusion]
 
 connection/app_id="6cf5a1a0-d173-46e3-a010-8af6cbd0ea23"
-connection/app_version="0.1"
+connection/app_version="0.0.2"
 serialization/scene_load_mode=1
 
 [gui]
