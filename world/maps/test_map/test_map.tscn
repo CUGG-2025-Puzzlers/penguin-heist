@@ -137,7 +137,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1380615, 0.11743164, -4.908
 door_id = 1
 
 [node name="CircularVaultDoor" parent="." unique_id=691457091 instance=ExtResource("4_1xpqy")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.04284668, -5.3611145)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.0693773, -5.3611145)
 id = 1
 
 [node name="VaultWall" type="CSGCombiner3D" parent="." unique_id=819369266]

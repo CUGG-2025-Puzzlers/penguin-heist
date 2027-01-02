@@ -24,22 +24,26 @@ func _on_authority_changed(has_authority: bool) -> void:
 	if _replicator.get_owner_id() == -1 and Fusion.is_master_client():
 		_replicator.want_authority(true)
 	
+	if not has_authority:
+		return
+	
+	if not _awaiting_authority:
+		return
+	
 	# Try to open if we were waiting for authority first
-	if _awaiting_authority and has_authority:
-		_try_open(_waiting_character)
-		_awaiting_authority = false
-		_waiting_character = null
+	_try_open(_waiting_character)
+	_awaiting_authority = false
+	_waiting_character = null
 
 func _on_interacted_with(character: PlayerController) -> void:
-	if _replicator.has_authority():
-		_try_open(character)
-	
-	# Requests authority over this item before picking it up
+	# Requests authority over this vault before picking it up
 	if not _replicator.has_authority():
 		_replicator.want_authority(true)
 		_awaiting_authority = true
 		_waiting_character = character
 		return
+	
+	_try_open(character)
 
 func _try_open(character: PlayerController) -> void:
 	# Check if the interacting character is hold a vault key

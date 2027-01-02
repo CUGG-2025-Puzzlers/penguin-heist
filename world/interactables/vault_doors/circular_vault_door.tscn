@@ -137,6 +137,7 @@ radius = 1.5
 script = ExtResource("1_u6tk2")
 
 [node name="Replicator" type="FusionSharedReplicator" parent="." unique_id=665921945]
+owner_mode = 2
 replication_config = SubResource("FusionReplicationConfig_u6tk2")
 unique_name_in_owner = true
 process_priority = -2147483647
