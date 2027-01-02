@@ -22,7 +22,7 @@ func _ready() -> void:
 ## Signal handler for when the replicator's authority has changed
 func _on_authority_changed(has_authority: bool) -> void:
 	# Transfer authority to master client if orphaned
-	if _replicator.get_owner_id() == -1 and Fusion.is_master_client():
+	if _replicator.get_owner_id() == 0 and Fusion.is_master_client():
 		_replicator.want_authority(true)
 	
 	_update_physics_authority()
