@@ -91,6 +91,10 @@ _data = {
 &"swing_open": SubResource("Animation_k1k4l")
 }
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cmobr"]
+height = 0.35
+radius = 1.5
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_o5ssn"]
 size = Vector3(0.75, 0.69711304, 0.34570313)
 
@@ -129,10 +133,6 @@ top_radius = 0.015
 bottom_radius = 0.015
 height = 0.25
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_cmobr"]
-height = 0.35
-radius = 1.5
-
 [node name="CircularVaultDoor" type="Node3D" unique_id=691457091]
 script = ExtResource("1_u6tk2")
 
@@ -147,8 +147,12 @@ process_physics_priority = -2147483647
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_k1k4l")
 
-[node name="Hinge" type="Node3D" parent="." unique_id=2006728796]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 1.25, 1.5, 0)
+[node name="Hinge" type="AnimatableBody3D" parent="." unique_id=1153900193]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 1.25, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge" unique_id=1675270550]
+transform = Transform3D(1.0000002, 0, 0, 0, -4.371139e-08, -1, 0, 1.0000002, -4.3711395e-08, -1.2500004, 0, 0)
+shape = SubResource("CylinderShape3D_cmobr")
 
 [node name="InteractionArea" parent="Hinge" unique_id=1607201691 instance=ExtResource("1_hxx3a")]
 unique_name_in_owner = true
@@ -166,7 +170,7 @@ modulate = Color(0.5689727, 0.56897277, 0.5689727, 1)
 text = "Vault [#]"
 outline_size = 4
 
-[node name="Model" type="AnimatableBody3D" parent="Hinge" unique_id=519208708]
+[node name="Model" type="Node3D" parent="Hinge" unique_id=999179135]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -1.25, 0, 0)
 
 [node name="Door" type="MeshInstance3D" parent="Hinge/Model" unique_id=1521176916]
@@ -202,8 +206,5 @@ mesh = SubResource("CylinderMesh_du2t3")
 [node name="Spoke4" type="MeshInstance3D" parent="Hinge/Model/Handle" unique_id=175647341]
 transform = Transform3D(-0.8090169, -0.5808661, -0.08992283, 0, 0.15298581, -0.9882284, 0.5877853, -0.7994934, -0.12376813, 0.131, -0.045, 0.181)
 mesh = SubResource("CylinderMesh_du2t3")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/Model" unique_id=1675270550]
-shape = SubResource("CylinderShape3D_cmobr")
 
 [editable path="Hinge/InteractionArea"]
