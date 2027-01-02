@@ -5,7 +5,7 @@
 [ext_resource type="ArrayMesh" uid="uid://cx7m37lswlone" path="res://world/entities/key_items/vault_key/CommonKey.obj" id="2_xf3bi"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_grfk2"]
-size = Vector3(0.13085938, 0.038085938, 0.2590332)
+size = Vector3(0.13085938, 0.061401367, 0.25952148)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v7ugu"]
 size = Vector3(0.41186523, 0.23101807, 0.5765991)
@@ -15,7 +15,7 @@ script = ExtResource("1_gv4vk")
 door_id = 0
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=566696157]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0107421875)
 shape = SubResource("BoxShape3D_grfk2")
 
 [node name="CollisionShape3D" parent="HoldableItem/InteractionArea" parent_id_path=PackedInt32Array(453615460, 1607201691) index="0" unique_id=336142156]
