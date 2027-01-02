@@ -19,29 +19,18 @@ func _ready() -> void:
 	_vault_label.text = "Vault %d" % id
 
 ## Signal handler for when the replicator's authority has changed
-func _on_authority_changed(has_authority: bool) -> void:
+func _on_authority_changed(_has_authority: bool) -> void:
 	# Transfer authority to master client if orphaned
-	if _replicator.get_owner_id() == -1 and Fusion.is_master_client():
+	if _replicator.get_owner_id() < 1 and Fusion.is_master_client():
 		_replicator.want_authority(true)
-	
-	if not has_authority:
-		return
-	
-	if not _awaiting_authority:
-		return
-	
-	# Try to open if we were waiting for authority first
-	_try_open(_waiting_character)
-	_awaiting_authority = false
-	_waiting_character = null
 
 func _on_interacted_with(character: PlayerController) -> void:
 	# Requests authority over this vault before picking it up
 	if not _replicator.has_authority():
 		_replicator.want_authority(true)
-		_awaiting_authority = true
-		_waiting_character = character
-		return
+	
+	if _replicator.get_owner_id() < 1:
+		_replicator.want_authority(true)
 	
 	_try_open(character)
 
