@@ -29,9 +29,6 @@ func _process(_delta: float) -> void:
 func _on_authority_requested(_id: int) -> bool:
 	return not is_held
 
-	super._on_authority_changed(has_authority)
-	drop()
-
 #endregion
 
 func interact(new_hand: Marker3D, player) -> void:
