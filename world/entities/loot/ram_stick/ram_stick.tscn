@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d0vtyq31jegfa" path="res://world/entities/loot/ram_stick/ram.glb" id="2_ui05f"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ui05f"]
-size = Vector3(0.3777008, 0.027770996, 0.11106706)
+size = Vector3(0.3777008, 0.04185486, 0.11106706)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ug4nt"]
 size = Vector3(0.65631104, 0.21972656, 0.41436768)
