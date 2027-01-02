@@ -206,11 +206,11 @@ mesh = SubResource("BoxMesh_3kpd4")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WeaponPedestal/StaticBody3D" unique_id=235921]
 shape = SubResource("BoxShape3D_rpdtp")
 
-[node name="VaultKey" parent="." unique_id=1050586013 instance=ExtResource("4_g3c83")]
+[node name="Vault1Key" parent="." unique_id=1050586013 instance=ExtResource("4_g3c83")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0573745, 0.63404155, -4.9088135)
 door_id = 1
 
-[node name="CircularVaultDoor" parent="." unique_id=691457091 instance=ExtResource("4_1xpqy")]
+[node name="Vault1" parent="." unique_id=691457091 instance=ExtResource("4_1xpqy")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.0693773, -5.3611145)
 id = 1
 
