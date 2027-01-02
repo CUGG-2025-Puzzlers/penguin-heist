@@ -29,14 +29,15 @@ func _physics_process(_delta: float) -> void:
 ## is not the master client. Otherwise, unloads the current map and loads the 
 ## requested one.
 func _on_map_change_requested(id: Map.ID) -> void:
+	if id == Map.ID.NONE:
+		_current_index = -1
+		return
+	
 	# Only the master client can respond to map change requests
 	if not Fusion.is_master_client():
 		return
 	
 	await _unload_current_map()
-	if id == Map.ID.NONE:
-		return
-	
 	_load_new_map(id)
 
 ## Signal handler for when Fusion notifies that a new map was requested to be
@@ -77,7 +78,6 @@ func _unload_current_map() -> void:
 	
 	# Tell Fusion to notify peers of map unload
 	Fusion.unload_scene(_current_index)
-	_current_index = -1
 	
 	# Critical: Wait a few network ticks to ensure unloading has finished properly
 	_ticks_to_wait = LOADING_TICK_GAP
