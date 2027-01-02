@@ -17,7 +17,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_8qnbd")
 
 [node name="InteractionArea" parent="HoldableItem" parent_id_path=PackedInt32Array(1106005574) index="0" unique_id=1607201691]
-prompt = "To pick up gold bar"
+prompt = "pick up gold bar"
 
 [node name="CollisionShape3D" parent="HoldableItem/InteractionArea" index="0" unique_id=336142156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

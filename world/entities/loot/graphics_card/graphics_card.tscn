@@ -17,7 +17,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0006713867, -0.000579834, 
 shape = SubResource("BoxShape3D_t7xx7")
 
 [node name="InteractionArea" parent="HoldableItem" parent_id_path=PackedInt32Array(1106005574) index="0" unique_id=1607201691]
-prompt = "To pick up GPU"
+prompt = "pick up GPU"
 
 [node name="CollisionShape3D" parent="HoldableItem/InteractionArea" index="0" unique_id=336142156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

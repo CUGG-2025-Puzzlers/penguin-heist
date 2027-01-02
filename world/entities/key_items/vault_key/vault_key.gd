@@ -6,7 +6,7 @@ extends KeyItem
 func _ready() -> void:
 	super._ready()
 	
-	_holdable_item.change_prompt("Pickup vault key #%d" % door_id)
+	_holdable_item.change_prompt("pickup vault key #%d" % door_id)
 
 func consume() -> void:
 	queue_free()
